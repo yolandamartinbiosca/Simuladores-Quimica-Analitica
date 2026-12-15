@@ -1,0 +1,2197 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!-- CANDADO-EXAMEN:START -->
+<script>
+(function(){
+  // Yolanda: para bloquear el simulador cambia "activo" a true, o define "inicio"/"fin"
+  // (formato "2026-10-15T09:00:00+02:00") para que se bloquee/desbloquee solo en una franja horaria.
+  var LOCK = { activo: false, inicio: null, fin: null };
+  function estaBloqueado(){
+    if (LOCK.activo) return true;
+    if (LOCK.inicio && LOCK.fin) {
+      var ahora = new Date(), ini = new Date(LOCK.inicio), fin = new Date(LOCK.fin);
+      if (ahora >= ini && ahora <= fin) return true;
+    }
+    return false;
+  }
+  if (estaBloqueado()) {
+    document.addEventListener('DOMContentLoaded', function(){
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413;text-align:center;"><div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">&#128274;</div><h1 style="font-size:20px;margin:0 0 8px;">Simulador no disponible temporalmente</h1><p style="font-size:15px;color:#5a5850;margin:0;">Vuelve a intentarlo m&aacute;s tarde. Si tienes dudas, consulta con tu profesora.</p></div></div>';
+    });
+  }
+})();
+</script>
+<!-- CANDADO-EXAMEN:END -->
+
+<title>Valoración ácido-base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;100,700;112,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+:root{
+  color-scheme: light;
+  --bg:#EDF1F2;
+  --surface:#FFFFFF;
+  --surface-2:#F5F8F9;
+  --surface-3:#E7EDEF;
+  --ink:#0F181E;
+  --ink-secondary:#47565F;
+  --ink-muted:#78888F;
+  --ink-on-accent:#F4FBFB;
+  --border:#D8E0E3;
+  --border-strong:#BAC6CB;
+  --accent-2:#C2185B;
+  --accent-2-soft:#FBE9F0;
+  --accent:#0E6B73;
+  --accent-strong:#094F55;
+  --accent-soft:#D6E9EA;
+  --deriv:#A9540A;
+  --series-b:#2a78d6;
+  --series-b-soft:#E1EBFB;
+  --s2:#eb6834;
+  --s3:#1baf7a;
+  --s4:#eda100;
+  --good:#22804B;
+  --good-soft:#DFF1E6;
+  --good-ink:#14512F;
+  --critical:#A83B27;
+  --critical-soft:#F6E4DC;
+  --critical-ink:#6E2814;
+  --focus-ring:#0E6B73;
+  --shadow-sm:0 1px 2px rgba(15,24,30,.06), 0 8px 24px -18px rgba(15,24,30,.35);
+  --shadow-md:0 1px 2px rgba(15,24,30,.08), 0 14px 32px -16px rgba(15,24,30,.45);
+  --glass:#C9DBDE;
+  --glass-2:#E4EFF0;
+  --grid:rgba(15,24,30,.05);
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  --radius-sm:6px;
+  --radius-md:8px;
+  --radius-lg:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0C1216;
+    --surface:#141D23;
+    --surface-2:#1A252C;
+    --surface-3:#223038;
+    --ink:#E8EFF2;
+    --ink-secondary:#A2B1BA;
+    --ink-muted:#75858E;
+    --ink-on-accent:#052226;
+    --border:#25333B;
+    --border-strong:#3B4D57;
+    --accent-2:#F2649A;
+    --accent-2-soft:#33131F;
+    --accent:#4FC2C9;
+    --accent-strong:#7FDBE7;
+    --accent-soft:#17383B;
+    --deriv:#E0A458;
+    --series-b:#3987e5;
+    --series-b-soft:#1B2C3C;
+    --s2:#d95926;
+    --s3:#199e70;
+    --s4:#c98500;
+    --good:#62CC93;
+    --good-soft:#17362A;
+    --good-ink:#B6EDCD;
+    --critical:#E0876A;
+    --critical-soft:#3B241B;
+    --critical-ink:#F4C5B0;
+    --focus-ring:#7FDBE7;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.8);
+    --shadow-md:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -16px rgba(0,0,0,.85);
+    --glass:#2C3F47;
+    --glass-2:#1E2A31;
+    --grid:rgba(232,239,242,.05);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0C1216;
+  --surface:#141D23;
+  --surface-2:#1A252C;
+  --surface-3:#223038;
+  --ink:#E8EFF2;
+  --ink-secondary:#A2B1BA;
+  --ink-muted:#75858E;
+  --ink-on-accent:#052226;
+  --border:#25333B;
+  --border-strong:#3B4D57;
+  --accent-2:#F2649A;
+  --accent-2-soft:#33131F;
+  --accent:#4FC2C9;
+  --accent-strong:#7FDBE7;
+  --accent-soft:#17383B;
+  --deriv:#E0A458;
+  --series-b:#3987e5;
+  --series-b-soft:#1B2C3C;
+  --s2:#d95926;
+  --s3:#199e70;
+  --s4:#c98500;
+  --good:#62CC93;
+  --good-soft:#17362A;
+  --good-ink:#B6EDCD;
+  --critical:#E0876A;
+  --critical-soft:#3B241B;
+  --critical-ink:#F4C5B0;
+  --focus-ring:#7FDBE7;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.8);
+  --shadow-md:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -16px rgba(0,0,0,.85);
+  --glass:#2C3F47;
+  --glass-2:#1E2A31;
+  --grid:rgba(232,239,242,.05);
+}
+
+*{box-sizing:border-box}
+body{
+  /* papel milimetrado de cuaderno de laboratorio */
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:27px 27px;
+  background-position:-1px -1px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-inline:max(16px, env(safe-area-inset-left));
+}
+h1,h2,h3{margin:0;text-wrap:balance}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.app{max-width:1280px;margin:0 auto;padding:22px 20px 56px;display:grid;gap:18px}
+
+/* ── cabecera (masthead PIEE4422073) ───────────────────────────── */
+.masthead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;
+  padding-bottom:20px;margin-bottom:2px;border-bottom:1px solid var(--border)}
+.masthead .titles{max-width:62ch}
+.eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-2);font-weight:500;margin-bottom:6px;display:block}
+.masthead h1{font-family:var(--font-display);font-variation-settings:"wdth" 112;
+  font-weight:700;font-size:clamp(26px,3.8vw,38px);line-height:1.04;letter-spacing:-.015em}
+.masthead p{margin:8px 0 0;color:var(--ink-secondary);font-size:14.5px;max-width:58ch}
+.masthead-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0}
+.seg.langs button{padding:7px 11px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em}
+.cond{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);text-align:right;line-height:1.7}
+.cond b{color:var(--ink-secondary);font-weight:500}
+
+/* ── escala de pH (indicador universal) ──── */
+.phbar{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:11px 18px 9px}
+.phbar-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-secondary);line-height:1.75;flex:none}
+.phbar-k em{display:block;font-style:normal;color:var(--ink-muted);letter-spacing:.1em}
+.phbar-track{position:relative;flex:1;min-width:120px}
+.phbar-grad{height:17px;border-radius:3px;margin-top:23px;
+  background:linear-gradient(90deg,
+    #D92B2B 0%, #E8481F 14.3%, #EE8419 28.6%, #F0BC17 35.7%,
+    #C4CE24 42.9%, #3EA847 50%, #22A38B 57.1%, #1D82B4 64.3%,
+    #2A5DA6 71.4%, #3B4A9C 78.6%, #563A94 85.7%, #6A2F8A 100%)}
+.phbar-int{position:absolute;top:20px;height:23px;border:1.5px solid var(--accent-2);border-radius:4px;
+  box-shadow:0 0 0 1.5px var(--surface);pointer-events:none;z-index:1}
+.phbar-notch{position:absolute;top:23px;width:2px;height:17px;background:var(--surface);opacity:.9;z-index:1}
+.phbar-mark{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:3;
+  display:grid;justify-items:center;pointer-events:none;transition:left .18s ease-out}
+.phbar-mark b{font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  background:var(--ink);color:var(--bg);padding:2px 6px;border-radius:4px;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.phbar-mark::after{content:"";width:3px;height:22px;background:var(--ink);border-radius:0 0 2px 2px;
+  box-shadow:0 0 0 1.5px var(--surface)}
+.phbar-ticks{position:relative;height:13px;margin-top:3px}
+.phbar-ticks span{position:absolute;transform:translateX(-50%);font-family:var(--font-mono);
+  font-size:9.5px;color:var(--ink-muted)}
+@media (max-width:640px){ .phbar-k{display:none} }
+@media (prefers-reduced-motion:reduce){ .phbar-mark{transition:none} }
+
+/* ── banco de trabajo ───────────────────── */
+.bench{display:grid;grid-template-columns:294px minmax(0,1fr) 196px;gap:18px;align-items:start}
+.col-mid{display:grid;gap:14px;min-width:0}
+@media (max-width:1120px){ .bench{grid-template-columns:280px minmax(0,1fr)} .rig{grid-column:1/-1;display:grid;grid-template-columns:170px 1fr;gap:18px} }
+@media (max-width:760px){ .bench{grid-template-columns:1fr} .rig{grid-template-columns:150px 1fr} }
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 14px;border-bottom:1px solid var(--border)}
+.panel-t{font-family:var(--font-display);font-variation-settings:"wdth" 100;font-weight:600;
+  font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-secondary)}
+.panel-b{padding:14px}
+
+/* controles */
+.grp{display:grid;gap:9px}
+.grp + .grp{margin-top:16px;padding-top:16px;border-top:1px dashed var(--border)}
+.grp-t{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-muted)}
+label.f{display:grid;gap:4px}
+label.f > span{font-size:12px;color:var(--ink-secondary)}
+select,input[type=number],input[type=text]{
+  width:100%;padding:7px 9px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);
+  background:var(--surface-2);color:var(--ink);font-size:13px;
+  font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+select{font-family:var(--font-body);cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,.tab:focus-visible{
+  outline:2px solid var(--accent-2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.unit{position:relative}
+.unit .u{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);pointer-events:none}
+.unit input{padding-right:34px}
+
+.seg{display:flex;border:1px solid var(--border-strong);border-radius:var(--radius-sm);overflow:hidden}
+.seg button{flex:1;border:0;background:var(--surface-2);color:var(--ink-secondary);padding:7px 4px;
+  font:inherit;font-size:12px;cursor:pointer}
+.seg button + button{border-left:1px solid var(--border-strong)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+
+/* constantes de acidez del analito */
+.consts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;
+  font-family:var(--font-mono)}
+.consts .c{background:var(--surface-2);padding:6px 9px;display:grid;gap:1px;min-width:0}
+.consts .wide{grid-column:1/-1}
+.consts .wide .lbl{overflow:hidden;text-overflow:ellipsis}
+.consts .comp .lbl{color:var(--accent);font-weight:500}
+.consts .lbl{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
+.consts b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+.consts .ka{font-size:9.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);cursor:pointer}
+.chk input{accent-color:var(--accent);width:15px;height:15px}
+
+/* gráfico */
+.chartwrap{position:relative;padding:10px 10px 4px}
+canvas{display:block;width:100%}
+#cMain{height:334px}
+#cSec{height:176px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);padding:7px 9px;font-family:var(--font-mono);font-size:11.5px;
+  box-shadow:var(--shadow-sm);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;line-height:1.55}
+.tip b{color:var(--accent)}
+.tip.on{opacity:1}
+
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:9px 14px 12px;border-top:1px solid var(--border)}
+.lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-secondary)}
+.lg i{width:18px;height:0;border-top-width:2.5px;border-top-style:solid;display:inline-block;flex:none}
+.lg i.rombo{width:9px;height:9px;border:0;background:var(--accent-2);transform:rotate(45deg);margin:0 4px}
+
+/* mando de volumen */
+.drive{display:grid;gap:9px;padding:12px 14px;border-top:1px solid var(--border);background:var(--surface-2);
+  border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+.drive-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+button.b{border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);
+  border-radius:var(--radius-sm);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+button.b:hover{border-color:var(--accent);color:var(--accent)}
+button.b.primary{background:var(--accent);border-color:var(--accent);color:var(--ink-on-accent);font-weight:600;min-width:92px}
+button.b.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--ink-on-accent);filter:none}
+.spacer{flex:1}
+
+/* montaje + lecturas */
+.rig{display:grid;gap:14px}
+.apparatus{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:10px 6px 6px;box-shadow:var(--shadow-sm)}
+.apparatus svg{display:block;width:100%;height:auto}
+
+.readout{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.ph{padding:13px 14px 11px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.ph .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-muted)}
+.ph .v{font-family:var(--font-mono);font-size:38px;font-weight:600;line-height:1.05;
+  letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+dl.rd{margin:0;display:grid}
+dl.rd > div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:7px 14px;border-bottom:1px solid var(--border)}
+dl.rd > div:last-child{border-bottom:0}
+dl.rd dt{font-size:11.5px;color:var(--ink-muted);margin:0}
+dl.rd dd{margin:0;font-family:var(--font-mono);font-size:12.5px;font-weight:500;
+  color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.stage{display:flex;align-items:center;gap:7px;padding:9px 14px;font-size:11.5px;
+  border-bottom:1px solid var(--border);color:var(--ink-secondary)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ink-muted)}
+.dot.eq{background:var(--accent-2)}
+.dot.after{background:var(--series-b)}
+
+/* tira de puntos de equivalencia */
+.strip{display:flex;flex-wrap:wrap;gap:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.cell{flex:1 1 150px;padding:11px 15px;border-right:1px solid var(--border);min-width:0}
+.cell:last-child{border-right:0}
+.cell .k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-muted);display:block}
+.cell .v{font-family:var(--font-mono);font-size:17px;font-weight:600;
+  color:var(--ink);font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.cell .n{font-size:11px;color:var(--ink-muted);display:block;margin-top:1px}
+.cell.mark{box-shadow:inset 3px 0 0 var(--accent-2)}
+.cell .v.warnv{color:var(--deriv)}
+
+/* tabs */
+.tabs{display:flex;gap:2px}
+.tab{border:0;background:transparent;color:var(--ink-muted);font:inherit;font-size:12px;
+  padding:6px 11px;border-radius:var(--radius-sm);cursor:pointer}
+.tab[aria-selected=true]{background:var(--surface-3);color:var(--ink);font-weight:600}
+.tabpane[hidden]{display:none}
+
+table.dt{width:100%;border-collapse:collapse;font-family:var(--font-mono);
+  font-size:12px;font-variant-numeric:tabular-nums}
+table.dt th{position:sticky;top:0;background:var(--surface);text-align:right;
+  font-weight:500;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-muted);
+  padding:7px 12px;border-bottom:1px solid var(--border-strong);z-index:1}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt td{padding:5px 12px;text-align:right;border-bottom:1px solid var(--border);color:var(--ink-secondary)}
+table.dt tr.hl td{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.scroll{max-height:280px;overflow:auto}
+.note{font-size:11.5px;color:var(--ink-muted);padding:2px 14px 12px;line-height:1.55;margin:0}
+.note code{font-family:var(--font-mono);background:var(--surface-2);
+  padding:1px 4px;border-radius:3px;color:var(--ink-secondary)}
+
+.methodnote{font-size:11.5px;color:var(--ink-muted);line-height:1.65;border-top:1px solid var(--border);padding-top:12px}
+.methodnote b{color:var(--ink-secondary);font-weight:500}
+
+/* ── pie de página (PIEE4422073, texto fijo) ───────────────────── */
+.footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);color:var(--ink-muted);
+  font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@keyframes caer{0%{transform:translateY(0);opacity:0}
+  12%{opacity:1}85%{opacity:1}100%{transform:translateY(58px);opacity:0}}
+.gota{opacity:0}
+.gota.on{animation:caer .62s linear infinite}
+.gota.once{animation:caer .5s ease-in 1}
+@media (prefers-reduced-motion:reduce){
+  .gota.on{animation:none;opacity:.8}
+  .gota.once{animation:none;opacity:.8}
+}
+
+/* ── cabecera con fondo de color (diseño común de los simuladores de valoraciones) ── */
+:root{--hero-a:#094F55;--hero-b:#13848D}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--hero-a:#082E32;--hero-b:#0F5158} }
+:root[data-theme="dark"]{--hero-a:#082E32;--hero-b:#0F5158}
+.masthead{position:relative;overflow:hidden;border-radius:var(--radius-lg);padding:26px 26px 24px;color:#FFF8F5;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow-md);border-bottom:0;margin-bottom:0}
+.masthead::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104' fill='none' stroke='%23fff' stroke-width='1.4'%3E%3Cpath d='M30 4l26 15v30L30 64 4 49V19z'/%3E%3Cpath d='M86 56l26 15v30l-26 15-26-15V71z' transform='translate(0 -42)'/%3E%3Ccircle cx='30' cy='4' r='3.5' fill='%23fff'/%3E%3Ccircle cx='56' cy='49' r='3.5' fill='%23fff'/%3E%3Ccircle cx='112' cy='29' r='3.5' fill='%23fff'/%3E%3C/svg%3E");
+  background-size:120px 104px}
+.masthead > *{position:relative}
+.masthead .eyebrow{color:rgba(255,255,255,.8)}
+.masthead p{color:rgba(255,255,255,.9)}
+.masthead .cond{color:rgba(255,255,255,.78)}
+.masthead .cond b,.masthead .cond a{color:#FFF8F5}
+.masthead .seg.langs{border-color:rgba(255,255,255,.45)}
+.masthead .seg.langs button{background:transparent;color:#FFF8F5}
+.masthead .seg.langs button + button{border-left-color:rgba(255,255,255,.45)}
+.masthead .seg.langs button[aria-pressed=true]{background:#FFF8F5;color:var(--hero-a);font-weight:600}
+.masthead button:focus-visible{outline-color:#FFF8F5}
+@media (max-width:520px){ .masthead{padding:20px 18px} }
+</style>
+
+<div class="app">
+
+  <header class="masthead">
+    <div class="titles">
+      <span class="eyebrow" id="eyebrow" data-i18n="eyebrow">Química Analítica I · Grado en Química</span>
+      <h1 id="mastH1" data-i18n="h1">Valoración ácido-base</h1>
+      <p id="mastSub" data-i18n="sub">Valora ácidos y bases —fuertes, débiles y polipróticos— con un valorante
+      fuerte y observa la curva construirse gota a gota, junto al viraje del indicador y el error que introduce.</p>
+    </div>
+    <div class="masthead-actions">
+      <div class="seg langs" role="group" id="langSeg" data-i18n-aria="ariaLang" aria-label="Idioma">
+        <button type="button" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" data-lang="va" title="Valencià" aria-pressed="false">VA</button>
+        <button type="button" data-lang="en" title="English" aria-pressed="false">EN</button>
+      </div>
+      <div class="cond mono" data-i18n-html="cond">
+        <b>25 °C</b> · K<sub>w</sub> = 1,0 × 10⁻¹⁴<br>
+        Modelo de equilibrio exacto<br>
+        Actividades ≈ concentraciones
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ ESCALA DE pH ══ -->
+  <div class="phbar">
+    <span class="phbar-k" data-i18n-html="phbarK">Escala de pH<em>indicador universal</em></span>
+    <div class="phbar-track">
+      <div class="phbar-grad"></div>
+      <div id="ph-overlay"></div>
+      <div class="phbar-mark" id="phmark"><b id="phmark-v">pH 4,76</b></div>
+      <div class="phbar-ticks" id="phticks"></div>
+    </div>
+  </div>
+
+  <div class="bench">
+
+    <!-- ══ CONTROLES ══ -->
+    <section class="panel" data-i18n-aria="ariaSetup" aria-label="Condiciones del ensayo">
+      <div class="panel-h"><span class="panel-t" data-i18n="setup">Montaje</span></div>
+      <div class="panel-b">
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpAnalito">Analito · en el matraz</div>
+          <label class="f"><span data-i18n="fSustancia">Sustancia</span>
+            <select id="sel-analito"></select></label>
+          <div id="custom-box" hidden>
+            <div class="row2" style="margin-bottom:8px">
+              <label class="f"><span data-i18n="fProtones">Protones</span>
+                <select id="cus-n"><option>1</option><option>2</option><option>3</option></select></label>
+              <label class="f"><span data-i18n="fForma">Forma inicial</span>
+                <select id="cus-m"></select></label>
+            </div>
+            <div class="row3" id="cus-pka">
+              <label class="f"><span>pK<sub>a1</sub></span><input type="number" step="0.01" id="pka0" value="4.76"></label>
+              <label class="f"><span>pK<sub>a2</sub></span><input type="number" step="0.01" id="pka1" value="8.00"></label>
+              <label class="f"><span>pK<sub>a3</sub></span><input type="number" step="0.01" id="pka2" value="11.00"></label>
+            </div>
+          </div>
+          <label class="chk"><input type="checkbox" id="ck-mix"> <span data-i18n="ckMix">Mezcla con un segundo componente</span></label>
+          <div id="mix-box" hidden>
+            <label class="f"><span data-i18n="fSust2">Segundo componente</span>
+              <select id="sel-analito2"></select></label>
+            <div id="custom-box2" hidden style="margin-top:9px">
+              <div class="row2" style="margin-bottom:8px">
+                <label class="f"><span data-i18n="fProtones">Protones</span>
+                  <select id="cus2-n"><option>1</option><option>2</option><option>3</option></select></label>
+                <label class="f"><span data-i18n="fForma">Forma inicial</span>
+                  <select id="cus2-m"></select></label>
+              </div>
+              <div class="row3" id="cus2-pka">
+                <label class="f"><span>pK<sub>a1</sub></span><input type="number" step="0.01" id="p2ka0" value="8.00"></label>
+                <label class="f"><span>pK<sub>a2</sub></span><input type="number" step="0.01" id="p2ka1" value="10.00"></label>
+                <label class="f"><span>pK<sub>a3</sub></span><input type="number" step="0.01" id="p2ka2" value="12.00"></label>
+              </div>
+            </div>
+          </div>
+          <div class="consts" id="consts"></div>
+          <div class="row2">
+            <label class="f"><span id="lbl-c0" data-i18n="fConc">Concentración</span>
+              <span class="unit"><input type="number" id="C0" step="any" value="0.1"><i class="u">M</i></span></label>
+            <label class="f"><span data-i18n="fAlic">Alícuota</span>
+              <span class="unit"><input type="number" id="V0" step="1" min="1" max="500" value="25"><i class="u">mL</i></span></label>
+          </div>
+          <div class="row2" id="mix-conc" hidden>
+            <label class="f"><span data-i18n="fConcB">Conc. comp. 2</span>
+              <span class="unit"><input type="number" id="C2" step="any" value="0.1"><i class="u">M</i></span></label>
+          </div>
+          <p class="note" id="mix-note" data-i18n="noteMix" hidden style="padding:0">Concentraciones en la mezcla, ya en el matraz; la alícuota es el volumen total.</p>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpValorante">Valorante · en la bureta</div>
+          <div class="seg" role="group" data-i18n-aria="ariaTitrant" aria-label="Tipo de valorante">
+            <button type="button" id="t-base" data-dir="base" data-i18n="tBase" aria-pressed="true">NaOH (base fuerte)</button>
+            <button type="button" id="t-acido" data-dir="acido" data-i18n="tAcido" aria-pressed="false">HCl (ácido fuerte)</button>
+          </div>
+          <div class="row2">
+            <label class="f"><span data-i18n="fConc">Concentración</span>
+              <span class="unit"><input type="number" id="CT" step="any" value="0.1"><i class="u">M</i></span></label>
+            <label class="f"><span data-i18n="fEscala">Escala eje V</span>
+              <span class="unit"><input type="number" id="Vmax" step="any" value="50"><i class="u">mL</i></span></label>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpIndicador">Indicador</div>
+          <label class="f"><span data-i18n="fIndVis">Sustancia visible en el matraz</span>
+            <select id="sel-ind"></select></label>
+          <label class="chk"><input type="checkbox" id="ck-buffer" checked> <span data-i18n-html="ckBuffer">Marcar zonas tampón y pK<sub>a</sub></span></label>
+          <label class="chk"><input type="checkbox" id="ck-comp"> <span data-i18n="ckComp">Comparar con electrolito fuerte</span></label>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ GRÁFICO + ANÁLISIS ══ -->
+    <div class="col-mid">
+    <section class="panel" data-i18n-aria="curvaTitulo" aria-label="Curva de valoración">
+      <div class="panel-h">
+        <div style="display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap">
+          <span class="panel-t" id="curve-title" data-i18n="curvaTitulo">Curva de valoración</span>
+          <span class="mono" id="curve-sub" style="font-size:11px;color:var(--ink-muted)"></span>
+        </div>
+        <button class="b" id="copiarCurva" style="font-size:11px;padding:4px 9px">Copiar gráfico</button>
+      </div>
+      <div class="chartwrap">
+        <canvas id="cMain" role="img" data-i18n-aria="ariaCurva" aria-label="Curva de pH frente al volumen de valorante añadido"></canvas>
+        <div class="tip mono" id="tip"></div>
+      </div>
+      <label class="chk" style="padding:0 14px 10px"><input type="checkbox" id="ck-pe"> <span data-i18n="ckPE">Mostrar punto(s) de equivalencia</span></label>
+      <div class="legend">
+        <span class="lg"><i style="border-top-color:var(--accent)"></i> <span data-i18n="lgPH">pH medido</span></span>
+        <span class="lg"><i style="border-top-color:var(--border-strong);border-top-style:solid;opacity:.9"></i> <span data-i18n="lgGhost">tramo aún no añadido</span></span>
+        <span class="lg" id="lg-comp" style="display:none"><i style="border-top-color:var(--s2);border-top-style:dashed"></i> <span data-i18n="lgComp">referencia fuerte de igual concentración</span></span>
+        <span class="lg" id="lg-pe" style="display:none"><i style="border-top-color:var(--accent-2);border-top-style:dashed"></i> <span data-i18n="lgPE">punto de equivalencia</span></span>
+        <span class="lg" id="lg-pka"><i style="border-top-color:var(--ink-muted);border-top-style:dotted"></i> <span data-i18n-html="lgPKa">pK<sub>a</sub> · semiequivalencia</span></span>
+        <span class="lg" id="lg-ind"><i style="border-top-color:var(--accent-2);border-top-width:9px;border-radius:2px;opacity:.4"></i> <span data-i18n="lgInt">intervalo de viraje</span></span>
+        <span class="lg" id="lg-fin"><i class="rombo"></i> <span data-i18n="lgFin">punto final observado</span></span>
+      </div>
+      <div class="drive">
+        <input type="range" id="rng" min="0" max="50" step="0.01" value="12.5" data-i18n-aria="ariaRng" aria-label="Volumen de valorante añadido">
+        <div class="drive-row">
+          <button class="b primary" id="play">▶ Valorar</button>
+          <button class="b" id="drop" data-i18n="btnGota" data-i18n-title="btnGotaT" title="Una gota ≈ 0,05 mL">+ gota</button>
+          <button class="b" id="m1">− 1 mL</button>
+          <button class="b" id="p1">+ 1 mL</button>
+          <span class="spacer"></span>
+          <button class="b" id="toEq" data-i18n="btnEq">Ir al P. E.</button>
+          <button class="b" id="reset" data-i18n="btnReset">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ ANÁLISIS · comparte el eje de volumen con la curva de arriba ══ -->
+    <section class="panel">
+      <div class="panel-h">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tb-deriv" data-i18n="tabDeriv" aria-selected="false" aria-controls="pn-deriv">1.ª derivada</button>
+          <button class="tab" role="tab" id="tb-esp" data-i18n="tabEsp" aria-selected="true" aria-controls="pn-esp">Especies</button>
+          <button class="tab" role="tab" id="tb-tab" data-i18n="tabTab" aria-selected="false" aria-controls="pn-tab">Tabla</button>
+        </div>
+        <button class="b" id="copiar" style="font-size:11px;padding:4px 9px">Copiar tabla</button>
+      </div>
+
+      <div class="tabpane" id="pn-deriv" role="tabpanel" aria-labelledby="tb-deriv" hidden>
+        <div class="chartwrap"><canvas id="cSec" role="img" data-i18n-aria="ariaDeriv" aria-label="Primera derivada de la curva"></canvas></div>
+        <p class="note" id="note-deriv"></p>
+      </div>
+
+      <div class="tabpane" id="pn-esp" role="tabpanel" aria-labelledby="tb-esp">
+        <div class="chartwrap"><canvas id="cEsp" style="height:200px" role="img" data-i18n-aria="ariaEsp" aria-label="Diagrama de distribución de especies"></canvas></div>
+        <p class="note" id="note-esp"></p>
+      </div>
+
+      <div class="tabpane" id="pn-tab" role="tabpanel" aria-labelledby="tb-tab" hidden>
+        <div class="scroll"><table class="dt" id="tabla">
+          <thead><tr><th>V (mL)</th><th>pH</th><th>ΔpH/ΔV</th><th data-i18n="thEsp">Especie mayoritaria</th></tr></thead>
+          <tbody></tbody></table></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ══ MONTAJE + LECTURAS ══ -->
+    <div class="rig">
+      <div class="apparatus">
+        <svg viewBox="0 0 140 432" id="rigsvg" aria-hidden="true">
+          <defs>
+            <clipPath id="clipMatraz">
+              <path d="M60 352 L60 372 L31 415 Q28 422 35 422 L105 422 Q112 422 109 415 L80 372 L80 352 Z"/>
+            </clipPath>
+            <clipPath id="clipBureta"><rect x="54" y="16" width="32" height="278" rx="2"/></clipPath>
+          </defs>
+
+          <!-- pinza y soporte -->
+          <rect x="4" y="8" width="9" height="416" fill="var(--border-strong)" opacity=".55"/>
+          <rect x="10" y="150" width="42" height="9" rx="3" fill="var(--border-strong)" opacity=".8"/>
+
+          <!-- bureta -->
+          <rect x="52" y="14" width="36" height="282" rx="4" fill="var(--glass-2)" stroke="var(--glass)" stroke-width="1.5"/>
+          <rect id="bur-liq" x="54" y="16" width="32" height="0" fill="var(--accent)" opacity=".5" clip-path="url(#clipBureta)"/>
+          <ellipse id="menisco" cx="70" cy="16" rx="16" ry="2.6" fill="var(--accent)" opacity=".8" clip-path="url(#clipBureta)"/>
+          <rect x="57" y="20" width="5" height="268" rx="2.5" fill="#ffffff" opacity=".3"/>
+          <g id="bur-ticks" stroke="var(--ink-muted)" stroke-width="1" opacity=".65"></g>
+          <text x="90" y="12" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--ink-muted)" text-anchor="end">mL</text>
+
+          <!-- llave -->
+          <path d="M64 296 L76 296 L74 306 L66 306 Z" fill="var(--glass)"/>
+          <circle cx="70" cy="311" r="8.5" fill="var(--glass-2)" stroke="var(--glass)" stroke-width="1.5"/>
+          <rect id="llave" x="60" y="309" width="20" height="4.5" rx="2" fill="var(--accent)"/>
+          <path d="M66 319 L74 319 L72 338 L68 338 Z" fill="var(--glass-2)" stroke="var(--glass)" stroke-width="1.2"/>
+
+          <!-- gota -->
+          <ellipse id="gota" class="gota" cx="70" cy="344" rx="3.2" ry="4.4" fill="var(--accent)" opacity="0"/>
+
+          <!-- matraz -->
+          <g clip-path="url(#clipMatraz)">
+            <rect x="20" y="340" width="100" height="84" fill="var(--glass-2)"/>
+            <rect id="mat-liq" x="20" y="392" width="100" height="32" fill="rgba(255,255,255,.05)"/>
+          </g>
+          <path d="M60 352 L60 372 L31 415 Q28 422 35 422 L105 422 Q112 422 109 415 L80 372 L80 352 Z"
+                fill="none" stroke="var(--glass)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M65 358 L65 372 L47 399" fill="none" stroke="#ffffff" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+          <rect x="58" y="349" width="24" height="4" rx="2" fill="var(--glass)"/>
+        </svg>
+      </div>
+
+      <div class="readout">
+        <div class="ph">
+          <span class="k" data-i18n="rdPH">pH de la disolución</span>
+          <div class="v" id="rd-ph">4,76</div>
+        </div>
+        <div class="stage"><span class="dot" id="rd-dot"></span><span id="rd-stage">Antes del punto de equivalencia</span></div>
+        <dl class="rd">
+          <div><dt data-i18n="rdV">V añadido</dt><dd id="rd-v">12,50 mL</dd></div>
+          <div><dt data-i18n="rdF">Fracción f</dt><dd id="rd-f">0,500</dd></div>
+          <div><dt>[H₃O⁺]</dt><dd id="rd-h">1,7×10⁻⁵</dd></div>
+          <div><dt data-i18n="thEsp">Especie mayoritaria</dt><dd id="rd-esp">—</dd></div>
+          <div><dt data-i18n="rdColor">Color</dt><dd style="display:flex;align-items:center;gap:7px;justify-content:flex-end">
+            <span id="rd-colname" style="font-size:11px;color:var(--ink-secondary)">incoloro</span>
+            <span id="rd-swatch" style="width:20px;height:20px;border-radius:4px;border:1px solid var(--border-strong);display:inline-block"></span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PUNTOS DE EQUIVALENCIA ══ -->
+  <div class="strip" id="strip"></div>
+
+  <p class="methodnote" data-i18n-html="foot">
+    <b>Cómo se calcula.</b> Para cada pH se resuelve el balance de cargas y de masas del sistema completo
+    —incluida la autoionización del agua— y se despeja el volumen de valorante:
+    <span class="mono">V = V₀·(C₀·Δn̄ ∓ D)/(C<sub>T</sub> ± D)</span>, con <span class="mono">D = [H₃O⁺] − K<sub>w</sub>/[H₃O⁺]</span>
+    y <span class="mono">n̄</span> el número medio de protones cedidos. No se usan aproximaciones de
+    «ácido débil aislado», así que la curva es válida también en disoluciones muy diluidas y cerca del punto de equivalencia.
+    Se supone dilución ideal a 25 °C y coeficientes de actividad unidad.
+    <br><br>
+    <b>Punto final frente a punto de equivalencia.</b> El punto final es lo que se observa, y solo se aprecia
+    cuando el indicador ya ha adoptado el color de su forma nueva: al valorar con base, el pH sube y el viraje
+    se percibe al alcanzar el <b>extremo básico</b> del intervalo; al valorar con ácido, el pH baja y se percibe
+    al alcanzar el <b>extremo ácido</b>. El error de valoración es la diferencia relativa entre ese volumen y el
+    del punto de equivalencia, <span class="mono">(V<sub>final</sub> − V<sub>eq</sub>)/V<sub>eq</sub> × 100</span>.
+  </p>
+
+  <footer class="footer" id="footer"><span data-i18n-html="footer1"></span></footer>
+</div>
+
+<script>
+"use strict";
+const KW = 1e-14, LG = Math.log10;
+
+/* ════════ IDIOMAS ════════ */
+const LOC = {es:"es-ES", en:"en-GB", va:"ca-ES"};
+let LANG = "es";
+
+const T = {
+es:{
+  ariaLang:"Idioma", ariaSetup:"Condiciones del ensayo", ariaTitrant:"Tipo de valorante",
+  ariaCurva:"Curva de pH frente al volumen de valorante añadido",
+  ariaRng:"Volumen de valorante añadido", ariaDeriv:"Primera derivada de la curva",
+  ariaEsp:"Diagrama de distribución de especies",
+  eyebrow:"Química Analítica I · Grado en Química",
+  h1:"Valoración ácido-base",
+  sub:"Valora ácidos y bases —fuertes, débiles y polipróticos— y mezclas de dos ácidos o de dos bases con un valorante fuerte, y observa la curva construirse gota a gota, junto al viraje del indicador y el error que introduce.",
+  cond:"<b>25 °C</b> · K<sub>w</sub> = 1,0 × 10⁻¹⁴<br>Modelo de equilibrio exacto<br>Actividades ≈ concentraciones",
+  phbarK:"Escala de pH<em>indicador universal</em>",
+  setup:"Montaje", grpAnalito:"Analito · en el matraz", grpValorante:"Valorante · en la bureta",
+  grpIndicador:"Indicador", fSustancia:"Sustancia", fProtones:"Protones", fForma:"Forma inicial",
+  fConc:"Concentración", fAlic:"Alícuota", fEscala:"Escala eje V",
+  fIndVis:"Sustancia visible en el matraz",
+  tBase:"NaOH (base fuerte)", tAcido:"HCl (ácido fuerte)",
+  ckBuffer:"Marcar zonas tampón y pK<sub>a</sub>", ckComp:"Comparar con electrolito fuerte", ckPE:"Mostrar punto(s) de equivalencia",
+  curvaTitulo:"Curva de valoración",
+  lgPH:"pH medido", lgGhost:"tramo aún no añadido",
+  lgComp:"referencia fuerte de igual concentración", lgPE:"punto de equivalencia",
+  lgPKa:"pK<sub>a</sub> · semiequivalencia", lgInt:"intervalo de viraje", lgFin:"punto final observado",
+  btnPlay:"▶ Valorar", btnPause:"⏸ Pausa", btnGota:"+ gota", btnGotaT:"Una gota ≈ 0,05 mL",
+  btnEq:"Ir al P. E.", btnReset:"Reiniciar",
+  tabDeriv:"1.ª derivada", tabEsp:"Especies", tabTab:"Tabla",
+  btnCopy:"Copiar tabla", copyOk:"Copiada ✓", copyErr:"No se pudo copiar",
+  btnCopyCurve:"Copiar gráfico",
+  ckMix:"Mezcla con un segundo componente", fSust2:"Segundo componente",
+  fConcA:"Conc. comp. 1", fConcB:"Conc. comp. 2",
+  noteMix:"Concentraciones en la mezcla, ya en el matraz; la alícuota es el volumen total.",
+  noteEspMix:"Trazo continuo: componente 1; discontinuo: componente 2.",
+  thEsp:"Especie mayoritaria",
+  rdPH:"pH de la disolución", rdV:"V añadido", rdF:"Fracción f", rdColor:"Color",
+  gAcidos:"Ácidos", gBases:"Bases y sales básicas", gPropio:"Definido por ti",
+  formAcido:"ácido total (HₙA)", formBase:"base total (Aⁿ⁻)", formAnf:"anfótera ({n} H⁺ cedido{s})",
+  stBefore:"Antes del punto de equivalencia", stAt:"En el punto de equivalencia",
+  stBetween:"Entre puntos de equivalencia", stExcess:"Exceso de valorante",
+  stNone:"Sin punto de equivalencia en este sentido",
+  cellPE:"Punto de equivalencia", cellPH0:"pH inicial · V = 0", cellPH0n:"antes de añadir valorante",
+  cellJump:"Salto en el {o} P. E.", cellJumpN:"pH a ±1 % del V del P. E.", uds:"u.",
+  cellEnd:"Punto final · viraje", cellEndOut:"fuera", cellEndN:"{i} · vira a {c} en pH {p}",
+  cellErr:"Error de valoración", errGood:"indicador adecuado", errOk:"aceptable",
+  errBad:"elige otro indicador", errOut:"el viraje no se alcanza",
+  cellDur:"Duración del viraje", gotas:"gotas", durN:"{v} mL de pH {a} a pH {b}", durNdesde:"{v} mL: el color ya cambia al empezar", durNit:"viraje nítido", durMed:"algo gradual", durGrad:"viraje gradual",
+  cellNoEq:"Sin equivalencia", cellNoEqN:"Este analito no reacciona con el valorante elegido.",
+  cStrong:"Electrolito fuerte", cStrong2:"Disociación total",
+  cStrong3:"no hay equilibrio: sin pK<sub>a</sub> definido",
+  axV:"V de valorante añadido (mL)", axD:"ΔpH/ΔV  (mL⁻¹)", axAlpha:"fracción molar α",
+  annPE:"P.E.", annEnd:"punto final {v} mL", annPKa:"pKa",
+  sinInd:"sin indicador", virando:"viraje ({a} → {b})", fuerte:"fuerte",
+  tipInt:"Intervalo de viraje · {i}", tipPE:"pH en el punto de equivalencia{k}: {p}",
+  noteDeriv:"El máximo de ΔpH/ΔV cae en <b>{x} mL</b> (P. E. teórico: {y} mL). Este es el criterio de las valoraciones potenciométricas: el punto final se localiza en el pico, sin depender de ningún indicador. Resolución de la malla: {z} mL.",
+  noteDerivNo:"No hay salto: el analito y el valorante elegidos no reaccionan.",
+  noteEspFuerte:"Un electrolito fuerte está disociado por completo en todo el intervalo de pH: no hay reparto entre especies que representar.",
+  noteEsp:"Fracción de cada especie frente al pH, independiente del volumen. Las curvas se cruzan exactamente en cada pK<sub>a</sub> ({p}), donde las dos formas conjugadas están al 50 %.",
+  foot:"<b>Cómo se calcula.</b> Para cada pH se resuelve el balance de cargas y de masas del sistema completo —incluida la autoionización del agua— y se despeja el volumen de valorante: <span class='mono'>V = V₀·(C₀·Δn̄ ∓ D)/(C<sub>T</sub> ± D)</span>, con <span class='mono'>D = [H₃O⁺] − K<sub>w</sub>/[H₃O⁺]</span> y <span class='mono'>n̄</span> el número medio de protones cedidos. No se usan aproximaciones de «ácido débil aislado», así que la curva es válida también en disoluciones muy diluidas y cerca del punto de equivalencia. Se supone dilución ideal a 25 °C y coeficientes de actividad unidad.<br><br><b>Punto final frente a punto de equivalencia.</b> El punto final es lo que se observa, y solo se aprecia cuando el indicador ya ha adoptado el color de su forma nueva: al valorar con base, el pH sube y el viraje se percibe al alcanzar el <b>extremo básico</b> del intervalo; al valorar con ácido, el pH baja y se percibe al alcanzar el <b>extremo ácido</b>. El error de valoración es la diferencia relativa entre ese volumen y el del punto de equivalencia, <span class='mono'>(V<sub>final</sub> − V<sub>eq</sub>)/V<sub>eq</sub> × 100</span>.<br><br><b>Duración del viraje.</b> Volumen que hay que añadir para pasar de un extremo del intervalo de viraje al otro, expresado en gotas de 0,05 mL. El error de valoración solo depende del extremo en el que se aprecia el viraje; la duración indica si el cambio de color será brusco (1-2 gotas) o gradual. Un indicador es adecuado cuando todo su intervalo de viraje cae dentro del salto de la curva.<br><br><b>Magnitud del salto.</b> Cada casilla «Salto en el … P. E.» da el ΔpH entre el 99 % y el 101 % del volumen de ese punto de equivalencia, es decir, de faltar un 1 % de valorante a sobrar un 1 %. Es mayor cuanto mayores son K<sub>v</sub> y las concentraciones, y menor en las curvas graduales. Un indicador es adecuado si todo su intervalo de viraje cabe dentro del salto (en general, ΔpH ≥ 2).<br><br><b>Mezclas.</b> En una mezcla de dos ácidos (o de dos bases) cada componente aporta su propio término al balance de cargas y de masas, y las contribuciones se suman en la misma expresión de V. Los puntos de equivalencia se ordenan por pK<sub>a</sub> y su volumen es acumulativo. Orientativamente, los dos componentes se valoran por separado si sus pK<sub>a</sub> difieren en unas 4 unidades o más (a concentraciones comparables); con menos diferencia los saltos se solapan y solo se aprecia la suma.",
+  footer1:"Material desarrollado por la Prof. Yolanda Martín Biosca (Universitat de València) con el soporte de IA Claude. © 2026. Licencia CC BY-NC-SA 4.0. Este recurso se ha elaborado gracias al proyecto PIEE4422073, concedido por el Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València."
+},
+en:{
+  ariaLang:"Language", ariaSetup:"Experimental conditions", ariaTitrant:"Titrant type",
+  ariaCurva:"pH against volume of titrant added",
+  ariaRng:"Volume of titrant added", ariaDeriv:"First derivative of the curve",
+  ariaEsp:"Species distribution diagram",
+  eyebrow:"Analytical Chemistry I · Chemistry Degree",
+  h1:"Acid–Base Titration",
+  sub:"Titrate acids and bases — strong, weak and polyprotic — and mixtures of two acids or two bases with a strong titrant, and watch the curve build drop by drop, alongside the indicator's colour change and the error it introduces.",
+  cond:"<b>25 °C</b> · K<sub>w</sub> = 1.0 × 10⁻¹⁴<br>Exact equilibrium model<br>Activities ≈ concentrations",
+  phbarK:"pH scale<em>universal indicator</em>",
+  setup:"Set-up", grpAnalito:"Analyte · in the flask", grpValorante:"Titrant · in the burette",
+  grpIndicador:"Indicator", fSustancia:"Substance", fProtones:"Protons", fForma:"Initial form",
+  fConc:"Concentration", fAlic:"Aliquot", fEscala:"V-axis range",
+  fIndVis:"What you see in the flask",
+  tBase:"NaOH (strong base)", tAcido:"HCl (strong acid)",
+  ckBuffer:"Mark buffer regions and pK<sub>a</sub>", ckComp:"Compare with a strong electrolyte", ckPE:"Show equivalence point(s)",
+  curvaTitulo:"Titration curve",
+  lgPH:"measured pH", lgGhost:"not yet added",
+  lgComp:"strong reference, same concentration", lgPE:"equivalence point",
+  lgPKa:"pK<sub>a</sub> · half-equivalence", lgInt:"colour-change range", lgFin:"observed end point",
+  btnPlay:"▶ Titrate", btnPause:"⏸ Pause", btnGota:"+ drop", btnGotaT:"One drop ≈ 0.05 mL",
+  btnEq:"Go to E.P.", btnReset:"Reset",
+  tabDeriv:"1st derivative", tabEsp:"Species", tabTab:"Table",
+  btnCopy:"Copy table", copyOk:"Copied ✓", copyErr:"Couldn't copy",
+  btnCopyCurve:"Copy chart",
+  ckMix:"Mixture with a second component", fSust2:"Second component",
+  fConcA:"Conc. comp. 1", fConcB:"Conc. comp. 2",
+  noteMix:"Concentrations in the mixture, already in the flask; the aliquot is the total volume.",
+  noteEspMix:"Solid line: component 1; dashed: component 2.",
+  thEsp:"Major species",
+  rdPH:"pH of the solution", rdV:"V added", rdF:"Fraction f", rdColor:"Colour",
+  gAcidos:"Acids", gBases:"Bases and basic salts", gPropio:"Your own",
+  formAcido:"fully protonated (HₙA)", formBase:"fully deprotonated (Aⁿ⁻)", formAnf:"amphiprotic ({n} H⁺ lost)",
+  stBefore:"Before the equivalence point", stAt:"At the equivalence point",
+  stBetween:"Between equivalence points", stExcess:"Excess titrant",
+  stNone:"No equivalence point in this direction",
+  cellPE:"Equivalence point", cellPH0:"Initial pH · V = 0", cellPH0n:"before any titrant is added",
+  cellJump:"Jump at the {o} E.P.", cellJumpN:"pH at ±1 % of the E.P. volume", uds:"units",
+  cellEnd:"End point · colour change", cellEndOut:"out of range", cellEndN:"{i} · turns {c} at pH {p}",
+  cellErr:"Titration error", errGood:"suitable indicator", errOk:"acceptable",
+  errBad:"choose another indicator", errOut:"the colour change is never reached",
+  cellDur:"Colour-change span", gotas:"drops", durN:"{v} mL from pH {a} to pH {b}", durNdesde:"{v} mL: already changing at the start", durNit:"sharp change", durMed:"somewhat gradual", durGrad:"gradual change",
+  cellNoEq:"No equivalence", cellNoEqN:"This analyte does not react with the chosen titrant.",
+  cStrong:"Strong electrolyte", cStrong2:"Complete dissociation",
+  cStrong3:"no equilibrium: no pK<sub>a</sub> defined",
+  axV:"Titrant added, V (mL)", axD:"ΔpH/ΔV  (mL⁻¹)", axAlpha:"mole fraction α",
+  annPE:"E.P.", annEnd:"end point {v} mL", annPKa:"pKa",
+  sinInd:"no indicator", virando:"changing ({a} → {b})", fuerte:"strong",
+  tipInt:"Colour-change range · {i}", tipPE:"pH at equivalence point{k}: {p}",
+  noteDeriv:"The ΔpH/ΔV maximum falls at <b>{x} mL</b> (theoretical E.P.: {y} mL). This is the criterion used in potentiometric titrations: the end point sits at the peak, with no indicator involved. Grid resolution: {z} mL.",
+  noteDerivNo:"No jump: the chosen analyte and titrant do not react.",
+  noteEspFuerte:"A strong electrolyte is fully dissociated across the whole pH range, so there is no distribution between species to plot.",
+  noteEsp:"Fraction of each species against pH, independent of volume. The curves cross exactly at each pK<sub>a</sub> ({p}), where the two conjugate forms are at 50 %.",
+  foot:"<b>How it is calculated.</b> For each pH the full charge and mass balance of the system — including the autoionisation of water — is solved and the titrant volume is isolated: <span class='mono'>V = V₀·(C₀·Δn̄ ∓ D)/(C<sub>T</sub> ± D)</span>, where <span class='mono'>D = [H₃O⁺] − K<sub>w</sub>/[H₃O⁺]</span> and <span class='mono'>n̄</span> is the mean number of protons released. No isolated-weak-acid approximation is used, so the curve stays valid in very dilute solutions and near the equivalence point. Ideal dilution at 25 °C and unit activity coefficients are assumed.<br><br><b>End point versus equivalence point.</b> The end point is what you observe, and it is only seen once the indicator has taken on the colour of its new form: titrating with a base, the pH rises and the change is noticed on reaching the <b>basic end</b> of the range; titrating with an acid, the pH falls and it is noticed on reaching the <b>acidic end</b>. The titration error is the relative difference between that volume and the equivalence volume, <span class='mono'>(V<sub>end</sub> − V<sub>eq</sub>)/V<sub>eq</sub> × 100</span>.<br><br><b>Colour-change span.</b> The volume needed to go from one end of the colour-change range to the other, expressed in 0.05 mL drops. The titration error depends only on the end at which the change is noticed; the span shows whether the colour changes sharply (1–2 drops) or gradually. An indicator is suitable when its whole colour-change range falls within the jump of the curve.<br><br><b>Size of the jump.</b> Each «Jump at the … E.P.» box gives the pH change between 99 % and 101 % of the volume of that equivalence point, i.e. from 1 % of titrant missing to a 1 % excess. It is larger the larger K<sub>v</sub> and the concentrations are, and smaller in gradual curves. An indicator is suitable if its whole colour-change range fits inside the jump (in general, ΔpH ≥ 2).<br><br><b>Mixtures.</b> In a mixture of two acids (or two bases) each component contributes its own term to the charge and mass balance, and the terms are simply added in the same expression for V. Equivalence points are ordered by pK<sub>a</sub> and their volumes are cumulative. As a rule of thumb, the two components are titrated separately when their pK<sub>a</sub> values differ by about 4 units or more (at comparable concentrations); with a smaller gap the jumps overlap and only their sum is seen.",
+  footer1:"Material developed by Prof. Yolanda Martín Biosca (Universitat de València) with the support of the AI Claude. © 2026. Licensed under CC BY-NC-SA 4.0. This resource was produced thanks to project PIEE4422073, awarded by the Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent (Vice-Rectorate for Student Affairs, Educational Transformation and Continuing Education) of the Universitat de València."
+},
+va:{
+  ariaLang:"Idioma", ariaSetup:"Condicions de l'assaig", ariaTitrant:"Tipus de valorant",
+  ariaCurva:"Corba de pH enfront del volum de valorant afegit",
+  ariaRng:"Volum de valorant afegit", ariaDeriv:"Primera derivada de la corba",
+  ariaEsp:"Diagrama de distribució d'espècies",
+  eyebrow:"Química Analítica I · Grau en Química",
+  h1:"Valoració àcid-base",
+  sub:"Valora àcids i bases —forts, febles i polipròtics— i mescles de dos àcids o de dues bases amb un valorant fort, i observa com la corba es construïx gota a gota, junt amb el viratge de l'indicador i l'error que introduïx.",
+  cond:"<b>25 °C</b> · K<sub>w</sub> = 1,0 × 10⁻¹⁴<br>Model d'equilibri exacte<br>Activitats ≈ concentracions",
+  phbarK:"Escala de pH<em>indicador universal</em>",
+  setup:"Muntatge", grpAnalito:"Analit · en el matràs", grpValorante:"Valorant · en la bureta",
+  grpIndicador:"Indicador", fSustancia:"Substància", fProtones:"Protons", fForma:"Forma inicial",
+  fConc:"Concentració", fAlic:"Alíquota", fEscala:"Escala eix V",
+  fIndVis:"Substància visible en el matràs",
+  tBase:"NaOH (base forta)", tAcido:"HCl (àcid fort)",
+  ckBuffer:"Marcar zones tampó i pK<sub>a</sub>", ckComp:"Comparar amb electròlit fort", ckPE:"Mostrar punt(s) d'equivalència",
+  curvaTitulo:"Corba de valoració",
+  lgPH:"pH mesurat", lgGhost:"tram encara no afegit",
+  lgComp:"referència forta d'igual concentració", lgPE:"punt d'equivalència",
+  lgPKa:"pK<sub>a</sub> · semiequivalència", lgInt:"interval de viratge", lgFin:"punt final observat",
+  btnPlay:"▶ Valorar", btnPause:"⏸ Pausa", btnGota:"+ gota", btnGotaT:"Una gota ≈ 0,05 mL",
+  btnEq:"Anar al P. E.", btnReset:"Reiniciar",
+  tabDeriv:"1a derivada", tabEsp:"Espècies", tabTab:"Taula",
+  btnCopy:"Copiar taula", copyOk:"Copiada ✓", copyErr:"No s'ha pogut copiar",
+  btnCopyCurve:"Copiar gràfic",
+  ckMix:"Mescla amb un segon component", fSust2:"Segon component",
+  fConcA:"Conc. comp. 1", fConcB:"Conc. comp. 2",
+  noteMix:"Concentracions en la mescla, ja en el matràs; l'alíquota és el volum total.",
+  noteEspMix:"Traç continu: component 1; discontinu: component 2.",
+  thEsp:"Espècie majoritària",
+  rdPH:"pH de la dissolució", rdV:"V afegit", rdF:"Fracció f", rdColor:"Color",
+  gAcidos:"Àcids", gBases:"Bases i sals bàsiques", gPropio:"Definit per tu",
+  formAcido:"àcid total (HₙA)", formBase:"base total (Aⁿ⁻)", formAnf:"amfòtera ({n} H⁺ cedit{s})",
+  stBefore:"Abans del punt d'equivalència", stAt:"En el punt d'equivalència",
+  stBetween:"Entre punts d'equivalència", stExcess:"Excés de valorant",
+  stNone:"Sense punt d'equivalència en este sentit",
+  cellPE:"Punt d'equivalència", cellPH0:"pH inicial · V = 0", cellPH0n:"abans d'afegir valorant",
+  cellJump:"Salt en el {o} P. E.", cellJumpN:"pH a ±1 % del V del P. E.", uds:"u.",
+  cellEnd:"Punt final · viratge", cellEndOut:"fora", cellEndN:"{i} · vira a {c} en pH {p}",
+  cellErr:"Error de valoració", errGood:"indicador adequat", errOk:"acceptable",
+  errBad:"tria un altre indicador", errOut:"el viratge no s'assolix",
+  cellDur:"Duració del viratge", gotas:"gotes", durN:"{v} mL de pH {a} a pH {b}", durNdesde:"{v} mL: el color ja canvia en començar", durNit:"viratge nítid", durMed:"una mica gradual", durGrad:"viratge gradual",
+  cellNoEq:"Sense equivalència", cellNoEqN:"Este analit no reacciona amb el valorant triat.",
+  cStrong:"Electròlit fort", cStrong2:"Dissociació total",
+  cStrong3:"no hi ha equilibri: sense pK<sub>a</sub> definit",
+  axV:"V de valorant afegit (mL)", axD:"ΔpH/ΔV  (mL⁻¹)", axAlpha:"fracció molar α",
+  annPE:"P.E.", annEnd:"punt final {v} mL", annPKa:"pKa",
+  sinInd:"sense indicador", virando:"viratge ({a} → {b})", fuerte:"fort",
+  tipInt:"Interval de viratge · {i}", tipPE:"pH en el punt d'equivalència{k}: {p}",
+  noteDeriv:"El màxim de ΔpH/ΔV cau en <b>{x} mL</b> (P. E. teòric: {y} mL). Este és el criteri de les valoracions potenciomètriques: el punt final es localitza en el pic, sense dependre de cap indicador. Resolució de la malla: {z} mL.",
+  noteDerivNo:"No hi ha salt: l'analit i el valorant triats no reaccionen.",
+  noteEspFuerte:"Un electròlit fort està dissociat completament en tot l'interval de pH: no hi ha repartiment entre espècies que representar.",
+  noteEsp:"Fracció de cada espècie enfront del pH, independent del volum. Les corbes es creuen exactament en cada pK<sub>a</sub> ({p}), on les dos formes conjugades estan al 50 %.",
+  foot:"<b>Com es calcula.</b> Per a cada pH es resol el balanç de càrregues i de masses del sistema complet —inclosa l'autoionització de l'aigua— i s'aïlla el volum de valorant: <span class='mono'>V = V₀·(C₀·Δn̄ ∓ D)/(C<sub>T</sub> ± D)</span>, amb <span class='mono'>D = [H₃O⁺] − K<sub>w</sub>/[H₃O⁺]</span> i <span class='mono'>n̄</span> el nombre mitjà de protons cedits. No s'usen aproximacions d'«àcid feble aïllat», així que la corba és vàlida també en dissolucions molt diluïdes i prop del punt d'equivalència. Se suposa dilució ideal a 25 °C i coeficients d'activitat unitat.<br><br><b>Punt final enfront de punt d'equivalència.</b> El punt final és el que s'observa, i només s'aprecia quan l'indicador ja ha adoptat el color de la seua forma nova: en valorar amb base, el pH puja i el viratge es percep en assolir l'<b>extrem bàsic</b> de l'interval; en valorar amb àcid, el pH baixa i es percep en assolir l'<b>extrem àcid</b>. L'error de valoració és la diferència relativa entre eixe volum i el del punt d'equivalència, <span class='mono'>(V<sub>final</sub> − V<sub>eq</sub>)/V<sub>eq</sub> × 100</span>.<br><br><b>Duració del viratge.</b> Volum que cal afegir per a passar d'un extrem de l'interval de viratge a l'altre, expressat en gotes de 0,05 mL. L'error de valoració només depén de l'extrem en què s'aprecia el viratge; la duració indica si el canvi de color serà brusc (1-2 gotes) o gradual. Un indicador és adequat quan tot el seu interval de viratge cau dins del salt de la corba.<br><br><b>Magnitud del salt.</b> Cada casella «Salt en el … P. E.» dona el ΔpH entre el 99 % i el 101 % del volum d'eixe punt d'equivalència, és a dir, de faltar un 1 % de valorant a sobrar un 1 %. És major com més grans són K<sub>v</sub> i les concentracions, i menor en les corbes graduals. Un indicador és adequat si tot el seu interval de viratge cap dins del salt (en general, ΔpH ≥ 2).<br><br><b>Mescles.</b> En una mescla de dos àcids (o de dues bases) cada component aporta el seu propi terme al balanç de càrregues i de masses, i les contribucions se sumen en la mateixa expressió de V. Els punts d'equivalència s'ordenen per pK<sub>a</sub> i el seu volum és acumulatiu. Orientativament, els dos components es valoren per separat si els seus pK<sub>a</sub> difereixen en unes 4 unitats o més (a concentracions comparables); amb menys diferència els salts se solapen i només s'aprecia la suma.",
+  footer1:"Material desenvolupat per la Prof. Yolanda Martín Biosca (Universitat de València) amb el suport de la IA Claude. © 2026. Llicència CC BY-NC-SA 4.0. Este recurs s'ha elaborat gràcies al projecte PIEE4422073, concedit pel Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València."
+}
+};
+
+const t = (k, vars) => {
+  let s = (T[LANG] && T[LANG][k]) || T.es[k] || k;
+  if(vars) for(const v in vars) s = s.split("{"+v+"}").join(vars[v]);
+  return s;
+};
+const COL = {
+  incoloro:{es:"incoloro", en:"colourless", va:"incolor"},
+  rojo:    {es:"rojo",     en:"red",        va:"roig"},
+  amarillo:{es:"amarillo", en:"yellow",     va:"groc"},
+  azul:    {es:"azul",     en:"blue",       va:"blau"},
+  rosa:    {es:"rosa",     en:"pink",       va:"rosa"},
+  naranja: {es:"naranja",  en:"orange",     va:"taronja"},
+  purpura: {es:"púrpura",  en:"purple",     va:"porpra"},
+  lila:    {es:"lila",     en:"lilac",      va:"lila"},
+  azulvioleta:{es:"azul-violeta", en:"blue-violet", va:"blau-violeta"}
+};
+const col = k => COL[k][LANG];
+
+const nf = (x,d)=> x.toLocaleString(LOC[LANG],{minimumFractionDigits:d,maximumFractionDigits:d});
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const subN = n => String(n).replace(/\d/g, d=>"₀₁₂₃₄₅₆₇₈₉"[+d]);
+const expo = v => {
+  const e = Math.floor(LG(v)), man = v/Math.pow(10,e);
+  return nf(man,1) + "×10" + String(e).replace("-","⁻").replace(/[0-9]/g, d=>SUP[+d]);
+};
+/* concentración: decimales normales y notación científica cuando es muy diluida */
+const fc = c => c >= 0.001 ? nf(c,3) : expo(c);
+
+/* ════════ SISTEMAS ════════
+   pKa: en orden K1..Kn de la forma totalmente protonada.
+   m  : protones ya cedidos por la forma inicial (0 = ácido totalmente protonado). */
+const SIST = [
+  {id:"hcl",  n:{es:"Ácido clorhídrico HCl",en:"Hydrochloric acid HCl",va:"Àcid clorhídric HCl"},
+              pKa:[-6], m:0, fuerte:1, esp:["HCl","Cl⁻"], C:0.1},
+  {id:"hno3", n:{es:"Ácido nítrico HNO₃",en:"Nitric acid HNO₃",va:"Àcid nítric HNO₃"},
+              pKa:[-6], m:0, fuerte:1, esp:["HNO₃","NO₃⁻"], C:0.1},
+  {id:"ace",  n:{es:"Ácido acético CH₃COOH",en:"Acetic acid CH₃COOH",va:"Àcid acètic CH₃COOH"},
+              pKa:[4.76], m:0, esp:["CH₃COOH","CH₃COO⁻"], C:0.1},
+  {id:"for",  n:{es:"Ácido fórmico HCOOH",en:"Formic acid HCOOH",va:"Àcid fòrmic HCOOH"},
+              pKa:[3.75], m:0, esp:["HCOOH","HCOO⁻"], C:0.1},
+  {id:"hf",   n:{es:"Ácido fluorhídrico HF",en:"Hydrofluoric acid HF",va:"Àcid fluorhídric HF"},
+              pKa:[3.17], m:0, esp:["HF","F⁻"], C:0.1},
+  {id:"ben",  n:{es:"Ácido benzoico C₆H₅COOH",en:"Benzoic acid C₆H₅COOH",va:"Àcid benzoic C₆H₅COOH"},
+              pKa:[4.20], m:0, esp:["C₆H₅COOH","C₆H₅COO⁻"], C:0.05},
+  {id:"hipo", n:{es:"Ácido hipocloroso HClO",en:"Hypochlorous acid HClO",va:"Àcid hipoclorós HClO"},
+              pKa:[7.53], m:0, esp:["HClO","ClO⁻"], C:0.1},
+  {id:"nh4",  n:{es:"Cloruro de amonio NH₄Cl",en:"Ammonium chloride NH₄Cl",va:"Clorur d'amoni NH₄Cl"},
+              pKa:[9.25], m:0, esp:["NH₄⁺","NH₃"], C:0.1},
+  {id:"oxa",  n:{es:"Ácido oxálico H₂C₂O₄",en:"Oxalic acid H₂C₂O₄",va:"Àcid oxàlic H₂C₂O₄"},
+              pKa:[1.25,4.27], m:0, esp:["H₂C₂O₄","HC₂O₄⁻","C₂O₄²⁻"], C:0.05},
+  {id:"car",  n:{es:"Ácido carbónico H₂CO₃",en:"Carbonic acid H₂CO₃",va:"Àcid carbònic H₂CO₃"},
+              pKa:[6.35,10.33], m:0, esp:["H₂CO₃","HCO₃⁻","CO₃²⁻"], C:0.05},
+  {id:"mal",  n:{es:"Ácido maleico",en:"Maleic acid",va:"Àcid maleic"},
+              pKa:[1.92,6.27], m:0, esp:["H₂Mal","HMal⁻","Mal²⁻"], C:0.05},
+  {id:"fos",  n:{es:"Ácido fosfórico H₃PO₄",en:"Phosphoric acid H₃PO₄",va:"Àcid fosfòric H₃PO₄"},
+              pKa:[2.15,7.20,12.35], m:0, esp:["H₃PO₄","H₂PO₄⁻","HPO₄²⁻","PO₄³⁻"], C:0.05},
+  {id:"cit",  n:{es:"Ácido cítrico H₃Cit",en:"Citric acid H₃Cit",va:"Àcid cítric H₃Cit"},
+              pKa:[3.13,4.76,6.40], m:0, esp:["H₃Cit","H₂Cit⁻","HCit²⁻","Cit³⁻"], C:0.05},
+  {id:"gli",  n:{es:"Glicina · HCl (catión)",en:"Glycine · HCl (cation)",va:"Glicina · HCl (catió)"},
+              pKa:[2.35,9.78], m:0, esp:["H₂Gly⁺","HGly","Gly⁻"], C:0.1},
+  {id:"naoh", n:{es:"Hidróxido de sodio NaOH",en:"Sodium hydroxide NaOH",va:"Hidròxid de sodi NaOH"},
+              pKa:[20], m:1, fuerte:1, esp:["H₂O","OH⁻"], C:0.1},
+  {id:"nh3",  n:{es:"Amoníaco NH₃",en:"Ammonia NH₃",va:"Amoníac NH₃"},
+              pKa:[9.25], m:1, esp:["NH₄⁺","NH₃"], C:0.1},
+  {id:"met",  n:{es:"Metilamina CH₃NH₂",en:"Methylamine CH₃NH₂",va:"Metilamina CH₃NH₂"},
+              pKa:[10.66], m:1, esp:["CH₃NH₃⁺","CH₃NH₂"], C:0.1},
+  {id:"pir",  n:{es:"Piridina C₅H₅N",en:"Pyridine C₅H₅N",va:"Piridina C₅H₅N"},
+              pKa:[5.25], m:1, esp:["C₅H₅NH⁺","C₅H₅N"], C:0.1},
+  {id:"acna", n:{es:"Acetato de sodio CH₃COONa",en:"Sodium acetate CH₃COONa",va:"Acetat de sodi CH₃COONa"},
+              pKa:[4.76], m:1, esp:["CH₃COOH","CH₃COO⁻"], C:0.1},
+  {id:"bic",  n:{es:"Bicarbonato de sodio NaHCO₃",en:"Sodium bicarbonate NaHCO₃",va:"Bicarbonat de sodi NaHCO₃"},
+              pKa:[6.35,10.33], m:1, esp:["H₂CO₃","HCO₃⁻","CO₃²⁻"], C:0.05},
+  {id:"carb", n:{es:"Carbonato de sodio Na₂CO₃",en:"Sodium carbonate Na₂CO₃",va:"Carbonat de sodi Na₂CO₃"},
+              pKa:[6.35,10.33], m:2, esp:["H₂CO₃","HCO₃⁻","CO₃²⁻"], C:0.05},
+  {id:"eti",  n:{es:"Etilendiamina",en:"Ethylenediamine",va:"Etilendiamina"},
+              pKa:[7.08,9.89], m:2, esp:["enH₂²⁺","enH⁺","en"], C:0.05},
+  {id:"fos2", n:{es:"Fosfato de sodio Na₃PO₄",en:"Sodium phosphate Na₃PO₄",va:"Fosfat de sodi Na₃PO₄"},
+              pKa:[2.15,7.20,12.35], m:3, esp:["H₃PO₄","H₂PO₄⁻","HPO₄²⁻","PO₄³⁻"], C:0.05},
+  {id:"cus",  n:{es:"— Personalizado —",en:"— Custom —",va:"— Personalitzat —"},
+              pKa:[4.76], m:0, esp:null, C:0.1}
+];
+
+/* ════════ INDICADORES ════════ */
+const IND = [
+  {id:"none", n:{es:"Sin indicador",en:"No indicator",va:"Sense indicador"}, sinRango:1,
+   lo:0, hi:14, A:[255,255,255,.05], B:[255,255,255,.05], cA:"incoloro", cB:"incoloro"},
+  {id:"azta", n:{es:"Azul de timol (intervalo ácido)",en:"Thymol blue (acid range)",va:"Blau de timol (interval àcid)"}, lo:1.2, hi:2.8, A:[206, 32, 41, 0.8], B:[236, 214, 40, 0.82], cA:"rojo", cB:"amarillo"},
+  {id:"dnp", n:{es:"2,4-Dinitrofenol",en:"2,4-Dinitrophenol",va:"2,4-Dinitrofenol"}, lo:2.4, hi:4.0, A:[255, 255, 255, 0.05], B:[236, 214, 40, 0.82], cA:"incoloro", cB:"amarillo"},
+  {id:"abf", n:{es:"Azul de bromofenol",en:"Bromophenol blue",va:"Blau de bromofenol"}, lo:3.0, hi:4.6, A:[236, 214, 40, 0.82], B:[92, 60, 165, 0.8], cA:"amarillo", cB:"azulvioleta"},
+  {id:"nme", n:{es:"Naranja de metilo",en:"Methyl orange",va:"Taronja de metil"}, lo:3.1, hi:4.4, A:[206, 32, 41, 0.8], B:[245, 150, 35, 0.85], cA:"rojo", cB:"naranja"},
+  {id:"vbc", n:{es:"Verde de bromocresol",en:"Bromocresol green",va:"Verd de bromocresol"}, lo:4.0, hi:5.6, A:[236, 214, 40, 0.82], B:[31, 111, 178, 0.75], cA:"amarillo", cB:"azul"},
+  {id:"rme", n:{es:"Rojo de metilo",en:"Methyl red",va:"Roig de metil"}, lo:4.4, hi:6.2, A:[206, 32, 41, 0.8], B:[236, 205, 45, 0.82], cA:"rojo", cB:"amarillo"},
+  {id:"tor", n:{es:"Azolitmina",en:"Azolitmin",va:"Azolitmina"}, lo:5.0, hi:8.0, A:[198, 55, 60, 0.7], B:[48, 92, 172, 0.7], cA:"rojo", cB:"azul"},
+  {id:"pbc", n:{es:"Púrpura de bromocresol",en:"Bromocresol purple",va:"Porpra de bromocresol"}, lo:5.2, hi:6.8, A:[236, 214, 40, 0.82], B:[130, 50, 140, 0.8], cA:"amarillo", cB:"purpura"},
+  {id:"abt", n:{es:"Azul de bromotimol",en:"Bromothymol blue",va:"Blau de bromotimol"}, lo:6.2, hi:7.6, A:[230, 212, 35, 0.8], B:[21, 101, 192, 0.75], cA:"amarillo", cB:"azul"},
+  {id:"rfe", n:{es:"Rojo de fenol",en:"Phenol red",va:"Roig de fenol"}, lo:6.4, hi:8.0, A:[236, 214, 40, 0.82], B:[214, 38, 52, 0.8], cA:"amarillo", cB:"rojo"},
+  {id:"rne", n:{es:"Rojo neutro",en:"Neutral red",va:"Roig neutre"}, lo:6.8, hi:8.0, A:[214, 38, 52, 0.8], B:[236, 205, 45, 0.82], cA:"rojo", cB:"amarillo"},
+  {id:"rcr", n:{es:"Rojo de cresol (intervalo alcalino)",en:"Cresol red (alkaline range)",va:"Roig de cresol (interval alcalí)"}, lo:7.2, hi:8.8, A:[236, 214, 40, 0.82], B:[214, 38, 52, 0.8], cA:"amarillo", cB:"rojo"},
+  {id:"aztb", n:{es:"Azul de timol (intervalo alcalino)",en:"Thymol blue (alkaline range)",va:"Blau de timol (interval alcalí)"}, lo:8.0, hi:9.6, A:[236, 214, 40, 0.82], B:[21, 101, 192, 0.78], cA:"amarillo", cB:"azul"},
+  {id:"fen", n:{es:"Fenolftaleína",en:"Phenolphthalein",va:"Fenolftaleïna"}, lo:8.0, hi:10.0, A:[255, 255, 255, 0.05], B:[224, 33, 138, 0.8], cA:"incoloro", cB:"rosa"},
+  {id:"tim", n:{es:"Timolftaleína",en:"Thymolphthalein",va:"Timolftaleïna"}, lo:9.4, hi:10.6, A:[255, 255, 255, 0.05], B:[26, 86, 168, 0.78], cA:"incoloro", cB:"azul"},
+  {id:"aliz", n:{es:"Amarillo de alizarina",en:"Alizarin yellow",va:"Groc d'alitzarina"}, lo:10.0, hi:12.0, A:[236, 206, 45, 0.8], B:[150, 100, 185, 0.8], cA:"amarillo", cB:"lila"}
+];
+const indNombre = I => I.n[LANG];
+const indEtiqueta = I => I.sinRango ? I.n[LANG] : `${I.n[LANG]} ${nf(I.lo,1)}–${nf(I.hi,1)}`;
+
+/* ════════ ESTADO ════════ */
+const S = {
+  sist:"ace", C0:0.1, V0:25, CT:0.1, dir:1, Vmax:50, V:12.5,
+  ind:"none", buffer:true, comp:false, pe:false, tab:"esp",
+  mix:false, sist2:"hcl", C2:0.1,
+  cus:{n:1, m:0, pKa:[4.76,8.00,11.00]},
+  cus2:{n:1, m:0, pKa:[8.00,10.00,12.00]}       // segundo componente personalizado (mezclas)
+};
+let M = null, playing = false, lastT = 0, hoverV = null, gotaT = null;
+
+const $ = id => document.getElementById(id);
+
+/* ════════ QUÍMICA ════════ */
+function alfas(h, Ka){
+  const n = Ka.length, t = new Array(n+1);
+  t[0] = Math.pow(h,n);
+  let p = 1;
+  for(let i=1;i<=n;i++){ p *= Ka[i-1]; t[i] = Math.pow(h,n-i)*p; }
+  let s = 0; for(let i=0;i<=n;i++) s += t[i];
+  for(let i=0;i<=n;i++) t[i] /= s;
+  return t;
+}
+function qBar(h, Ka){           // protones medios cedidos desde HnA
+  const a = alfas(h,Ka); let q = 0;
+  for(let i=1;i<a.length;i++) q += i*a[i];
+  return q;
+}
+/* Balance de cargas y de masas con varios componentes: cada uno aporta C·(n̄ − m)
+   (o C·(m − n̄) al valorar con ácido); las contribuciones simplemente se suman. */
+function volAt(pH, m){
+  const h = Math.pow(10,-pH), D = h - KW/h, cs = m.comps;
+  let A = 0;
+  if(m.dir > 0){
+    for(let i=0;i<cs.length;i++) A += cs[i].C*(qBar(h, cs[i].Ka) - cs[i].m);
+    return m.V0*(A - D)/(m.CT + D);
+  }
+  for(let i=0;i<cs.length;i++) A += cs[i].C*(cs[i].m - qBar(h, cs[i].Ka));
+  return m.V0*(A + D)/(m.CT - D);
+}
+function phAt(V, m){
+  let lo = m.pHlo, hi = m.pHhi;
+  for(let k=0;k<30;k++){
+    const md = (lo+hi)/2;
+    if((m.dir>0) === (volAt(md,m) < V)) lo = md; else hi = md;
+  }
+  return (lo+hi)/2;
+}
+
+/* sustancia definida por la usuaria (n protones, pKa libres); L = letra de la especie (A, B) */
+function sistCustom(c, id, L){
+  const n = c.n;
+  const pKa = c.pKa.slice(0,n).map(v=>isFinite(v)?v:7);
+  for(let i=1;i<n;i++) if(pKa[i] <= pKa[i-1]) pKa[i] = pKa[i-1] + 0.5;   // K1 > K2 > K3
+  const gen = ["H"+(n>1?["","₂","₃"][n-1]:"")+L];
+  for(let i=1;i<=n;i++){
+    const h = n-i, q = i===1?"⁻":(i===2?"²⁻":"³⁻");
+    gen.push((h===0?"":"H"+(h>1?["","₂"][h-1]:""))+L+q);
+  }
+  return {id, n:{es:"Personalizado",en:"Custom",va:"Personalitzat"}, pKa, m:Math.min(c.m,n), esp:gen, C:0.1};
+}
+function sistema(){
+  const s = SIST.find(x=>x.id===S.sist);
+  return s.id !== "cus" ? s : sistCustom(S.cus, "cus", "A");
+}
+
+/* Componentes del analito: el primero siempre, el segundo si hay mezcla.
+   Mezclas admitidas: de ácidos entre sí (m = 0) o de bases entre sí (m > 0). */
+function comps(){
+  const mk = (s, C) => ({id:s.id, nombre:s.n[LANG], pKa:s.pKa, Ka:s.pKa.map(p=>Math.pow(10,-p)),
+                         n:s.pKa.length, m:s.m, esp:s.esp, fuerte:!!s.fuerte, C});
+  const out = [mk(sistema(), S.C0)];
+  if(S.mix){
+    const s2 = S.sist2 === "cus" ? sistCustom(S.cus2, "cus2", "B") : SIST.find(x=>x.id===S.sist2);
+    if(s2) out.push(mk(s2, S.C2));
+  }
+  if(out.length === 2 && out[0].id === "cus" && out[1].id === "cus2"){   // ambos personalizados
+    out[0].nombre += " 1"; out[1].nombre += " 2";
+  }
+  return out;
+}
+const grupoPrim = () => sistema().m === 0 ? "A" : "B";
+function candidatos2(){
+  const g = grupoPrim();
+  const l = SIST.filter(x=> x.id!=="cus" && x.id!==S.sist && (x.m===0?"A":"B")===g);
+  l.push(SIST.find(x=>x.id==="cus"));          // el segundo componente también puede ser personalizado
+  return l;
+}
+function validarMezcla(){
+  const c = candidatos2();
+  if(!c.some(x=>x.id===S.sist2)){
+    const pref = grupoPrim()==="A" ? ["ace","hcl","for","hf"] : ["nh3","naoh","carb","met"];
+    const d = pref.map(id=>c.find(x=>x.id===id)).find(Boolean) || c[0];
+    S.sist2 = d.id; S.C2 = d.C; $("C2").value = d.C;
+  }
+  actualizarCus2M();
+}
+/* Etapas de neutralización, ordenadas por pKa: ácidos de menor a mayor pKa al valorar
+   con base; bases de mayor a menor pKa del ácido conjugado al valorar con ácido.
+   Las etapas con idéntico pKa (p. ej. CO₃²⁻ y HCO₃⁻ → H₂CO₃) se funden en una sola. */
+function etapas(cs, dir){
+  const st = [];
+  cs.forEach(c=>{
+    if(dir > 0) for(let i=c.m;i<c.n;i++) st.push({pKa:c.pKa[i], C:c.C, fuerte:c.fuerte});
+    else for(let i=c.m-1;i>=0;i--) st.push({pKa:c.pKa[i], C:c.C, fuerte:c.fuerte});
+  });
+  st.sort((a,b)=> dir>0 ? a.pKa-b.pKa : b.pKa-a.pKa);
+  const out = [];
+  st.forEach(e=>{
+    const l = out[out.length-1];
+    if(l && Math.abs(l.pKa-e.pKa) < 1e-9){ l.C += e.C; l.fuerte = l.fuerte && e.fuerte; }
+    else out.push({...e});
+  });
+  return out;
+}
+
+function construir(){
+  const cs = comps();
+  const m = {comps:cs, V0:S.V0, CT:S.CT, dir:S.dir,
+             fuerte:cs.every(c=>c.fuerte), nombre:cs.map(c=>c.nombre).join(" + ")};
+
+  // asíntota impuesta por el pH del propio valorante
+  if(S.dir > 0){
+    const h = (-S.CT + Math.sqrt(S.CT*S.CT + 4*KW))/2;
+    m.pHlo = -1.6; m.pHhi = -LG(h) - 0.0015;
+  }else{
+    const h = ( S.CT + Math.sqrt(S.CT*S.CT + 4*KW))/2;
+    m.pHlo = -LG(h) + 0.0015; m.pHhi = 15.6;
+  }
+
+  m.etapas = etapas(cs, S.dir);
+  m.nEq = m.etapas.length;
+  m.Veq = []; let acum = 0;
+  m.etapas.forEach(e=>{ acum += e.C*S.V0/S.CT; m.Veq.push(acum); });
+  m.pHeq = m.Veq.map(v=>phAt(v,m));
+  m.pH0 = phAt(0,m);
+
+  // curva: malla uniforme en pH (densa donde la curva salta en V)
+  const N = 5200, pts = [];
+  for(let i=0;i<=N;i++){
+    const pH = m.pHlo + (m.pHhi-m.pHlo)*i/N;
+    const V = volAt(pH,m);
+    if(V >= -1e-9 && V <= S.Vmax*1.001) pts.push([Math.max(V,0), pH]);
+  }
+  if(S.dir < 0) pts.reverse();
+  m.pts = pts;
+
+  // malla uniforme en V para derivada y tabla
+  const G = 500; m.gV = []; m.gPH = [];
+  for(let i=0;i<=G;i++){ const V = S.Vmax*i/G; m.gV.push(V); m.gPH.push(phAt(V,m)); }
+  m.gD = m.gPH.map((_,i)=>{
+    if(i===0||i===G) return 0;
+    return (m.gPH[i+1]-m.gPH[i-1])/(m.gV[i+1]-m.gV[i-1]);
+  });
+  // valorar con ácido (dir<0) hace que el pH descienda: ΔpH/ΔV es negativo en todo el
+  // recorrido. Para el pico de la derivada (gráfico y detección del máximo) se usa
+  // siempre la magnitud |ΔpH/ΔV|, que es la forma habitual de representarla y funciona
+  // igual con valorante ácido o básico; el signo real se conserva en m.gD para la tabla.
+  m.gDabs = m.gD.map(Math.abs);
+  m.dMax = Math.max(...m.gDabs, 1e-6);
+
+  // semiequivalencias (pKa aparentes) y zonas tampón (10–90 % de cada etapa).
+  // En una mezcla, el pH de la semiequivalencia solo coincide con el pKa si la etapa
+  // está bien separada de las vecinas (≥ 2 unidades de pKa); si no, se omite.
+  m.half = [];
+  m.etapas.forEach((e,i)=>{
+    if(e.fuerte) return;
+    const a = i ? m.Veq[i-1] : 0, b = m.Veq[i], V = (a+b)/2;
+    if(S.mix){
+      const vec = [m.etapas[i-1], m.etapas[i+1]].filter(Boolean);
+      if(vec.some(v=> Math.abs(v.pKa - e.pKa) < 2)) return;
+    }
+    if(V <= S.Vmax) m.half.push([V, e.pKa, a+0.1*(b-a), b-0.1*(b-a)]);
+  });
+
+  // referencia: mismo montaje con un electrolito fuerte de idéntica concentración
+  m.comp = null;
+  if(S.comp && !m.fuerte){
+    const Ctot = cs.reduce((a,c)=>a+c.C, 0);
+    const cm = {comps:[{Ka:[Math.pow(10, S.dir>0 ? 6 : -20)], n:1, m:S.dir>0?0:1, C:Ctot}],
+                V0:S.V0, CT:S.CT, dir:S.dir, pHlo:m.pHlo, pHhi:m.pHhi};
+    const cp = [];
+    for(let i=0;i<=2600;i++){
+      const pH = cm.pHlo + (cm.pHhi-cm.pHlo)*i/2600;
+      const V = volAt(pH, cm);
+      if(V >= -1e-9 && V <= S.Vmax*1.001) cp.push([Math.max(V,0), pH]);
+    }
+    if(S.dir < 0) cp.reverse();
+    m.comp = cp;
+  }
+  return m;
+}
+
+/* ════════ COLOR DEL INDICADOR ════════ */
+function indicador(){ return IND.find(x=>x.id===S.ind); }
+function colorAt(pH){
+  const I = indicador();
+  const t = Math.max(0, Math.min(1, (pH - I.lo)/(I.hi - I.lo)));
+  const c = [0,1,2,3].map(k=>I.A[k] + (I.B[k]-I.A[k])*t);
+  return {css:`rgba(${c[0].toFixed(0)},${c[1].toFixed(0)},${c[2].toFixed(0)},${c[3].toFixed(3)})`, t};
+}
+/* El punto final se aprecia cuando aparece el color de la forma hacia la que
+   evoluciona el pH: valorando con base, en el extremo básico del intervalo;
+   valorando con ácido, en el extremo ácido. */
+function viraje(){
+  const I = indicador();
+  if(I.id === "none" || !M) return null;
+  const pH = S.dir > 0 ? I.hi : I.lo;
+  const color = col(S.dir > 0 ? I.cB : I.cA);
+  if(pH <= M.pHlo || pH >= M.pHhi) return {pH, color, V:NaN, dentro:false};
+  const V = volAt(pH, M);
+  return {pH, color, V, dentro: V > 0 && V < S.Vmax*1.5};
+}
+function nombreColor(pH){
+  const I = indicador();
+  if(I.id==="none") return t("sinInd");
+  if(pH <= I.lo) return col(I.cA);
+  if(pH >= I.hi) return col(I.cB);
+  return t("virando", {a:col(I.cA), b:col(I.cB)});
+}
+
+/* ════════ LIENZOS ════════ */
+function tok(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function prep(cv){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, 2.5);
+  cv.width = Math.max(1, Math.round(r.width*dpr));
+  cv.height = Math.max(1, Math.round(r.height*dpr));
+  const x = cv.getContext("2d");
+  x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0,0,r.width,r.height);
+  return {x, w:r.width, h:r.height};
+}
+function pasoBonito(span, objetivo){
+  const bruto = span/objetivo, mag = Math.pow(10, Math.floor(LG(bruto))), r = bruto/mag;
+  return (r<1.5?1:r<3.5?2:r<7.5?5:10)*mag;
+}
+function ejes(x, L, T, W, H, xmin, xmax, ymin, ymax, xlab, ylab, ystep){
+  const ink3 = tok("--ink-muted"), rule = tok("--border");
+  const px = v => L + (v-xmin)/(xmax-xmin)*W;
+  const py = v => T + H - (v-ymin)/(ymax-ymin)*H;
+  x.font = '10px "IBM Plex Mono", monospace';
+  x.lineWidth = 1;
+  const xs = pasoBonito(xmax-xmin, 7);
+  for(let v=0; v<=xmax+1e-9; v+=xs){
+    if(v<xmin-1e-9) continue;
+    const X = Math.round(px(v))+.5;
+    x.strokeStyle = rule; x.beginPath(); x.moveTo(X,T); x.lineTo(X,T+H); x.stroke();
+    x.fillStyle = ink3; x.textAlign = "center"; x.textBaseline = "top";
+    x.fillText(nf(v, xs<0.01?3:xs<0.1?2:xs<1?1:0), X, T+H+7);
+  }
+  const ys = ystep || pasoBonito(ymax-ymin, 6);
+  for(let v=Math.ceil(ymin/ys)*ys; v<=ymax+1e-9; v+=ys){
+    const Y = Math.round(py(v))+.5;
+    x.strokeStyle = rule; x.beginPath(); x.moveTo(L,Y); x.lineTo(L+W,Y); x.stroke();
+    x.fillStyle = ink3; x.textAlign = "right"; x.textBaseline = "middle";
+    x.fillText(nf(v, ys<1?(ys<0.15?2:1):0), L-8, Y);
+  }
+  x.strokeStyle = tok("--border-strong"); x.lineWidth = 1.2;
+  x.beginPath(); x.moveTo(L+.5,T); x.lineTo(L+.5,T+H+.5); x.lineTo(L+W,T+H+.5); x.stroke();
+  x.fillStyle = ink3; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.font = '10px "IBM Plex Mono", monospace';
+  x.fillText(xlab, L+W/2, T+H+30);
+  x.save(); x.translate(13, T+H/2); x.rotate(-Math.PI/2);
+  x.textAlign = "center"; x.fillText(ylab, 0, 0); x.restore();
+  return {px, py};
+}
+
+function dibujarPrincipal(){
+  const cv = $("cMain"), {x,w,h} = prep(cv);
+  const L = 52, T = 14, R = 16, B = 40, W = w-L-R, H = h-T-B;
+  if(W<40||H<40) return;
+  const xmin = 0, xmax = S.Vmax, ymin = 0, ymax = 14;
+  const I = indicador();
+
+  // banda de viraje del indicador, con el propio degradado del indicador
+  if(I.id !== "none"){
+    const yA = T + H - (Math.min(I.hi,14)/14)*H, yB = T + H - (Math.max(I.lo,0)/14)*H;
+    const g = x.createLinearGradient(0,yB,0,yA);
+    const ca = `rgba(${I.A[0]},${I.A[1]},${I.A[2]},.30)`, cb = `rgba(${I.B[0]},${I.B[1]},${I.B[2]},.30)`;
+    g.addColorStop(0,ca); g.addColorStop(1,cb);
+    x.fillStyle = g; x.fillRect(L, yA, W, yB-yA);
+  }
+
+  const {px,py} = ejes(x,L,T,W,H,xmin,xmax,ymin,ymax,t("axV"),"pH",2);
+
+  // zonas tampón: del 10 % al 90 % de cada etapa de neutralización
+  if(S.buffer && M.half.length){
+    x.fillStyle = tok("--accent-soft"); x.globalAlpha = .6;
+    M.half.forEach(([,,a,b])=>{
+      if(b > a && a < xmax) x.fillRect(px(a), T, px(Math.min(b,xmax))-px(a), H);
+    });
+    x.globalAlpha = 1;
+  }
+
+  // curva completa (fantasma) y tramo ya añadido
+  const trazo = (desde, hasta, color, ancho)=>{
+    x.beginPath(); let empez = false;
+    for(const [V,pH] of M.pts){
+      if(V < desde-1e-9 || V > hasta+1e-9) continue;
+      const X = px(V), Y = py(Math.max(0,Math.min(14,pH)));
+      empez ? x.lineTo(X,Y) : (x.moveTo(X,Y), empez=true);
+    }
+    x.strokeStyle = color; x.lineWidth = ancho;
+    x.lineJoin = "round"; x.lineCap = "round"; x.stroke();
+  };
+  trazo(0, xmax, tok("--border-strong"), 1.6);
+
+  // referencia de electrolito fuerte, en la misma escala de pH
+  if(M.comp){
+    x.beginPath(); let e2 = false;
+    for(const [V,pH] of M.comp){
+      const X = px(V), Y = py(Math.max(0,Math.min(14,pH)));
+      e2 ? x.lineTo(X,Y) : (x.moveTo(X,Y), e2 = true);
+    }
+    x.setLineDash([5,4]); x.strokeStyle = tok("--s2"); x.lineWidth = 1.8;
+    x.lineJoin = "round"; x.stroke(); x.setLineDash([]);
+  }
+
+  // marcas de equivalencia (solo si se pide)
+  if(S.pe) M.Veq.forEach((V,i)=>{
+    if(V > xmax) return;
+    const X = px(V), Y = py(Math.max(0,Math.min(14,M.pHeq[i])));
+    x.setLineDash([4,4]); x.strokeStyle = tok("--accent-2"); x.lineWidth = 1.3; x.globalAlpha = .85;
+    x.beginPath(); x.moveTo(X, T); x.lineTo(X, T+H); x.stroke();
+    x.setLineDash([]); x.globalAlpha = 1;
+    x.fillStyle = tok("--surface"); x.beginPath(); x.arc(X,Y,5,0,7); x.fill();
+    x.strokeStyle = tok("--accent-2"); x.lineWidth = 2.2; x.beginPath(); x.arc(X,Y,4.4,0,7); x.stroke();
+    x.fillStyle = tok("--accent-2"); x.font = '600 10px "IBM Plex Mono", monospace';
+    x.textAlign = X > L+W-70 ? "right" : "left"; x.textBaseline = "top";
+    x.fillText(t("annPE") + (M.nEq>1?subN(i+1):"") + " " + nf(V,dV()) + " mL", X + (X>L+W-70?-6:6), T+3+(M.nEq>1 ? (i%3)*12 : 0));   // escalonadas para que no se pisen
+  });
+
+  // semiequivalencias / pKa
+  if(S.buffer) M.half.forEach(([V,pk])=>{
+    if(V > xmax) return;
+    const X = px(V), Y = py(Math.max(0,Math.min(14,pk)));
+    x.setLineDash([1.5,3]); x.strokeStyle = tok("--ink-muted"); x.lineWidth = 1;
+    x.beginPath(); x.moveTo(X, Y); x.lineTo(X, T+H); x.stroke();
+    x.moveTo(L,Y); x.beginPath(); x.moveTo(L,Y); x.lineTo(X,Y); x.stroke();
+    x.setLineDash([]);
+    x.fillStyle = tok("--ink-secondary"); x.font = '10px "IBM Plex Mono", monospace';
+    x.textAlign = "left"; x.textBaseline = "bottom";
+    x.fillText(t("annPKa") + " " + nf(pk,2), X+5, Y-4);
+  });
+
+  trazo(0, Math.min(S.V, xmax), tok("--accent"), 2.6);
+
+  // punto final: pH del extremo del intervalo en el que se aprecia el viraje
+  const vir = viraje();
+  if(vir && vir.dentro && vir.V <= xmax){
+    const VX = px(vir.V), VY = py(Math.max(0, Math.min(14, vir.pH)));
+    x.strokeStyle = tok("--accent-2"); x.lineWidth = 1.2; x.globalAlpha = .75;
+    x.beginPath(); x.moveTo(L, VY); x.lineTo(VX, VY); x.stroke(); x.globalAlpha = 1;
+    x.save(); x.translate(VX, VY); x.rotate(Math.PI/4);
+    x.fillStyle = tok("--accent-2"); x.fillRect(-4.2,-4.2,8.4,8.4);
+    x.strokeStyle = tok("--surface"); x.lineWidth = 2; x.strokeRect(-4.2,-4.2,8.4,8.4);
+    x.restore();
+    x.fillStyle = tok("--accent-2"); x.font = '600 10px "IBM Plex Mono", monospace';
+    const der = VX > L+W-92;
+    x.textAlign = der ? "right" : "left"; x.textBaseline = "bottom";
+    x.fillText(t("annEnd", {v:nf(vir.V,2)}), VX + (der?-8:8), VY-7);
+  }
+
+  // punto actual
+  const pH = phAt(S.V, M), X = px(Math.min(S.V,xmax)), Y = py(Math.max(0,Math.min(14,pH)));
+  x.fillStyle = tok("--accent"); x.beginPath(); x.arc(X,Y,5.6,0,7); x.fill();
+  x.strokeStyle = tok("--surface"); x.lineWidth = 2; x.beginPath(); x.arc(X,Y,5.6,0,7); x.stroke();
+
+  // cruz de exploración
+  if(hoverV !== null){
+    const hp = phAt(hoverV, M), HX = px(hoverV), HY = py(Math.max(0,Math.min(14,hp)));
+    x.setLineDash([2,3]); x.strokeStyle = tok("--ink-muted"); x.lineWidth = 1;
+    x.beginPath(); x.moveTo(HX,T); x.lineTo(HX,T+H); x.moveTo(L,HY); x.lineTo(L+W,HY); x.stroke();
+    x.setLineDash([]);
+    x.fillStyle = tok("--ink"); x.beginPath(); x.arc(HX,HY,3.4,0,7); x.fill();
+  }
+  return {px,py,L,T,W,H};
+}
+
+function dibujarDeriv(){
+  const cv = $("cSec"), {x,w,h} = prep(cv);
+  const L = 52, T = 14, R = 16, B = 40, W = w-L-R, H = h-T-B;
+  if(W<40||H<40) return;
+  const ymax = M.dMax*1.12;
+  const {px,py} = ejes(x,L,T,W,H,0,S.Vmax,0,ymax,t("axV"),t("axD"));
+  x.beginPath();
+  for(let i=1;i<M.gV.length-1;i++){
+    const X = px(M.gV[i]), Y = py(M.gDabs[i]);
+    i===1 ? x.moveTo(X,Y) : x.lineTo(X,Y);
+  }
+  x.strokeStyle = tok("--deriv"); x.lineWidth = 2; x.lineJoin = "round"; x.stroke();
+  x.lineTo(px(S.Vmax), py(0)); x.lineTo(px(0), py(0)); x.closePath();
+  x.globalAlpha = .12; x.fillStyle = tok("--deriv"); x.fill(); x.globalAlpha = 1;
+
+  if(S.pe) M.Veq.forEach((V,i)=>{
+    if(V > S.Vmax) return;
+    const X = px(V);
+    x.setLineDash([4,4]); x.strokeStyle = tok("--accent-2"); x.lineWidth = 1.2; x.globalAlpha=.85;
+    x.beginPath(); x.moveTo(X,T); x.lineTo(X,T+H); x.stroke(); x.setLineDash([]); x.globalAlpha=1;
+  });
+  const X = px(Math.min(S.V,S.Vmax));
+  x.strokeStyle = tok("--accent"); x.lineWidth = 1.6;
+  x.beginPath(); x.moveTo(X,T); x.lineTo(X,T+H); x.stroke();
+}
+
+function dibujarEsp(){
+  const cv = $("cEsp"), {x,w,h} = prep(cv);
+  const L = 52, T = 14, R = 62, B = 40, W = w-L-R, H = h-T-B;
+  if(W<40||H<40) return;
+  const {px,py} = ejes(x,L,T,W,H,0,14,0,1,"pH",t("axAlpha"),0.25);
+  const cols = [tok("--series-b"),tok("--s2"),tok("--s3"),tok("--s4")];
+  // componente 1: trazo continuo; componente 2 (mezcla): trazo discontinuo
+  let ci = -1;
+  M.comps.forEach(c=>{
+    if(c.fuerte) return;
+    ci++;
+    for(let k=0;k<=c.n;k++){
+      x.beginPath();
+      let best = -1, bx = 0, by = 0;
+      for(let i=0;i<=280;i++){
+        const pH = 14*i/280, a = alfas(Math.pow(10,-pH), c.Ka)[k];
+        const X = px(pH), Y = py(a);
+        i===0 ? x.moveTo(X,Y) : x.lineTo(X,Y);
+        if(a > best){ best = a; bx = X; by = Y; }
+      }
+      x.strokeStyle = cols[k%4]; x.lineWidth = 2; x.lineJoin = "round";
+      x.setLineDash(ci ? [6,3] : []); x.stroke(); x.setLineDash([]);
+      if(best > 0.12){
+        x.fillStyle = tok("--ink-secondary"); x.font = '600 10px "IBM Plex Mono", monospace';
+        x.textAlign = "center"; x.textBaseline = "bottom";
+        const lx = Math.max(L+22, Math.min(bx, L+W-22));
+        x.fillText(c.esp[k] || ("α"+k), lx, Math.max(T+11, by-7));
+      }
+    }
+  });
+  const pH = phAt(S.V, M), X = px(Math.max(0,Math.min(14,pH)));
+  x.strokeStyle = tok("--accent"); x.lineWidth = 1.6; x.setLineDash([4,3]);
+  x.beginPath(); x.moveTo(X,T); x.lineTo(X,T+H); x.stroke(); x.setLineDash([]);
+  x.fillStyle = tok("--accent"); x.font = '600 10px "IBM Plex Mono", monospace';
+  x.textAlign = X > L+W-46 ? "right" : "left"; x.textBaseline = "top";
+  x.fillText("pH " + nf(pH,2), X + (X>L+W-46?-5:5), T+1);
+}
+
+/* ════════ MONTAJE (SVG) ════════ */
+function pintarRig(){
+  const cap = [1,2,5,10,25,50,100,150,200,250,300,400,500].find(c=>c>=S.Vmax-1e-9) || 500;
+  const g = $("bur-ticks");
+  if(g.dataset.cap !== String(cap)){
+    g.dataset.cap = String(cap);
+    let s = "";
+    for(let i=0; i<=10; i++){
+      const v = cap*i/10, y = 16 + (i/10)*278;
+      s += `<line x1="54" y1="${y.toFixed(1)}" x2="${i%2===0?68:62}" y2="${y.toFixed(1)}"/>`;
+      if(i%2===0) s += `<text x="84" y="${(y+3).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="var(--ink-muted)" text-anchor="end" stroke="none">${+v.toFixed(2)}</text>`;
+    }
+    g.innerHTML = s;
+  }
+  const frac = Math.max(0, Math.min(1, S.V/cap));
+  const liq = $("bur-liq"), nivel0 = 16 + frac*278;
+  liq.setAttribute("y", nivel0.toFixed(1));
+  liq.setAttribute("height", Math.max(0, 278 - frac*278).toFixed(1));
+  const men = $("menisco");
+  men.setAttribute("cy", nivel0.toFixed(1));
+  men.style.opacity = frac >= 1 ? 0 : .8;
+
+  const pH = phAt(S.V, M), c = colorAt(pH);
+  const nivel = 32 + Math.min(20, (S.V/Math.max(S.Vmax,1))*20);
+  const ml = $("mat-liq");
+  ml.setAttribute("y", (424 - nivel).toFixed(1));
+  ml.setAttribute("height", nivel.toFixed(1));
+  ml.setAttribute("fill", c.css);
+  $("gota").classList.toggle("on", playing);
+  $("llave").setAttribute("transform", playing ? "rotate(90 70 311)" : "");
+}
+
+/* ════════ LECTURAS ════════ */
+function pintarLecturas(){
+  const pH = phAt(S.V, M), h = Math.pow(10,-pH);
+  $("rd-ph").textContent = nf(pH,2);
+  $("rd-v").textContent = nf(S.V,dV()) + " mL";
+  const Vt = M.Veq.length ? M.Veq[M.Veq.length-1] : 0;
+  $("rd-f").textContent = Vt ? nf(S.V/Vt,3) : "—";
+  $("rd-h").textContent = expo(h);
+  const partes = M.comps.filter(c=>!c.fuerte).map(c=>{
+    const a = alfas(h, c.Ka);
+    let k = 0; for(let i=1;i<a.length;i++) if(a[i] > a[k]) k = i;
+    return (c.esp[k] || "—") + " (" + nf(a[k]*100,0) + " %)";
+  });
+  $("rd-esp").innerHTML = partes.length ? partes.join("<br>") : "—";
+  const col = colorAt(pH);
+  $("rd-swatch").style.background = col.css;
+  $("rd-colname").textContent = nombreColor(pH);
+
+  const eqV = M.Veq.length ? M.Veq[0] : Infinity;
+  let etapa, cls;
+  const cerca = M.Veq.some(v=>Math.abs(S.V-v) < Math.max(0.02, v*0.002));
+  if(cerca){ etapa = t("stAt"); cls = "dot eq"; }
+  else if(!M.Veq.length){ etapa = t("stNone"); cls = "dot"; }
+  else if(S.V < eqV){ etapa = t("stBefore"); cls = "dot"; }
+  else if(S.V > M.Veq[M.Veq.length-1]){ etapa = t("stExcess"); cls = "dot after"; }
+  else { etapa = t("stBetween"); cls = "dot"; }
+  $("rd-stage").textContent = etapa;
+  $("rd-dot").className = cls;
+
+  // marcador vivo sobre la escala de pH
+  $("phmark").style.left = (Math.max(0, Math.min(14, pH))/14*100).toFixed(2) + "%";
+  $("phmark-v").textContent = "pH " + nf(pH,2);
+}
+
+/* Escala de pH: rótulos fijos y marcas del ensayo en curso */
+function pintarEscalaFija(){
+  $("phticks").innerHTML = [0,2,4,6,8,10,12,14]
+    .map(v=>`<span style="left:${(v/14*100).toFixed(2)}%">${v}</span>`).join("");
+}
+function pintarEscala(){
+  const I = indicador(), pc = p => (Math.max(0,Math.min(14,p))/14*100).toFixed(2);
+  let h = "";
+  if(I.id !== "none"){
+    const a = +pc(I.lo), b = +pc(I.hi);
+    h += `<div class="phbar-int" style="left:${a}%;width:${(b-a).toFixed(2)}%"
+          title="${t("tipInt",{i:indEtiqueta(I)})}"></div>`;
+  }
+  if(S.pe) M.pHeq.forEach((p,i)=>{
+    h += `<div class="phbar-notch" style="left:${pc(p)}%"
+          title="${t("tipPE",{k:M.nEq>1?" "+(i+1):"", p:nf(p,2)})}"></div>`;
+  });
+  $("ph-overlay").innerHTML = h;
+}
+
+/* Constantes de acidez del analito: pKa de la forma protonada y, si la especie
+   inicial puede captar protones, los pKb correspondientes (pKb = 14 − pKa conjugado). */
+function pintarConstantes(){
+  const box = $("consts"), sub = ["","₁","₂","₃"];
+  const mezcla = M.comps.length > 1;
+  let h = "";
+  M.comps.forEach((c,ci)=>{
+    if(mezcla) h += `<div class="c wide comp"><span class="lbl" title="${c.nombre}">${ci+1} · ${c.nombre}</span></div>`;
+    if(c.fuerte){
+      h += `<div class="c wide"><span class="lbl">${t("cStrong")}</span>
+        <b style="font-size:12.5px">${t("cStrong2")}</b>
+        <span class="ka">${t("cStrong3")}</span></div>`;
+      return;
+    }
+    c.pKa.forEach((p,i)=>{
+      h += `<div class="c"><span class="lbl">pK<sub>a${c.n>1?sub[i+1]:""}</sub></span>
+        <b>${nf(p,2)}</b><span class="ka">K<sub>a</sub> ${expo(Math.pow(10,-p))}</span></div>`;
+    });
+    for(let j=1;j<=c.m;j++){
+      const pkb = 14 - c.pKa[c.m-j];
+      h += `<div class="c"><span class="lbl">pK<sub>b${c.m>1?sub[j]:""}</sub></span>
+        <b>${nf(pkb,2)}</b><span class="ka">K<sub>b</sub> ${expo(Math.pow(10,-pkb))}</span></div>`;
+    }
+  });
+  box.innerHTML = h;
+}
+
+/* ordinal del punto de equivalencia, según el idioma (1.er, 2.º…; 1r, 2n…; 1st, 2nd…) */
+function ordinal(n){
+  const O = {es:["1.er","2.º","3.er","4.º","5.º","6.º"],
+             va:["1r","2n","3r","4t","5é","6é"],
+             en:["1st","2nd","3rd","4th","5th","6th"]};
+  return (O[LANG] && O[LANG][n-1]) || (n + ".º");
+}
+function pintarTira(){
+  const I = indicador();
+  let html = "";
+  if(!M.Veq.length){
+    html = `<div class="cell"><span class="k">${t("cellNoEq")}</span>
+      <span class="v">—</span><span class="n">${t("cellNoEqN")}</span></div>`;
+  } else {
+    M.Veq.forEach((V,i)=>{
+      const act = Math.abs(S.V - V) < Math.max(0.05, V*0.004);
+      html += `<div class="cell ${act?"mark":""}"><span class="k">${t("cellPE")}${M.nEq>1?" "+(i+1):""}</span>
+        <span class="v">${nf(V,dV())} mL</span><span class="n">pH = ${nf(M.pHeq[i],2)}</span></div>`;
+    });
+    html += `<div class="cell"><span class="k">${t("cellPH0")}</span>
+      <span class="v">${nf(M.pH0,2)}</span><span class="n">${t("cellPH0n")}</span></div>`;
+    // salto de pH de cada P. E.: entre el 99 % y el 101 % de V_eq (±1 %), el criterio habitual
+    // para valorar si un indicador visual es utilizable (ΔpH ≥ 2). El ±0,1 % se reserva para la
+    // cuantitatividad (99,9 %), donde el salto tiende a cero en el límite. Al ser relativo, refleja
+    // la dilución con cualquier volumen de equivalencia.
+    M.Veq.forEach((V,i)=>{
+      const sj = Math.abs(phAt(V*1.01, M) - phAt(V*0.99, M));
+      html += `<div class="cell"><span class="k">${t("cellJump",{o:ordinal(i+1)})}</span>
+        <span class="v">${nf(sj,2)} ${t("uds")}</span>
+        <span class="n">${t("cellJumpN")}</span></div>`;
+    });
+
+    const vir = viraje();
+    if(vir){
+      let ri = 0;
+      M.pHeq.forEach((p,i)=>{ if(Math.abs(p-vir.pH) < Math.abs(M.pHeq[ri]-vir.pH)) ri = i; });
+      const ref = M.Veq[ri];
+      const err = vir.dentro ? (vir.V - ref)/ref*100 : NaN;
+      const malo = !vir.dentro || Math.abs(err) > 0.5;
+      html += `<div class="cell"><span class="k">${t("cellEnd")}</span>
+        <span class="v ${vir.dentro?"":"warnv"}">${vir.dentro?nf(vir.V,2)+" mL":t("cellEndOut")}</span>
+        <span class="n">${t("cellEndN",{i:indNombre(I), c:vir.color, p:nf(vir.pH,1)})}</span></div>`;
+      html += `<div class="cell"><span class="k">${t("cellErr")}</span>
+        <span class="v ${malo?"warnv":""}">${vir.dentro?(err>0?"+":"")+nf(err,2)+" %":"—"}</span>
+        <span class="n">${vir.dentro?(Math.abs(err)<0.2?t("errGood"):Math.abs(err)<1?t("errOk"):t("errBad")):t("errOut")}</span></div>`;
+      // duración del viraje: volumen entre el extremo en que empieza el cambio de color y
+      // el extremo en que se aprecia el punto final, en gotas de 0,05 mL
+      if(vir.dentro){
+        const ini = S.dir > 0 ? I.lo : I.hi;
+        let V1 = (ini > M.pHlo && ini < M.pHhi) ? volAt(ini, M) : NaN;
+        const desde = !(V1 > 0);
+        if(desde) V1 = 0;
+        const dVv = Math.abs(vir.V - V1), g = dVv/0.05;
+        const cal = g <= 2 ? t("durNit") : g <= 5 ? t("durMed") : t("durGrad");
+        const nota = desde ? t("durNdesde",{v:nf(dVv,2)})
+                           : t("durN",{v:nf(dVv,2), a:nf(ini,1), b:nf(vir.pH,1)});
+        html += `<div class="cell"><span class="k">${t("cellDur")}</span>
+          <span class="v ${g>5?"warnv":""}">≈ ${nf(g, g<10?1:0)} ${t("gotas")}</span>
+          <span class="n">${nota} · ${cal}</span></div>`;
+      }
+    }
+  }
+  $("strip").innerHTML = html;
+}
+
+function pintarTabla(){
+  const tb = $("tabla").querySelector("tbody");
+  const filas = 61, out = [];
+  for(let i=0;i<filas;i++){
+    const V = S.Vmax*i/(filas-1);
+    const j = Math.round(i/(filas-1)*(M.gV.length-1));
+    const pH = M.gPH[j], d = M.gD[j];
+    const hh = Math.pow(10,-pH);
+    const mayo = M.comps.filter(c=>!c.fuerte).map(c=>{
+      const a = alfas(hh, c.Ka);
+      let k = 0; for(let q=1;q<a.length;q++) if(a[q] > a[k]) k = q;
+      return c.esp[k] || "—";
+    });
+    const hl = Math.abs(V - S.V) <= S.Vmax/(filas-1)/2;
+    out.push(`<tr class="${hl?"hl":""}"><td>${nf(V,dV())}</td><td>${nf(pH,3)}</td><td>${nf(d,3)}</td><td>${mayo.length?mayo.join(" · "):"—"}</td></tr>`);
+  }
+  tb.innerHTML = out.join("");
+}
+
+function pintarNotas(){
+  const iM = M.gDabs.indexOf(M.dMax);
+  $("note-deriv").innerHTML = M.Veq.length
+    ? t("noteDeriv", {x:nf(M.gV[iM],dV()), y:nf(M.Veq[0],dV()), z:nf(S.Vmax/500,S.Vmax<5?4:3)})
+    : t("noteDerivNo");
+  $("note-esp").innerHTML = M.fuerte
+    ? t("noteEspFuerte")
+    : t("noteEsp", {p:M.comps.filter(c=>!c.fuerte).map(c=>c.pKa.map(p=>nf(p,2)).join(" · ")).join(" | ")})
+      + (M.comps.filter(c=>!c.fuerte).length > 1 ? " " + t("noteEspMix") : "");
+}
+
+/* ════════ PINTADO GLOBAL ════════ */
+function pintar(){
+  dibujarPrincipal();
+  if(S.tab === "deriv") dibujarDeriv();
+  if(S.tab === "esp") M.fuerte ? prep($("cEsp")) : dibujarEsp();
+  if(S.tab === "tab") pintarTabla();
+  pintarRig(); pintarLecturas();
+}
+function recalcular(){
+  M = construir();
+  const tit = `${S.dir>0?"NaOH":"HCl"} ${fc(S.CT)} M`;
+  if(M.comps.length > 1){
+    $("curve-sub").textContent =
+      M.comps.map(c=>`${c.nombre} ${fc(c.C)} M`).join(" + ") + ` · ${nf(S.V0,1)} mL  ⟵  ${tit}`;
+  }else{
+    const c = M.comps[0];
+    const pkTxt = c.fuerte ? t("fuerte") : "pKa " + c.pKa.map(p=>nf(p,2)).join(" / ");
+    $("curve-sub").textContent =
+      `${c.nombre} · ${fc(S.C0)} M · ${nf(S.V0,1)} mL · ${pkTxt}  ⟵  ${tit}`;
+  }
+  pintarMezclaUI();
+  $("lg-comp").style.display = M.comp ? "" : "none";
+  $("rng").max = S.Vmax;
+  $("rng").step = Math.min(0.01, S.Vmax/1000);
+  $("rng").value = Math.min(S.V, S.Vmax);
+  $("lg-pka").style.display = M.half.length ? "" : "none";
+  $("lg-pe").style.display = (S.pe && M.Veq.length) ? "" : "none";
+  const vr = viraje();
+  $("lg-ind").style.display = indicador().id === "none" ? "none" : "";
+  $("lg-fin").style.display = (vr && vr.dentro) ? "" : "none";
+  $("tb-esp").disabled = false;
+  pintarConstantes(); pintarEscala(); pintarTira(); pintarNotas(); pintar();
+  if(S.tab === "tab") pintarTabla();
+}
+
+/* ════════ INTERFAZ ════════ */
+function poblar(){
+  const sa = $("sel-analito");
+  sa.innerHTML = "";
+  const gA = document.createElement("optgroup"); gA.label = t("gAcidos");
+  const gB = document.createElement("optgroup"); gB.label = t("gBases");
+  const gC = document.createElement("optgroup"); gC.label = t("gPropio");
+  SIST.forEach(s=>{
+    const o = document.createElement("option"); o.value = s.id; o.textContent = s.n[LANG];
+    (s.id==="cus" ? gC : (s.m===0 ? gA : gB)).appendChild(o);
+  });
+  sa.append(gA,gB,gC); sa.value = S.sist;
+
+  const si = $("sel-ind");
+  si.innerHTML = "";
+  IND.forEach(i=>{
+    const o = document.createElement("option"); o.value = i.id; o.textContent = indEtiqueta(i);
+    si.appendChild(o);
+  });
+  si.value = S.ind;
+  actualizarCusM();
+  poblar2();
+  actualizarCus2M();
+}
+function poblar2(){
+  const s2 = $("sel-analito2");
+  s2.innerHTML = "";
+  candidatos2().forEach(s=>{
+    const o = document.createElement("option"); o.value = s.id; o.textContent = s.n[LANG];
+    s2.appendChild(o);
+  });
+  s2.value = S.sist2;
+}
+function pintarMezclaUI(){
+  $("mix-box").hidden = !S.mix;
+  $("mix-conc").hidden = !S.mix;
+  $("custom-box2").hidden = !(S.mix && S.sist2 === "cus");
+  $("mix-note").hidden = !S.mix;
+  $("ck-mix").checked = S.mix;
+  $("lbl-c0").textContent = t(S.mix ? "fConcA" : "fConc");
+}
+/* Segundo componente personalizado: en una mezcla de ácidos solo cabe un ácido (forma totalmente
+   protonada); en una mezcla de bases, cualquier forma con algún protón ya cedido. */
+function actualizarCus2M(){
+  const n = S.cus2.n, sel = $("cus2-m"), acido = grupoPrim() === "A";
+  S.cus2.m = acido ? 0 : Math.max(1, Math.min(S.cus2.m, n));
+  sel.innerHTML = "";
+  for(let m = (acido?0:1); m <= (acido?0:n); m++){
+    const o = document.createElement("option"); o.value = m;
+    o.textContent = m===0 ? t("formAcido")
+                  : (m===n ? t("formBase") : t("formAnf", {n:m, s:m>1?"s":""}));
+    sel.appendChild(o);
+  }
+  sel.value = S.cus2.m;
+  [0,1,2].forEach(i=>{ $("p2ka"+i).parentElement.style.display = i < n ? "" : "none"; });
+}
+function actualizarCusM(){
+  const n = S.cus.n, sel = $("cus-m");
+  sel.innerHTML = "";
+  for(let m=0;m<=n;m++){
+    const o = document.createElement("option"); o.value = m;
+    o.textContent = m===0 ? t("formAcido")
+                  : (m===n ? t("formBase") : t("formAnf", {n:m, s:m>1?"s":""}));
+    sel.appendChild(o);
+  }
+  sel.value = Math.min(S.cus.m, n);
+  [0,1,2].forEach(i=>{ $("pka"+i).parentElement.style.display = i < n ? "" : "none"; });
+}
+
+/* ════════ CAMBIO DE IDIOMA ════════ */
+function idiomaInicial(){
+  try{ const g = localStorage.getItem("bureta-lang"); if(g && LOC[g]) return g; }catch(e){}
+  const n = (navigator.language || "es").toLowerCase();
+  if(n.startsWith("ca")) return "va";
+  if(n.startsWith("en")) return "en";
+  return "es";
+}
+function aplicarIdioma(lang){
+  LANG = LOC[lang] ? lang : "es";
+  try{ localStorage.setItem("bureta-lang", LANG); }catch(e){}
+  document.documentElement.lang = LANG === "va" ? "ca" : LANG;
+  document.querySelectorAll("[data-lang]").forEach(b=>
+    b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+  document.querySelectorAll("[data-i18n]").forEach(el=> el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el=> el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-title]").forEach(el=> el.title = t(el.dataset.i18nTitle));
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>
+    el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $("play").textContent = t(playing ? "btnPause" : "btnPlay");
+  $("copiar").textContent = t("btnCopy");
+  $("copiarCurva").textContent = t("btnCopyCurve");
+  poblar();
+  pintarEscalaFija();
+  recalcular();
+}
+/* Imagen del cuadro completo para copiar: título, sustancia/valorante/concentraciones,
+   gráfico y leyenda (sin botones ni deslizador) */
+function componerImagen(){
+  const cv = $("cMain"), cssW = cv.getBoundingClientRect().width, cssH = cv.getBoundingClientRect().height;
+  const k = cv.width / cssW, P = 14;
+  const mono = '"IBM Plex Mono", monospace', sans = '"IBM Plex Sans", system-ui, sans-serif', disp = '"Archivo", "Helvetica Neue", Arial, sans-serif';
+  const medir = document.createElement("canvas").getContext("2d");
+  // texto del encabezado, partido en líneas
+  const sub = $("curve-sub").textContent;
+  medir.font = `11px ${mono}`;
+  const lineasSub = []; let ln = "";
+  sub.split(" ").forEach(w=>{
+    const prueba = ln ? ln + " " + w : w;
+    if(medir.measureText(prueba).width > cssW - 2*P && ln){ lineasSub.push(ln); ln = w; } else ln = prueba;
+  });
+  if(ln) lineasSub.push(ln);
+  const hCab = P + 16 + lineasSub.length*15 + 10;
+  // leyenda: solo los elementos visibles
+  const items = [...document.querySelectorAll(".legend .lg")].filter(e=> getComputedStyle(e).display !== "none").map(e=>{
+    const i = e.querySelector("i"), cs = getComputedStyle(i);
+    return {txt: e.querySelector("span").textContent, rombo: i.classList.contains("rombo"),
+      col: cs.borderTopColor, est: cs.borderTopStyle, gr: parseFloat(cs.borderTopWidth) || 2.5,
+      bg: cs.backgroundColor, op: parseFloat(cs.opacity)};
+  });
+  medir.font = `11.5px ${sans}`;
+  let cx = P, cy = 0; const pos = [];
+  items.forEach(it=>{
+    const w = 18 + 6 + medir.measureText(it.txt).width;
+    if(cx + w > cssW - P && cx > P){ cx = P; cy += 20; }
+    pos.push([cx, cy]); cx += w + 14;
+  });
+  const hLeyenda = 11 + (items.length ? cy + 20 : 0) + 8;
+  const H = hCab + cssH + hLeyenda;
+  const c = document.createElement("canvas");
+  c.width = Math.round(cssW*k); c.height = Math.round(H*k);
+  const x = c.getContext("2d"); x.scale(k,k);
+  x.fillStyle = tok("--surface"); x.fillRect(0,0,cssW,H);
+  // encabezado
+  x.textBaseline = "alphabetic"; x.textAlign = "left";
+  x.fillStyle = tok("--ink"); x.font = `600 13px ${disp}`;
+  x.fillText($("curve-title").textContent, P, P+11);
+  x.fillStyle = tok("--ink-secondary"); x.font = `11px ${mono}`;
+  lineasSub.forEach((l,j)=> x.fillText(l, P, P+11+16+j*15));
+  x.strokeStyle = tok("--border"); x.lineWidth = 1;
+  x.beginPath(); x.moveTo(0,hCab-.5); x.lineTo(cssW,hCab-.5); x.stroke();
+  // gráfico
+  x.drawImage(cv, 0, hCab, cssW, cssH);
+  // leyenda
+  const y0 = hCab + cssH;
+  x.beginPath(); x.moveTo(0,y0+.5); x.lineTo(cssW,y0+.5); x.stroke();
+  items.forEach((it,j)=>{
+    const [ix,iy] = pos[j], yy = y0 + 11 + iy + 7;
+    x.save(); x.globalAlpha = isFinite(it.op) ? it.op : 1;
+    if(it.rombo){
+      x.fillStyle = it.bg; x.translate(ix+9, yy); x.rotate(Math.PI/4); x.fillRect(-4.5,-4.5,9,9);
+    }else{
+      x.strokeStyle = it.col; x.lineWidth = it.gr;
+      x.setLineDash(it.est==="dashed" ? [4,3] : it.est==="dotted" ? [1.5,2.5] : []);
+      x.beginPath(); x.moveTo(ix, yy); x.lineTo(ix+18, yy); x.stroke();
+    }
+    x.restore();
+    x.fillStyle = tok("--ink-secondary"); x.font = `11.5px ${sans}`; x.textBaseline = "middle";
+    x.fillText(it.txt, ix+24, yy+.5);
+  });
+  // marco exterior
+  x.strokeStyle = tok("--border"); x.lineWidth = 1; x.strokeRect(.5,.5,cssW-1,H-1);
+  return c;
+}
+
+/* escala "redonda" (1, 1,2, 1,5, 2, 2,5, 3, 4, 5, 6, 8 × 10^k) inmediatamente por encima de v:
+   el volumen de equivalencia queda siempre hacia la mitad del eje, sea 0,05 mL o 200 mL */
+function escalaBonita(v){
+  v = Math.max(0.02, v);
+  const mag = Math.pow(10, Math.floor(LG(v)));
+  for(const f of [1,1.2,1.5,2,2.5,3,4,5,6,8,10]){
+    if(f*mag >= v*(1-1e-9)) return Math.min(500, +(f*mag).toPrecision(3));
+  }
+  return 500;
+}
+const dV = () => S.Vmax < 2 ? 3 : 2;      // decimales con que se muestran los volúmenes
+function autoEscala(){
+  const et = etapas(comps(), S.dir);
+  if(!et.length) return;
+  const Vt = et.reduce((a,e)=>a+e.C, 0)*S.V0/S.CT;
+  S.Vmax = escalaBonita(Vt*1.8);
+  $("Vmax").value = S.Vmax;
+  if(S.V > S.Vmax) S.V = S.Vmax;
+}
+function dirDisponible(){
+  const cs = comps();
+  $("t-base").disabled = cs.reduce((a,c)=>a+(c.n - c.m), 0) === 0;
+  $("t-acido").disabled = cs.reduce((a,c)=>a+c.m, 0) === 0;
+  if(S.dir > 0 && $("t-base").disabled) S.dir = -1;
+  if(S.dir < 0 && $("t-acido").disabled) S.dir = 1;
+  $("t-base").setAttribute("aria-pressed", S.dir>0);
+  $("t-acido").setAttribute("aria-pressed", S.dir<0);
+}
+
+function setV(v){
+  S.V = Math.max(0, Math.min(S.Vmax, v));
+  $("rng").value = S.V;
+  pintar(); pintarTira();
+  if(S.tab === "tab") pintarTabla();
+}
+
+function conectar(){
+  $("sel-analito").addEventListener("change", e=>{
+    S.sist = e.target.value;
+    const s = SIST.find(x=>x.id===S.sist);
+    $("custom-box").hidden = S.sist !== "cus";
+    if(s.C){ S.C0 = s.C; $("C0").value = s.C; }
+    S.dir = (S.sist==="cus" ? S.cus.m : s.m) === 0 ? 1 : -1;
+    validarMezcla(); poblar2();
+    dirDisponible(); autoEscala(); S.V = 0; recalcular(); setV(0);
+  });
+  $("ck-mix").addEventListener("change", e=>{
+    S.mix = e.target.checked;
+    validarMezcla(); poblar2();
+    dirDisponible(); autoEscala(); S.V = 0; recalcular(); setV(0);
+  });
+  $("sel-analito2").addEventListener("change", e=>{
+    S.sist2 = e.target.value;
+    const s2 = SIST.find(x=>x.id===S.sist2);
+    if(s2.C){ S.C2 = s2.C; $("C2").value = s2.C; }
+    dirDisponible(); autoEscala(); S.V = 0; recalcular(); setV(0);
+  });
+  $("cus-n").addEventListener("change", e=>{
+    S.cus.n = +e.target.value; S.cus.m = Math.min(S.cus.m, S.cus.n);
+    actualizarCusM(); validarMezcla(); poblar2(); dirDisponible(); autoEscala(); recalcular();
+  });
+  $("cus-m").addEventListener("change", e=>{
+    S.cus.m = +e.target.value; validarMezcla(); poblar2(); dirDisponible(); autoEscala(); recalcular();
+  });
+  [0,1,2].forEach(i=> $("pka"+i).addEventListener("input", e=>{
+    S.cus.pKa[i] = parseFloat(e.target.value); recalcular();
+  }));
+  $("cus2-n").addEventListener("change", e=>{
+    S.cus2.n = +e.target.value; S.cus2.m = Math.min(S.cus2.m, S.cus2.n);
+    actualizarCus2M(); dirDisponible(); autoEscala(); recalcular();
+  });
+  $("cus2-m").addEventListener("change", e=>{
+    S.cus2.m = +e.target.value; dirDisponible(); autoEscala(); recalcular();
+  });
+  [0,1,2].forEach(i=> $("p2ka"+i).addEventListener("input", e=>{
+    S.cus2.pKa[i] = parseFloat(e.target.value); recalcular();
+  }));
+
+  /* flechas (teclado o rueda del campo): paso proporcional a la magnitud, p. ej.
+     0,0001 → 0,0002 … 0,0009 → 0,001 → 0,002; el paso nativo (±1) sería inútil */
+  const num = (id, key, min, max, prop) => {
+    const el = $(id); let prev = parseFloat(el.value);
+    if(prop){
+      const memo = ()=>{ prev = parseFloat(el.value); };
+      ["focus","mousedown","pointerdown","keydown","wheel"].forEach(ev=> el.addEventListener(ev, memo, true));
+    }
+    el.addEventListener("input", e=>{
+    let v = parseFloat(e.target.value);
+    if(prop && !(e instanceof InputEvent) && isFinite(v) && isFinite(prev) && v !== prev){
+      const up = v > prev, mag = Math.pow(10, Math.floor(LG(up ? prev : prev*(1-1e-9))));
+      v = +Math.min(max, Math.max(min, prev + (up?1:-1)*mag)).toPrecision(3);
+      el.value = String(v);
+    }
+    prev = v;
+    if(!isFinite(v) || v < min || v > max) return;
+    S[key] = v;
+    if(key !== "Vmax") autoEscala();
+    if(S.V > S.Vmax) S.V = S.Vmax;
+    recalcular();
+  }); };
+  num("C0","C0",1e-7,2,true); num("C2","C2",1e-7,2,true); num("V0","V0",1,500); num("CT","CT",1e-7,2,true); num("Vmax","Vmax",0.02,500,true);
+
+  document.querySelectorAll(".seg button[data-dir]").forEach(b=> b.addEventListener("click", ()=>{
+    S.dir = b.dataset.dir === "base" ? 1 : -1;
+    dirDisponible(); autoEscala(); S.V = 0; recalcular(); setV(0);
+  }));
+  document.querySelectorAll("[data-lang]").forEach(b=> b.addEventListener("click", ()=>{
+    if(b.dataset.lang !== LANG) aplicarIdioma(b.dataset.lang);
+  }));
+
+  $("sel-ind").addEventListener("change", e=>{ S.ind = e.target.value; recalcular(); });
+  $("ck-buffer").addEventListener("change", e=>{ S.buffer = e.target.checked; pintar(); });
+  $("ck-comp").addEventListener("change", e=>{ S.comp = e.target.checked; recalcular(); });
+  $("ck-pe").addEventListener("change", e=>{ S.pe = e.target.checked; recalcular(); });
+
+  $("rng").addEventListener("input", e=> setV(parseFloat(e.target.value)));
+  $("drop").addEventListener("click", ()=>{ setV(S.V + 0.05); gotaUnaVez(); });
+  $("p1").addEventListener("click", ()=> setV(S.V + 1));
+  $("m1").addEventListener("click", ()=> setV(S.V - 1));
+  $("reset").addEventListener("click", ()=>{ parar(); setV(0); });
+  $("toEq").addEventListener("click", ()=>{
+    if(!M.Veq.length) return;
+    const sig = M.Veq.find(v=> v > S.V + 1e-6);
+    parar(); setV(sig !== undefined ? sig : M.Veq[0]);
+  });
+  $("play").addEventListener("click", ()=> playing ? parar() : arrancar());
+
+  ["tb-deriv","tb-esp","tb-tab"].forEach(id=> $(id).addEventListener("click", ()=>{
+    S.tab = id.slice(3);
+    ["deriv","esp","tab"].forEach(t=>{
+      $("tb-"+t).setAttribute("aria-selected", t===S.tab);
+      $("pn-"+t).hidden = t !== S.tab;
+    });
+    pintar(); if(S.tab==="tab") pintarTabla();
+  }));
+
+  $("copiar").addEventListener("click", async ()=>{
+    const filas = ["V(mL)\tpH\tdpH/dV"];
+    for(let i=0;i<=200;i++){
+      const j = Math.round(i/200*(M.gV.length-1));
+      filas.push(nf(M.gV[j],3)+"\t"+nf(M.gPH[j],4)+"\t"+nf(M.gD[j],4));
+    }
+    try{
+      await navigator.clipboard.writeText(filas.join("\n"));
+      $("copiar").textContent = t("copyOk");
+    }catch(err){ $("copiar").textContent = t("copyErr"); }
+    setTimeout(()=> $("copiar").textContent = t("btnCopy"), 1800);
+  });
+
+  $("copiarCurva").addEventListener("click", async ()=>{
+    const btn = $("copiarCurva");
+    try{
+      const blob = await new Promise((res, rej)=>
+        componerImagen().toBlob(b=> b ? res(b) : rej(new Error("toBlob")), "image/png"));
+      if(navigator.clipboard && window.ClipboardItem){
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      } else {
+        throw new Error("clipboard-image-unsupported");
+      }
+      btn.textContent = t("copyOk");
+    }catch(err){ btn.textContent = t("copyErr"); }
+    setTimeout(()=> btn.textContent = t("btnCopyCurve"), 1800);
+  });
+
+  // exploración del gráfico
+  const cv = $("cMain"), tip = $("tip");
+  cv.addEventListener("pointermove", ev=>{
+    const r = cv.getBoundingClientRect(), L = 52, R = 16, W = r.width-L-R;
+    const V = (ev.clientX - r.left - L)/W*S.Vmax;
+    if(V < 0 || V > S.Vmax){ hoverV = null; tip.classList.remove("on"); pintar(); return; }
+    hoverV = V;
+    const pH = phAt(V, M);
+    tip.innerHTML = `<b>pH ${nf(pH,2)}</b><br>V = ${nf(V,dV())} mL<br>${nombreColor(pH)}`;
+    tip.classList.add("on");
+    const tw = tip.offsetWidth || 120;
+    tip.style.left = Math.min(r.width - tw - 12, Math.max(8, ev.clientX - r.left + 14)) + "px";
+    tip.style.top  = Math.max(8, ev.clientY - r.top - 52) + "px";
+    pintar();
+  });
+  cv.addEventListener("pointerleave", ()=>{ hoverV = null; tip.classList.remove("on"); pintar(); });
+  cv.addEventListener("pointerdown", ev=>{
+    const r = cv.getBoundingClientRect(), L = 52, R = 16, W = r.width-L-R;
+    const V = (ev.clientX - r.left - L)/W*S.Vmax;
+    if(V >= 0 && V <= S.Vmax){ parar(); setV(V); }
+  });
+
+  addEventListener("resize", ()=> requestAnimationFrame(pintar));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ()=> requestAnimationFrame(pintar));
+  new MutationObserver(()=> requestAnimationFrame(pintar))
+    .observe(document.documentElement, {attributes:true, attributeFilter:["data-theme"]});
+}
+
+/* ════════ VALORACIÓN AUTOMÁTICA ════════ */
+function arrancar(){
+  if(S.V >= S.Vmax) S.V = 0;
+  clearTimeout(gotaT);
+  $("gota").classList.remove("once");
+  playing = true; lastT = performance.now();
+  $("play").textContent = t("btnPause");
+  requestAnimationFrame(tic);
+}
+function parar(){
+  playing = false; $("play").textContent = t("btnPlay");
+  clearTimeout(gotaT);
+  $("gota").classList.remove("on","once"); $("llave").setAttribute("transform","");
+}
+
+/* una sola gota (botón "+ gota"): abre la llave y deja caer una gota, sin
+   entrar en el bucle de valoración automática */
+function gotaUnaVez(){
+  if(playing) return;
+  const g = $("gota");
+  g.classList.remove("once");
+  void g.offsetWidth;              // fuerza el reflow para poder reiniciar la animación
+  g.classList.add("once");
+  $("llave").setAttribute("transform","rotate(90 70 311)");
+  clearTimeout(gotaT);
+  gotaT = setTimeout(()=>{
+    g.classList.remove("once");
+    if(!playing) $("llave").setAttribute("transform","");
+  }, 520);
+}
+function tic(t){
+  if(!playing) return;
+  const dt = Math.min(0.06, (t - lastT)/1000); lastT = t;
+  // más lento cerca de cada punto de equivalencia: ahí es donde ocurre todo
+  const d = M.Veq.length ? Math.min(...M.Veq.map(v=>Math.abs(S.V - v))) : 99;
+  const ref = M.Veq.length ? M.Veq[0] : S.Vmax;
+  const freno = d < ref*0.08 ? 0.14 : 1;
+  setV(S.V + S.Vmax*0.16*freno*dt);
+  if(S.V >= S.Vmax){ parar(); return; }
+  requestAnimationFrame(tic);
+}
+
+/* ════════ ARRANQUE ════════ */
+poblar(); pintarEscalaFija(); conectar(); dirDisponible();
+aplicarIdioma(idiomaInicial()); setV(12.5);
+</script>
+<!-- NOTA-SUGERENCIAS:START -->
+<script>window.FB_SUBJECT = "Simulador Valoración ácido-base";
+window.FB_URL = location.href.split("#")[0];</script>
+<style>
+.fb-note{margin:28px 0 0;padding:14px 18px;
+  border-radius:var(--radius-md,8px);background:var(--accent-soft,#D6E9EA);
+  border:1px solid var(--border,#D8E0E3);border-left:4px solid var(--accent,#0E6B73);
+  font-family:var(--font-body,"IBM Plex Sans",system-ui,sans-serif);font-size:13.5px;line-height:1.55;
+  color:var(--ink-secondary,#47565F);text-align:left}
+.fb-note .fb-row{display:flex;gap:14px;align-items:center}
+.fb-note .fb-ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent,#0E6B73);
+  color:var(--ink-on-accent,#FFFFFF);display:flex;align-items:center;justify-content:center}
+.fb-note .fb-ic svg{width:17px;height:17px}
+.fb-note .fb-txt{flex:1;min-width:0}
+.fb-note p{margin:0}
+.fb-note b{color:var(--ink,#0F181E);font-weight:600}
+.fb-note a{color:var(--accent-strong,#094F55);font-weight:600;font-family:var(--font-mono,"IBM Plex Mono",monospace);
+  font-size:13px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.fb-note a:hover{color:var(--accent,#0E6B73)}
+.fb-note .fb-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;
+  font:600 12.5px/1.2 var(--font-body,"IBM Plex Sans",system-ui,sans-serif);color:var(--accent-strong,#094F55);
+  background:var(--surface,#FFFFFF);border:1px solid var(--accent,#0E6B73);border-radius:var(--radius-sm,6px);cursor:pointer}
+.fb-note .fb-btn:hover{background:var(--accent,#0E6B73);color:var(--ink-on-accent,#FFFFFF)}
+.fb-note .fb-btn svg{width:14px;height:14px}
+.fb-note .fb-btn .chev{transition:transform .15s ease}
+.fb-note .fb-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fb-note .fb-cite{margin:12px 0 0 46px;padding:12px 14px;background:var(--surface,#FFFFFF);
+  border:1px solid var(--border,#D8E0E3);border-radius:var(--radius-sm,6px)}
+.fb-note .fb-cite[hidden]{display:none}
+.fb-note .fb-lab{font-family:var(--font-mono,"IBM Plex Mono",monospace);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-muted,#78888F);margin-bottom:6px}
+.fb-note .fb-ref{color:var(--ink,#0F181E);font-size:13.5px;line-height:1.6;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.fb-note .fb-ref .u{font-family:var(--font-mono,"IBM Plex Mono",monospace);font-size:12.5px}
+.fb-note .fb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.fb-note .fb-actions .fb-btn{margin-top:0}
+.fb-note .fb-ok{font-size:12.5px;color:var(--good,#22804B);font-weight:600}
+.fb-note .fb-hint{font-size:12px;color:var(--ink-muted,#78888F);margin-top:8px}
+@media (max-width:560px){.fb-note .fb-cite{margin-left:0}}
+</style>
+<script>
+(function(){
+  var U = ["yolanda.martin", "uv.es"];
+  var TXT = {
+    es: { msg: "<b>¿Has encontrado un error o tienes una sugerencia?</b> Tus comentarios ayudan a mejorar estos simuladores. Escríbeme a {m}",
+          cite: "Cómo citar", lab: "Cita recomendada (APA 7)", copy: "Copiar cita", ok: "¡Copiada!",
+          kind: "Simulador web", proj: "Proyecto de Innovación Docente PIEE4422073",
+          hint: "Al copiar se conserva la cursiva del título si pegas en un procesador de textos.", aria: "Sugerencias y cita" },
+    va: { msg: "<b>Has trobat un error o tens un suggeriment?</b> Els teus comentaris ajuden a millorar estos simuladors. Escriu-me a {m}",
+          cite: "Com citar", lab: "Cita recomanada (APA 7)", copy: "Copiar la cita", ok: "Copiada!",
+          kind: "Simulador web", proj: "Projecte d'Innovació Docent PIEE4422073",
+          hint: "En copiar es conserva la cursiva del títol si apegues en un processador de textos.", aria: "Suggeriments i cita" },
+    en: { msg: "<b>Found an error or have a suggestion?</b> Your feedback helps improve these simulators. Write to me at {m}",
+          cite: "How to cite", lab: "Recommended citation (APA 7)", copy: "Copy citation", ok: "Copied!",
+          kind: "Web simulator", proj: "Teaching Innovation Project PIEE4422073",
+          hint: "The italic title is kept when you paste into a word processor.", aria: "Feedback and citation" }
+  };
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+  var Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>';
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function lang(){
+    var b = document.querySelector('.langs button[aria-pressed="true"], #langSeg button[aria-pressed="true"]');
+    var l = b && b.getAttribute("data-lang");
+    if (l && TXT[l]) return l;
+    var h = (document.documentElement.getAttribute("lang") || "es").toLowerCase();
+    if (h.indexOf("ca") === 0 || h.indexOf("va") === 0) return "va";
+    if (h.indexOf("en") === 0) return "en";
+    return "es";
+  }
+  function workTitle(){
+    var h = document.getElementById("mastH1") || document.querySelector(".masthead h1, header h1, h1");
+    var s = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+    return s || window.FB_TITLE || document.title;
+  }
+  function citation(L){
+    var T = TXT[L], title = workTitle(), url = window.FB_URL || "";
+    var head = "Martín Biosca, Y. (2026). ";
+    var kind = (window.FB_KIND && window.FB_KIND[L]) || T.kind;
+    var tail = " [" + kind + "]. Universitat de València, " + T.proj + "." + (url ? " " + url : "");
+    return {
+      text: head + title + tail,
+      html: esc(head) + "<i>" + esc(title) + "</i>" + esc(tail).replace(esc(url), url ? '<span class="u">' + esc(url) + '</span>' : "")
+    };
+  }
+  function copyCite(c, done){
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = c.text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          "text/plain": new Blob([c.text], { type: "text/plain" }),
+          "text/html": new Blob(["<span>" + c.html.replace(/<span class="u">|<\/span>/g, "") + "</span>"], { type: "text/html" })
+        });
+        navigator.clipboard.write([item]).then(function(){ done(true); }, function(){
+          navigator.clipboard.writeText(c.text).then(function(){ done(true); }, fallback);
+        });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(c.text).then(function(){ done(true); }, fallback); return; }
+    } catch (e) {}
+    fallback();
+  }
+  var last = "", open = false, okTimer = null;
+  function render(){
+    var foot = document.getElementById("footer") || document.querySelector(".footer");
+    if (!foot || !foot.parentNode) return;
+    var el = document.getElementById("fbNote");
+    if (!el || el.nextElementSibling !== foot) {
+      if (el) el.remove();
+      el = document.createElement("aside");
+      el.id = "fbNote"; el.className = "fb-note"; last = "";
+      foot.parentNode.insertBefore(el, foot);
+      el.addEventListener("click", onClick);
+    }
+    var L = lang(), key = L + "|" + workTitle();
+    if (key === last) return;
+    last = key;
+    var T = TXT[L], mail = U.join("@");
+    var subj = "[" + (window.FB_SUBJECT || ("Simulador " + document.title)) + "] Sugerencias/dudas";
+    var a = '<a href="mailto:' + mail + '?subject=' + encodeURIComponent(subj) + '">' + mail + '</a>';
+    var c = citation(L);
+    el.setAttribute("aria-label", T.aria);
+    el.innerHTML =
+      '<div class="fb-row"><span class="fb-ic">' + ICON + '</span><div class="fb-txt"><p>' + T.msg.replace("{m}", a) + '</p>' +
+      '<button type="button" class="fb-btn" data-fb="toggle" aria-expanded="' + open + '" aria-controls="fbCite">' + Q + T.cite + CHEV + '</button></div></div>' +
+      '<div class="fb-cite" id="fbCite"' + (open ? "" : " hidden") + '><div class="fb-lab">' + T.lab + '</div>' +
+      '<p class="fb-ref">' + c.html + '</p>' +
+      '<div class="fb-actions"><button type="button" class="fb-btn" data-fb="copy">' + CP + T.copy + '</button><span class="fb-ok" aria-live="polite"></span></div>' +
+      '<p class="fb-hint">' + T.hint + '</p></div>';
+  }
+  function onClick(ev){
+    var b = ev.target.closest && ev.target.closest("[data-fb]"); if (!b) return;
+    var el = document.getElementById("fbNote");
+    if (b.getAttribute("data-fb") === "toggle") {
+      open = !open;
+      b.setAttribute("aria-expanded", String(open));
+      document.getElementById("fbCite").hidden = !open;
+    } else {
+      var L = lang(), ok = el.querySelector(".fb-ok");
+      copyCite(citation(L), function(success){
+        ok.textContent = success ? TXT[L].ok : "";
+        if (!success) { var r = document.createRange(); r.selectNodeContents(el.querySelector(".fb-ref")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+        clearTimeout(okTimer); okTimer = setTimeout(function(){ ok.textContent = ""; }, 2200);
+      });
+    }
+  }
+  var queued = false;
+  function schedule(){ if (queued) return; queued = true; setTimeout(function(){ queued = false; render(); }, 30); }
+  function start(){
+    render();
+    try { new MutationObserver(function(muts){
+            for (var i = 0; i < muts.length; i++) { var n = muts[i].target; if (!(n.closest && n.closest("#fbNote"))) { schedule(); return; } }
+          }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-pressed", "lang"] });
+          new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<!-- NOTA-SUGERENCIAS:END -->
+
+</body></html>

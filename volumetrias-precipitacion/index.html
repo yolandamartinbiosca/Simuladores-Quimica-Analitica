@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Volumetrías de precipitación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;100,700;112,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<!-- CANDADO-EXAMEN:START -->
+<script>
+(function(){
+  // Yolanda: para bloquear el simulador cambia "activo" a true, o define "inicio"/"fin"
+  // (formato "2026-10-15T09:00:00+02:00") para que se bloquee/desbloquee solo en una franja horaria.
+  var LOCK = { activo: false, inicio: null, fin: null };
+  function estaBloqueado(){
+    if (LOCK.activo) return true;
+    if (LOCK.inicio && LOCK.fin) {
+      var ahora = new Date(), ini = new Date(LOCK.inicio), fin = new Date(LOCK.fin);
+      if (ahora >= ini && ahora <= fin) return true;
+    }
+    return false;
+  }
+  if (estaBloqueado()) {
+    document.addEventListener('DOMContentLoaded', function(){
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413;text-align:center;"><div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">&#128274;</div><h1 style="font-size:20px;margin:0 0 8px;">Simulador no disponible temporalmente</h1><p style="font-size:15px;color:#5a5850;margin:0;">Vuelve a intentarlo m&aacute;s tarde. Si tienes dudas, consulta con tu profesora.</p></div></div>';
+    });
+  }
+})();
+</script>
+<!-- CANDADO-EXAMEN:END -->
+<div class="app">
+  <header class="masthead">
+    <div class="titles">
+      <span class="eyebrow" id="eyebrow">Química Analítica I · Grado en Química</span>
+      <h1 id="mastH1">Volumetrías de precipitación</h1>
+      <p id="mastSub"></p>
+    </div>
+    <div class="langs" role="group" id="langSeg" aria-label="Idioma">
+      <button type="button" data-action="setlang" data-lang="es" title="Español" aria-pressed="true">ES</button>
+      <button type="button" data-action="setlang" data-lang="va" title="Valencià" aria-pressed="false">VA</button>
+      <button type="button" data-action="setlang" data-lang="en" title="English" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Secciones del simulador"></nav>
+  <main id="tabContent"></main>
+  <footer class="footer" id="footer"></footer>
+</div>
+<script src="app.js"></script>
+<script>SIM.init();</script>
+
+</body></html>

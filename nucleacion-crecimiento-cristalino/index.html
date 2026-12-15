@@ -1,0 +1,1942 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nucleación y crecimiento cristalino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;100,700;112,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  color-scheme: light;
+  --bg: #EDF1F2;
+  --surface: #FFFFFF;
+  --surface-2: #F5F8F9;
+  --surface-3: #E7EDEF;
+  --border: #D8E0E3;
+  --border-strong: #BAC6CB;
+
+  --ink: #0F181E;
+  --ink-secondary: #47565F;
+  --ink-muted: #78888F;
+  --ink-on-accent: #FFFFFF;
+
+  --accent: #0B7A55;
+  --accent-strong: #075A3F;
+  --accent-soft: #D5EFE3;
+  --accent-2: #C2185B;
+  --accent-2-soft: #FBE9F0;
+  --series-b: #2A78D6;
+  --series-b-soft: #E1EBFB;
+
+  --good: #22804B;
+  --good-soft: #DFF1E6;
+  --good-ink: #14512F;
+
+  --critical: #A83B27;
+  --critical-soft: #F6E4DC;
+  --critical-ink: #6E2814;
+
+  --warn-amber: #B8860B;
+  --warn-amber-soft: #FFF8E7;
+  --warn-amber-ink: #7A5A09;
+
+  --focus-ring: #0B7A55;
+
+  --shadow-sm: 0 1px 2px rgba(15, 24, 30, 0.06), 0 8px 24px -18px rgba(15, 24, 30, 0.35);
+  --shadow-md: 0 1px 2px rgba(15, 24, 30, 0.08), 0 14px 32px -16px rgba(15, 24, 30, 0.45);
+  --grid: rgba(15, 24, 30, 0.05);
+
+  --grad-hero: linear-gradient(135deg, #053D2B 0%, #075A3F 30%, #0B7A55 60%, #2E9E6E 100%);
+  --grad-btn: linear-gradient(135deg, #0B7A55, #2E9E6E);
+
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0C1216; --surface: #141D23; --surface-2: #1A252C; --surface-3: #223038;
+    --border: #25333B; --border-strong: #3B4D57;
+    --ink: #E8EFF2; --ink-secondary: #A2B1BA; --ink-muted: #75858E; --ink-on-accent: #04231A;
+    --accent: #4FD1A0; --accent-strong: #86E6C3; --accent-soft: #12352A;
+    --accent-2: #F2649A; --accent-2-soft: #33131F;
+    --series-b: #3987E5; --series-b-soft: #1B2C3C;
+    --good: #62CC93; --good-soft: #17362A; --good-ink: #B6EDCD;
+    --critical: #E0876A; --critical-soft: #3B241B; --critical-ink: #F4C5B0;
+    --warn-amber: #D4A017; --warn-amber-soft: #2A2210; --warn-amber-ink: #F0D080;
+    --focus-ring: #86E6C3;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 10px 26px -18px rgba(0,0,0,0.8);
+    --shadow-md: 0 1px 2px rgba(0,0,0,0.45), 0 16px 36px -16px rgba(0,0,0,0.85);
+    --grid: rgba(232, 239, 242, 0.05);
+    --grad-hero: linear-gradient(135deg, #03261B 0%, #06402D 30%, #0B5A40 60%, #117A58 100%);
+    --grad-btn: linear-gradient(135deg, #1FA372, #4FD1A0);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C1216; --surface: #141D23; --surface-2: #1A252C; --surface-3: #223038;
+  --border: #25333B; --border-strong: #3B4D57;
+  --ink: #E8EFF2; --ink-secondary: #A2B1BA; --ink-muted: #75858E; --ink-on-accent: #04231A;
+  --accent: #4FD1A0; --accent-strong: #86E6C3; --accent-soft: #12352A;
+  --accent-2: #F2649A; --accent-2-soft: #33131F;
+  --series-b: #3987E5; --series-b-soft: #1B2C3C;
+  --good: #62CC93; --good-soft: #17362A; --good-ink: #B6EDCD;
+  --critical: #E0876A; --critical-soft: #3B241B; --critical-ink: #F4C5B0;
+  --warn-amber: #D4A017; --warn-amber-soft: #2A2210; --warn-amber-ink: #F0D080;
+  --focus-ring: #86E6C3;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.4), 0 10px 26px -18px rgba(0,0,0,0.8);
+  --shadow-md: 0 1px 2px rgba(0,0,0,0.45), 0 16px 36px -16px rgba(0,0,0,0.85);
+  --grid: rgba(232, 239, 242, 0.05);
+  --grad-hero: linear-gradient(135deg, #03261B 0%, #06402D 30%, #0B5A40 60%, #117A58 100%);
+  --grad-btn: linear-gradient(135deg, #1FA372, #4FD1A0);
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 27px 27px; background-position: -1px -1px;
+  color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  padding-inline: max(16px, env(safe-area-inset-left));
+}
+h1,h2,h3,h4 { font-family: var(--font-display); font-variation-settings:"wdth" 100; font-weight:600; margin:0; text-wrap:balance; color:var(--ink); }
+button,input,select,textarea{ font-family:inherit; font-size:inherit; color:inherit; }
+button{ cursor:pointer; appearance:none; -webkit-appearance:none; text-align:inherit; border:none; background:none; margin:0; }
+a{ color:var(--accent-strong); }
+::selection{ background:var(--accent-soft); }
+:focus-visible{ outline:2px solid var(--focus-ring); outline-offset:2px; border-radius:4px; }
+.tabular{ font-variant-numeric: tabular-nums; }
+sub,sup{ font-size:.72em; }
+
+.app{ max-width:1180px; margin:0 auto; padding-block:24px 64px; }
+
+.masthead{
+  display:flex; flex-wrap:wrap; gap:16px 24px; align-items:flex-end; justify-content:space-between;
+  padding:24px 28px 22px; margin:-24px -22px 22px; border-bottom:none;
+  background:var(--grad-hero); border-radius:var(--radius-lg) var(--radius-lg) 0 0;
+  color:#FFFFFF; position:relative; overflow:hidden;
+}
+.masthead::before{
+  content:""; position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 10 L30 50 M10 30 L50 30 M15 15 L45 45 M45 15 L15 45' stroke='%23ffffff' stroke-width='.4' opacity='.07' fill='none'/%3E%3Ccircle cx='30' cy='30' r='8' stroke='%23ffffff' stroke-width='.4' opacity='.07' fill='none'/%3E%3C/svg%3E") repeat;
+  pointer-events:none;
+}
+.masthead > *{ position:relative; z-index:1; }
+.masthead .titles{ max-width:62ch; }
+.eyebrow{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); font-weight:500; margin-bottom:6px; display:block; }
+.masthead h1{ font-variation-settings:"wdth" 112; font-weight:700; font-size:clamp(26px,3.8vw,38px); line-height:1.04; letter-spacing:-.015em; color:#FFF; text-shadow:0 1px 3px rgba(0,0,0,.2); }
+.masthead p{ margin:8px 0 0; color:rgba(255,255,255,.8); font-size:14.5px; max-width:58ch; }
+.masthead-actions{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+
+.seg{ display:inline-flex; border:1px solid var(--border-strong); border-radius:var(--radius-sm); overflow:hidden; }
+.seg button{ padding:8px 14px; background:var(--surface); color:var(--ink-secondary); font-size:13px; font-weight:500; border:none; border-right:1px solid var(--border-strong); transition:all .15s ease; }
+.seg button:last-child{ border-right:none; }
+.seg button[aria-pressed="true"]{ background:var(--accent); color:var(--ink-on-accent); }
+.seg.langs{ border-color:rgba(255,255,255,.3); }
+.seg.langs button{ padding:7px 11px; font-family:var(--font-mono); font-size:11.5px; letter-spacing:.04em; background:rgba(255,255,255,.12); color:rgba(255,255,255,.8); border-color:rgba(255,255,255,.2); }
+.seg.langs button[aria-pressed="true"]{ background:rgba(255,255,255,.95); color:#075A3F; }
+.seg.langs button:hover:not([aria-pressed="true"]){ background:rgba(255,255,255,.22); }
+.seg.full{ display:flex; width:100%; }
+.seg.full button{ flex:1; text-align:center; padding:8px 6px; }
+
+.tabbar{ display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:24px; scrollbar-width:thin; }
+.tabbar::-webkit-scrollbar{ height:6px; }
+.tabbar::-webkit-scrollbar-thumb{ background:var(--border-strong); border-radius:4px; }
+.tabbtn{ display:flex; align-items:center; gap:9px; white-space:nowrap; padding:10px 16px 10px 12px; border-radius:var(--radius-md); border:1px solid transparent; background:transparent; color:var(--ink-secondary); font-size:13.5px; font-weight:500; flex-shrink:0; transition:background .15s ease,color .15s ease,border-color .15s ease; }
+.tabbtn .num{ font-family:var(--font-mono); font-size:11.5px; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--surface-2); color:var(--ink-muted); flex-shrink:0; }
+.tabbtn:hover{ background:var(--surface-2); color:var(--ink); }
+.tabbtn[aria-selected="true"]{ background:var(--surface); border-color:var(--border); color:var(--ink); box-shadow:var(--shadow-sm); }
+.tabbtn[aria-selected="true"] .num{ background:var(--accent); color:var(--ink-on-accent); }
+
+.panel{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:22px 24px; box-shadow:var(--shadow-sm); border-top:3px solid var(--accent); }
+.panel + .panel{ margin-top:16px; }
+.panel-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:16px; }
+.panel-head h2,.panel-head h3{ font-size:18px; color:var(--accent-strong); }
+.panel-head .desc{ color:var(--ink-secondary); font-size:13.5px; margin-top:4px; max-width:60ch; }
+
+.grid-2{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
+@media (max-width:760px){ .grid-2{ grid-template-columns:1fr; } }
+.explore-grid{ display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:16px; align-items:start; }
+.explore-grid .panel + .panel{ margin-top:0; }
+@media (max-width:900px){ .explore-grid{ grid-template-columns:1fr; } }
+.stack > * + *{ margin-top:16px; }
+.ctrl + .ctrl{ margin-top:18px; }
+.ctrl .hint{ font-size:12px; color:var(--ink-muted); margin-top:6px; }
+
+.btn{ display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface); color:var(--ink); font-size:13.5px; font-weight:500; transition:border-color .15s ease,background .15s ease,transform .05s ease; }
+.btn:hover{ border-color:var(--accent); color:var(--accent-strong); }
+.btn:active{ transform:translateY(1px); }
+.btn.primary{ background:var(--grad-btn); border-color:transparent; color:var(--ink-on-accent); box-shadow:0 2px 8px rgba(7,90,63,.3); }
+.btn.primary:hover{ filter:brightness(1.08); }
+.btn.ghost{ border-color:transparent; background:transparent; }
+.btn.ghost:hover{ background:var(--surface-2); }
+.btn.sm{ padding:6px 11px; font-size:12.5px; }
+.btnrow{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+
+.field-label{ display:block; font-size:12.5px; font-weight:500; color:var(--ink-secondary); margin-bottom:6px; }
+.select,.textinput{ width:100%; padding:9px 11px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface); color:var(--ink); }
+.select:focus,.textinput:focus{ border-color:var(--accent); }
+.numbox{ width:84px; padding:7px 9px; border-radius:var(--radius-sm); border:1px solid var(--border-strong); background:var(--surface); font-family:var(--font-mono); font-size:14px; text-align:right; }
+.numbox:focus{ border-color:var(--accent); outline:none; }
+.numbox.wide{ width:120px; }
+input[type="range"]{ flex:1; accent-color:var(--accent); min-width:0; height:28px; }
+.ctrl .row{ display:flex; align-items:center; gap:10px; }
+
+.pillrow{ display:flex; flex-wrap:wrap; gap:8px; }
+.pill{ padding:7px 13px; border-radius:999px; border:1px solid var(--border-strong); background:var(--surface); font-size:12.5px; font-weight:500; color:var(--ink-secondary); }
+.pill[aria-pressed="true"]{ background:var(--accent); border-color:var(--accent); color:var(--ink-on-accent); }
+.presets{ display:flex; flex-wrap:wrap; gap:6px; }
+.presets .pill{ font-family:var(--font-mono); font-size:12px; padding:6px 11px; }
+.presets .pill:hover{ border-color:var(--accent); color:var(--accent-strong); }
+
+.checkline{ display:flex; align-items:center; gap:9px; font-size:13.5px; }
+.checkline input[type="checkbox"]{ width:17px; height:17px; accent-color:var(--accent); }
+
+.statrow{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:14px; }
+.statitem .k{ font-size:11.5px; color:var(--ink-muted); font-family:var(--font-mono); letter-spacing:.02em; }
+.statitem .v{ font-family:var(--font-mono); font-size:17px; font-weight:500; color:var(--ink); }
+.statitem.key .v{ color:var(--accent-strong); font-weight:600; }
+.statrow.big .statitem .v{ font-size:19px; }
+
+.formula{ background:var(--surface-2); border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 18px; margin:10px 0; overflow-x:auto; }
+.formula .line{ font-family:var(--font-mono); font-size:15px; white-space:nowrap; color:var(--ink); }
+.formula .line + .line{ margin-top:10px; }
+.formula .tag{ display:block; font-size:11px; color:var(--ink-muted); font-family:var(--font-body); margin-bottom:4px; }
+.formula.wraplines .line{ white-space:normal; line-height:1.9; }
+
+.verdict{ display:flex; gap:14px; align-items:flex-start; border-radius:var(--radius-lg); padding:18px 20px; border:1px solid var(--border); }
+.verdict.accept{ background:var(--good-soft); border-color:color-mix(in srgb, var(--good) 35%, var(--border)); }
+.verdict.reject{ background:var(--critical-soft); border-color:color-mix(in srgb, var(--critical) 35%, var(--border)); }
+.verdict .badge{ flex-shrink:0; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:18px; }
+.verdict.accept .badge{ background:var(--good); color:#fff; }
+.verdict.reject .badge{ background:var(--critical); color:#fff; }
+.verdict h3{ font-size:16.5px; }
+.verdict.accept h3{ color:var(--good-ink); }
+.verdict.reject h3{ color:var(--critical-ink); }
+.verdict p{ margin:6px 0 0; font-size:13.5px; color:var(--ink-secondary); max-width:68ch; }
+
+.markrow{ display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:8px; border:1px solid; font-size:13px; margin-top:8px; }
+.markrow.ok{ background:var(--good-soft); border-color:var(--good); color:var(--good-ink); border-left:3px solid var(--good); }
+.markrow.bad{ background:var(--critical-soft); border-color:var(--critical); color:var(--critical-ink); border-left:3px solid var(--critical); }
+.markrow.warn{ background:var(--warn-amber-soft); border-color:var(--warn-amber); color:var(--warn-amber-ink); border-left:3px solid var(--warn-amber); }
+
+.comparecard{ border:1px solid var(--border); border-radius:var(--radius-md); padding:14px 16px; background:var(--surface-2); }
+.comparecard.exact{ border-left:4px solid var(--series-b); }
+.comparecard:not(.exact){ border-left:4px solid var(--accent-2); }
+.comparecard .tag{ font-size:11px; font-family:var(--font-mono); letter-spacing:.05em; text-transform:uppercase; color:var(--ink-muted); }
+.comparecard .expr{ font-family:var(--font-mono); font-size:19px; margin-top:6px; color:var(--ink); }
+.comparecard .meaning{ font-size:12.5px; color:var(--ink-secondary); margin-top:6px; }
+
+.tablewrap{ overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius-md); }
+table.datatable{ border-collapse:collapse; width:100%; min-width:360px; font-family:var(--font-mono); font-size:13px; }
+table.datatable th{ text-align:left; padding:9px 12px; background:var(--accent-soft); color:var(--accent-strong); font-weight:600; font-family:var(--font-body); font-size:12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+table.datatable td{ padding:8px 12px; border-bottom:1px solid var(--border); }
+table.datatable tr:last-child td{ border-bottom:none; }
+
+table.terms{ border-collapse:collapse; width:100%; min-width:440px; font-size:13px; }
+table.terms th{ text-align:left; font-weight:500; font-size:11.5px; color:var(--ink-muted); padding:7px 10px; background:var(--surface-2); border-bottom:1px solid var(--border); white-space:nowrap; }
+table.terms td{ padding:6px 10px; border-bottom:1px solid var(--border); font-family:var(--font-mono); white-space:nowrap; }
+table.terms td.sp{ font-family:var(--font-body); }
+table.terms tr:last-child td{ border-bottom:none; }
+table.terms td.num{ text-align:right; }
+table.terms tr.total td{ font-weight:600; background:var(--surface-2); color:var(--ink); }
+.bar{ display:inline-block; height:7px; border-radius:4px; background:var(--accent); vertical-align:middle; min-width:1px; }
+
+.chartwrap{ border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 6px 4px; background:var(--surface); overflow-x:auto; }
+.chartwrap svg{ display:block; width:100%; height:auto; min-width:520px; }
+.chart-legend{ display:flex; flex-wrap:wrap; gap:14px; padding:8px 14px 12px; font-size:12px; color:var(--ink-secondary); }
+.chart-legend .lg{ display:inline-flex; align-items:center; gap:6px; }
+.chart-legend .sw{ width:11px; height:11px; border-radius:3px; display:inline-block; }
+.chart-legend .ln{ width:18px; height:0; border-top:2.5px solid; display:inline-block; }
+.chart-legend .ln.dash{ border-top-style:dashed; }
+.chart-legend .ln.dot{ border-top-style:dotted; border-top-width:3px; }
+
+.steps{ counter-reset:st; }
+.stepblock{ border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface); overflow:hidden; }
+.stepblock + .stepblock{ margin-top:10px; }
+.stepblock > summary{ display:flex; align-items:center; gap:12px; padding:12px 14px; cursor:pointer; list-style:none; background:var(--surface-2); }
+.stepblock > summary::-webkit-details-marker{ display:none; }
+.stepblock > summary:hover{ background:var(--surface-3); }
+.stepblock[open] > summary{ border-bottom:1px solid var(--border); }
+.stepblock .sh{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 14px; flex:1; min-width:0; }
+.stepblock .stitle{ font-family:var(--font-display); font-weight:600; font-size:15px; color:var(--ink); }
+.stepblock .ssum{ font-family:var(--font-mono); font-size:12.5px; color:var(--ink-secondary); }
+.stepblock .chev{ color:var(--ink-muted); font-size:18px; line-height:1; transition:transform .15s ease; flex-shrink:0; }
+.stepblock[open] .chev{ transform:rotate(90deg); }
+.stepblock > .body{ padding:16px 16px 18px; }
+.stepblock .sn{ width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--ink-on-accent); font-family:var(--font-mono); font-size:12.5px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.stepblock .body p{ margin:6px 0; font-size:13.5px; color:var(--ink-secondary); max-width:72ch; }
+.subhead{ font-size:13px; font-weight:600; color:var(--ink); margin:14px 0 6px; }
+
+.notice{ font-size:12px; color:var(--ink-muted); display:flex; gap:7px; align-items:flex-start; padding:10px 12px; border-radius:8px; background:var(--surface-2); margin-top:12px; }
+.notice b{ color:var(--ink-secondary); }
+
+.score{ font-family:var(--font-mono); font-size:13px; color:var(--ink-secondary); padding:6px 12px; border:1px solid var(--border); border-radius:999px; background:var(--surface); white-space:nowrap; }
+.score b{ color:var(--ink); }
+
+
+/* diagramas de zonas de predominio y simplificación (igual que M–EDTA) */
+.diagwrap{ border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-2); padding:6px 8px 2px; margin:8px 0 10px; overflow-x:auto; }
+.diagwrap svg{ display:block; width:100%; height:auto; min-width:420px; }
+.diaglabel{ font-size:12px; color:var(--ink-secondary); margin-top:10px; }
+.simpbox{ border:1px solid color-mix(in srgb, var(--accent-2) 30%, var(--border)); background:var(--accent-2-soft); border-radius:var(--radius-md); padding:12px 14px; margin:10px 0; font-size:13px; }
+.simpbox .st{ font-family:var(--font-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-2); font-weight:600; margin-bottom:6px; }
+.simpbox .row{ margin-top:4px; color:var(--ink-secondary); }
+.simpbox .row b{ color:var(--ink); font-weight:600; }
+.simpbox .expr{ font-family:var(--font-mono); font-size:14px; color:var(--ink); margin-top:8px; overflow-x:auto; white-space:nowrap; }
+.tagkeep{ display:inline-block; font-size:11px; font-family:var(--font-body); padding:1px 7px; border-radius:999px; background:var(--good-soft); color:var(--good-ink); }
+.tagdrop{ display:inline-block; font-size:11px; font-family:var(--font-body); padding:1px 7px; border-radius:999px; background:var(--surface-3); color:var(--ink-muted); }
+.sidechip{ display:inline-block; font-family:var(--font-mono); font-size:11px; padding:1px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-strong); margin-right:6px; }
+table.terms tr.minor td{ color:var(--ink-muted); opacity:.6; }
+table.terms tr.minor .bar{ background:var(--ink-muted); }
+.substep{ border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--surface); overflow:hidden; }
+.substep + .substep{ margin-top:8px; }
+.substep:first-of-type{ margin-top:12px; }
+.substep > summary{ display:flex; align-items:center; gap:10px; padding:10px 12px; cursor:pointer; list-style:none; }
+.substep > summary::-webkit-details-marker{ display:none; }
+.substep > summary:hover{ background:var(--surface-2); }
+.substep[open] > summary{ border-bottom:1px solid var(--border); background:var(--surface-2); }
+.substep .sh{ display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px; flex:1; min-width:0; }
+.substep .stitle{ font-size:13.5px; font-weight:600; color:var(--ink); }
+.substep .ssum{ font-family:var(--font-mono); font-size:12.5px; color:var(--accent-strong); }
+.substep .chev{ color:var(--ink-muted); font-size:17px; line-height:1; transition:transform .15s ease; flex-shrink:0; }
+.substep[open] .chev{ transform:rotate(90deg); }
+.substep > .body{ padding:12px 12px 14px; min-width:0; }
+.stepblock .body, .explore-grid > *, .stack{ min-width:0; }
+@media (pointer:coarse){ .substep > summary{ padding:13px 12px; } }
+
+.footer{ margin-top:40px; padding-top:18px; border-top:2px solid transparent; border-image:var(--grad-hero) 1; color:var(--ink-muted); font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+
+@media (max-width:640px){ .panel{ padding:16px 16px; } }
+@media (prefers-reduced-motion:reduce){ *{ transition:none!important; animation:none!important; } }
+
+@media (pointer:coarse){
+  .btn{ padding:11px 18px; } .btn.sm{ padding:9px 14px; font-size:13px; }
+  .seg button{ padding:12px 16px; } .seg.full button{ padding:12px 7px; }
+  .numbox{ padding:11px 9px; } .pill{ padding:10px 16px; }
+  .presets .pill{ padding:9px 14px; } .tabbtn{ padding:12px 18px 12px 14px; }
+  .select,.textinput{ padding:12px 11px; }
+  input[type="range"]{ height:44px; }
+  .stepblock > summary{ padding:14px; }
+}
+
+/* ===== Simulador de nucleación y crecimiento cristalino: componentes propios ===== */
+.tabbtn{ transition:all .15s ease; }
+.tabbtn:hover:not([aria-selected="true"]){ border-color:var(--accent); color:var(--accent-strong); background:var(--accent-soft); }
+.tabbtn[aria-selected="true"]{ background:var(--grad-btn); border-color:transparent; color:var(--ink-on-accent); box-shadow:0 2px 8px rgba(7,90,63,.3); }
+.muted{ color:var(--ink-muted); }
+.mini{ font-size:12px; color:var(--ink-secondary); min-width:52px; }
+.numout{ font-family:var(--font-mono); font-size:12.5px; min-width:98px; text-align:right; color:var(--ink); }
+.seg.disabled{ opacity:.45; }
+.seg button:disabled{ cursor:not-allowed; }
+.ctrl .row{ display:flex; align-items:center; gap:10px; }
+.ctrl .row + .row{ margin-top:4px; }
+.vreg{ font-size:14px; }
+
+.canvaswrap canvas{ display:block; width:100%; height:auto; aspect-ratio:560/380; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-2); }
+.beaker-grid{ display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:20px; align-items:start; }
+@media (max-width:900px){ .beaker-grid{ grid-template-columns:1fr; } }
+.beaker-main,.beaker-side{ min-width:0; }
+#magCanvas{ display:block; width:100%; max-width:260px; height:auto; aspect-ratio:1/1; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--surface-2); }
+.beaker-side .subhead.nm{ margin-top:0; }
+.simbtns{ margin-top:10px; }
+.legend{ display:flex; flex-wrap:wrap; gap:6px 18px; font-size:12.5px; color:var(--ink-secondary); margin-top:10px; }
+.lg{ display:inline-flex; align-items:center; gap:6px; }
+.dotc{ display:inline-block; width:9px; height:9px; border-radius:50%; }
+.dotc.big{ width:11px; height:11px; }
+.dotc.sq{ border-radius:2px; border:1px solid var(--ink-muted); width:11px; height:11px; }
+.progresswrap{ margin-top:16px; }
+.progress{ height:10px; background:var(--surface-3); border-radius:999px; overflow:hidden; }
+.progfill{ height:100%; width:0; background:var(--grad-btn); transition:width .12s linear; }
+.proglabel{ font-family:var(--font-mono); font-size:12px; color:var(--ink-muted); margin-top:5px; }
+
+.gauge{ display:flex; height:34px; border:1px solid var(--border-strong); border-radius:6px; position:relative; overflow:hidden; margin-top:4px; }
+.gz{ display:flex; align-items:center; justify-content:center; font-size:11.5px; color:var(--ink-secondary); border-right:1px solid var(--border); }
+.gz:last-of-type{ border-right:none; }
+.gz-col{ background:var(--accent-2-soft); } .gz-fine{ background:var(--warn-amber-soft); } .gz-coarse{ background:var(--good-soft); }
+.gmark{ position:absolute; top:-2px; bottom:-2px; width:4px; margin-left:-2px; background:var(--ink); border-radius:2px; box-shadow:0 0 0 2px var(--surface); }
+.gticks{ position:relative; height:20px; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-top:3px; }
+.gticks span{ position:absolute; top:0; transform:translateX(-50%); white-space:nowrap; }
+.gticks span:first-child{ transform:none; } .gticks span:last-child{ transform:translateX(-100%); }
+
+.rgpill{ display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:500; font-family:var(--font-body); white-space:nowrap; }
+.rg-none{ background:var(--surface-3); color:var(--ink-secondary); }
+.rg-grow{ background:var(--good-soft); color:var(--good-ink); }
+.rg-trans{ background:var(--warn-amber-soft); color:var(--warn-amber-ink); }
+.rg-nuc{ background:var(--accent-2-soft); color:var(--accent-2); }
+
+/* gráficos SVG con variables del tema */
+svg text{ font-family:var(--font-mono); }
+.sv-z{ fill:var(--ink-secondary); font-size:11px; }
+.z-none{ fill:var(--surface-3); } .z-grow{ fill:var(--good-soft); } .z-trans{ fill:var(--warn-amber-soft); } .z-nuc{ fill:var(--accent-2-soft); }
+.sv-frame{ fill:none; stroke:var(--border-strong); stroke-width:1; }
+.sv-bd{ stroke:var(--ink-muted); stroke-width:1.2; stroke-dasharray:3 3; }
+.sv-b{ fill:var(--ink-secondary); font-size:10.5px; }
+.sv-m{ font-size:11px; font-weight:600; }
+.mk-loc{ fill:var(--accent-2); } .mk-mix{ fill:var(--series-b); }
+.mk-loc-t{ fill:var(--accent-2); } .mk-mix-t{ fill:var(--series-b); }
+.sv-tick{ stroke:var(--ink-muted); stroke-width:1; }
+.sv-tk{ fill:var(--ink-muted); font-size:10px; }
+.sv-grid{ stroke:var(--border); stroke-width:1; }
+.sv-ax{ fill:var(--ink-secondary); font-size:11.5px; }
+.band-grow{ fill:var(--good-soft); opacity:.55; } .band-trans{ fill:var(--warn-amber-soft); opacity:.75; } .band-nuc{ fill:var(--accent-2-soft); opacity:.6; }
+.cv-g{ fill:none; stroke:var(--series-b); stroke-width:2.6; }
+.cv-n{ fill:none; stroke:var(--accent-2); stroke-width:2.6; }
+.cv-het{ fill:none; stroke:var(--ink-muted); stroke-width:1.8; stroke-dasharray:5 4; }
+.cv-cross{ fill:var(--surface); stroke:var(--ink); stroke-width:2; }
+.cv-cur{ stroke:var(--accent); stroke-width:1.3; stroke-dasharray:3 3; }
+.cv-dotg{ fill:var(--series-b); stroke:var(--surface); stroke-width:2; }
+.cv-dotn{ fill:var(--accent-2); stroke:var(--surface); stroke-width:2; }
+.chartwrap svg{ min-width:560px; }
+.diagwrap svg{ min-width:560px; }
+
+/* pasos guiados */
+.stepdots{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.stepdot{ width:30px; height:30px; border-radius:50%; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--ink-secondary); font-family:var(--font-mono); font-size:12.5px; display:flex; align-items:center; justify-content:center; transition:all .15s ease; text-align:center; }
+.stepdot span{ display:block; line-height:1; }
+.stepdot:hover{ border-color:var(--accent); }
+.stepdot.on{ background:var(--accent); border-color:transparent; color:var(--ink-on-accent); box-shadow:0 0 0 3px var(--accent-soft); transform:scale(1.2); }
+.stepdot.done{ background:var(--good); border:none; color:#FFFFFF; }
+.steph{ font-size:17px; color:var(--accent-strong); margin:6px 0 8px; }
+.stp{ font-size:13.5px; color:var(--ink-secondary); max-width:72ch; margin:6px 0 10px; }
+.stepnav{ margin-top:20px; }
+.btn:disabled{ opacity:.45; cursor:not-allowed; }
+.todo{ margin:8px 0; padding-left:20px; font-size:13.5px; color:var(--ink-secondary); }
+.todo li + li{ margin-top:6px; }
+.formula .tag{ color:var(--series-b); font-weight:600; }
+.formula{ border-left:3px solid var(--series-b); }
+.statitem{ border-left:3px solid var(--accent); padding-left:10px; }
+.statitem .v{ color:var(--accent-strong); }
+.panel-head h2,.panel-head h3{ color:var(--accent-strong); }
+table.datatable th{ background:var(--accent-soft); color:var(--accent-strong); }
+table.datatable tbody th{ white-space:nowrap; font-weight:600; }
+table.datatable td{ vertical-align:top; }
+table.datatable.lev{ min-width:560px; }
+tr.hl td{ background:var(--surface-2); font-weight:600; }
+tr.best td{ background:var(--good-soft); }
+
+/* veredictos */
+.verdict{ display:flex; gap:14px; align-items:flex-start; border-radius:var(--radius-lg); padding:18px 20px; border:1px solid var(--border); margin-top:14px; }
+.verdict .ic{ flex-shrink:0; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:18px; color:#fff; }
+.verdict.accept{ background:var(--good-soft); border-left:4px solid var(--good); } .verdict.accept .ic{ background:var(--good); }
+.verdict.reject{ background:var(--critical-soft); border-left:4px solid var(--critical); } .verdict.reject .ic{ background:var(--critical); }
+.verdict.warn{ background:var(--warn-amber-soft); border-left:4px solid var(--warn-amber); } .verdict.warn .ic{ background:var(--warn-amber); }
+.verdict h3{ font-size:16.5px; } .verdict.accept h3{ color:var(--good-ink); } .verdict.reject h3{ color:var(--critical-ink); } .verdict.warn h3{ color:var(--warn-amber-ink); }
+.verdict p{ margin:6px 0 0; font-size:13.5px; color:var(--ink-secondary); max-width:68ch; }
+
+/* casos y práctica */
+.cases{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:14px; }
+.casecard{ border:1px solid var(--border); border-radius:var(--radius-md); padding:16px 18px; background:var(--surface); min-width:0; }
+.casehead{ display:flex; gap:10px; align-items:center; margin-bottom:4px; }
+.casehead h3{ font-size:16px; }
+.casenum{ width:26px; height:26px; border-radius:50%; background:var(--accent); color:var(--ink-on-accent); font-family:var(--font-mono); font-size:12.5px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.casesol{ margin-top:14px; border-top:1px solid var(--border); padding-top:12px; }
+.dec{ border:1px solid var(--border); border-radius:var(--radius-md); padding:10px 16px 12px; margin:14px 0 0; min-width:0; }
+.dec legend{ font-size:13.5px; font-weight:600; padding:0 6px; color:var(--ink); }
+.opt{ display:flex; gap:9px; align-items:flex-start; padding:6px 0; font-size:13.5px; cursor:pointer; }
+.opt input{ margin-top:3px; accent-color:var(--accent); }
+.decisions{ margin-bottom:16px; }
+.datadet summary{ cursor:pointer; font-size:13px; color:var(--accent-strong); font-weight:500; margin-top:12px; }
+.datainner{ font-size:12.5px; color:var(--ink-secondary); padding:8px 2px; line-height:1.75; }
+.prstate .tablewrap{ margin-top:8px; }
+.subhead{ font-size:13px; font-weight:600; color:var(--ink); margin:14px 0 6px; }
+.markrow{ display:block; }
+#liveMsg{ margin-top:10px; }
+@media (max-width:640px){ .masthead{ margin:-24px -16px 22px; padding:20px 18px 18px; } }
+
+.notice{ display:block; line-height:1.55; }
+.hint{ font-size:12px; color:var(--ink-muted); margin-top:6px; line-height:1.5; }
+ul.tips{ margin:6px 0 0; padding-left:20px; font-size:13.5px; color:var(--ink-secondary); } ul.tips li{ margin:3px 0; }
+.mini.r{ text-align:right; }
+.btn:disabled{ opacity:.45; cursor:not-allowed; filter:none; box-shadow:none; }
+.explore-grid .stack{ display:flex; flex-direction:column; gap:16px; } .explore-grid .stack > * + *{ margin-top:0; }
+.sv-bl{ font-family:var(--font-mono); font-size:12px; font-weight:600; letter-spacing:.04em; }
+.bl-g{ fill:var(--good); } .bl-n{ fill:var(--accent-2); }
+.precinfo{ display:flex; gap:12px; align-items:center; margin-top:8px; font-size:12.5px; color:var(--ink-secondary); }
+.precinfo .swatch{ width:26px; height:26px; border-radius:6px; border:1px solid var(--border-strong); flex-shrink:0; }
+.precinfo .rgpill{ margin-left:2px; }
+.tend-col{ background:var(--accent-2-soft); color:var(--accent-2); } .tend-mid{ background:var(--warn-amber-soft); color:var(--warn-amber-ink); } .tend-cry{ background:var(--good-soft); color:var(--good-ink); }
+
+</style>
+<!-- CANDADO-EXAMEN:START -->
+<script>
+(function(){
+  // Yolanda: para bloquear el simulador cambia "activo" a true, o define "inicio"/"fin"
+  // (formato "2026-10-15T09:00:00+02:00") para que se bloquee/desbloquee solo en una franja horaria.
+  var LOCK = { activo: false, inicio: null, fin: null };
+  function estaBloqueado(){
+    if (LOCK.activo) return true;
+    if (LOCK.inicio && LOCK.fin) {
+      var ahora = new Date(), ini = new Date(LOCK.inicio), fin = new Date(LOCK.fin);
+      if (ahora >= ini && ahora <= fin) return true;
+    }
+    return false;
+  }
+  if (estaBloqueado()) {
+    document.addEventListener('DOMContentLoaded', function(){
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413;text-align:center;"><div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">&#128274;</div><h1 style="font-size:20px;margin:0 0 8px;">Simulador no disponible temporalmente</h1><p style="font-size:15px;color:#5a5850;margin:0;">Vuelve a intentarlo m&aacute;s tarde. Si tienes dudas, consulta con tu profesora.</p></div></div>';
+    });
+  }
+})();
+</script>
+<!-- CANDADO-EXAMEN:END -->
+<div class="app" id="app">
+  <header class="masthead">
+    <div class="titles">
+      <span class="eyebrow" id="eyebrow">Química Analítica I · Grado en Química</span>
+      <h1 id="mastH1">Nucleación y crecimiento cristalino</h1>
+      <p id="mastSub"></p>
+    </div>
+    <div class="masthead-actions">
+      <div class="seg langs" role="group" aria-label="Idioma" id="langSeg">
+        <button type="button" data-action="setlang" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-action="setlang" data-lang="va" aria-pressed="false">VA</button>
+        <button type="button" data-action="setlang" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="Modos de trabajo"></nav>
+  <main id="tabContent"></main>
+  <footer class="footer" id="footer"></footer>
+</div>
+<script>
+(function(){
+"use strict";
+/* ===== IDIOMA, FORMATO Y TEXTOS ===== */
+var LANG = "es";
+var LOC_LANG = { es: "es-ES", va: "ca-ES", en: "en-GB" };
+
+function decSep(){ return LANG==="en" ? "." : ","; }
+function fmtNum(x, n){
+  if (x===null || x===undefined || !isFinite(x)) return "—";
+  var s = x.toFixed(n==null ? 2 : n);
+  if (decSep()===",") s = s.replace(".", ",");
+  return s;
+}
+function fmtSci(x, sig){
+  if (!isFinite(x) || x<=0) return "—";
+  sig = sig==null ? 2 : sig;
+  var exp = Math.floor(Math.log(x)/Math.LN10 + 1e-12);
+  var mant = x/Math.pow(10,exp);
+  mant = Number(mant.toFixed(sig));
+  if (mant>=10){ mant /= 10; exp += 1; }
+  if (exp===0) return fmtNum(mant, sig);
+  return fmtNum(mant, sig) + " · 10<sup>" + String(exp).replace("-", "&minus;") + "</sup>";
+}
+function t(key, vars){
+  var dict = T[LANG] || T.es;
+  var s = dict[key]!==undefined ? dict[key] : (T.es[key]!==undefined ? T.es[key] : key);
+  if (vars){ for (var k in vars){ s = s.split("{"+k+"}").join(vars[k]); } }
+  return s;
+}
+
+var FOOT = {
+  es: "Material desarrollado por la Prof. Yolanda Martín Biosca (Universitat de València) con el soporte de IA Claude. © 2026. Licencia CC BY-NC-SA 4.0. Este recurso se ha elaborado gracias al proyecto PIEE4422073, concedido por el Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València.",
+  va: "Material desenvolupat per la Prof. Yolanda Martín Biosca (Universitat de València) amb el suport de la IA Claude. © 2026. Llicència CC BY-NC-SA 4.0. Este recurs s'ha elaborat gràcies al projecte PIEE4422073, concedit pel Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València.",
+  en: "Material developed by Prof. Yolanda Martín Biosca (Universitat de València) with the support of the AI Claude. © 2026. Licensed under CC BY-NC-SA 4.0. This resource was produced thanks to project PIEE4422073, awarded by the Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent (Vice-Rectorate for Student Affairs, Educational Transformation and Continuing Education) of the Universitat de València."
+};
+
+var T = {};
+T.es = {
+  lblPrec: "Precipitado (de las tablas de constantes)",
+  tend_col: "tiende a formar coloides", tend_mid: "comportamiento intermedio", tend_cry: "tiende a formar cristales",
+  precNote: "Cada precipitado tiene su propia sobresaturación crítica: por encima de ella la nucleación se dispara. Los menos solubles quedan más sobresaturados con las mismas concentraciones.",
+  chartTitle: "Nucleación y crecimiento frente a la sobresaturación",
+  chartDesc: "Velocidad de cada proceso según la sobresaturación relativa. El punto muestra la situación del vaso en cada instante: al consumirse los iones, la sobresaturación baja y el punto se desplaza a la izquierda.",
+  ratesAria: "Gráfica de las velocidades de nucleación y de crecimiento frente a la sobresaturación relativa",
+  axSR: "Sobresaturación relativa (escala logarítmica) →", axV: "Velocidad (escala log.) →",
+  lgGrow: "Crecimiento cristalino", lgNuc: "Nucleación", lgHet: "Nucleación sobre impurezas", lgDot: "Estado del vaso ahora",
+  bandGrow: "domina el crecimiento", bandNuc: "domina la nucleación", crossLbl: "se igualan",
+  chartNote: "Por debajo de la sobresaturación crítica (SR<sub>c</sub>) casi no se forman núcleos nuevos y los iones se depositan en los existentes. Por encima, la velocidad de nucleación crece mucho más deprisa que la de crecimiento: se forman muchísimas partículas diminutas.",
+  ph_mix: "Mezclando", ph_nuc: "¡Nucleación!", ph_grow: "Crecimiento de los cristales", ph_sed: "Sedimentación", ph_done: "Precipitado formado",
+  ph_coag: "Coagulación", ph_dig: "Digestión", ph_none: "Sin sobresaturación",
+  gGro: "crec.", gNuc: "nucl.",
+  step5t: "No todos los precipitados son iguales",
+  step5p: "Con las mismas condiciones, el AgCl tiende a dar un coloide y el BaSO<sub>4</sub> cristales. Cada sustancia tiene su propia sobresaturación crítica: si es baja (haluros de plata), la nucleación se dispara enseguida; si es alta (BaSO<sub>4</sub>), hay mucho margen para el crecimiento. Prueba el mismo caso con los dos.",
+  tryAgCl: "Probar con AgCl", tryBaSO4: "Probar con BaSO₄",
+  prPrec: "Precipitado: {x}",
+
+  eyebrow: "Química Analítica I · Grado en Química",
+  h1: "Nucleación y crecimiento cristalino",
+  sub: "Mezcla dos disoluciones y observa cómo las condiciones de precipitación deciden si se forman pocos cristales grandes o muchas partículas coloidales.",
+  ariaLang: "Idioma", ariaTabs: "Modos de trabajo",
+  tabSim: "Simulador", tabSteps: "Paso a paso", tabPractice: "Práctica",
+  footer1: FOOT.es,
+  ctrlTitle: "Condiciones de precipitación",
+  ctrlDesc: "Mueve los mandos: el vaso se reinicia solo y verás qué precipitado se forma.",
+  lblConc: "Concentración de las disoluciones", cDil: "diluidas", cConc: "concentradas",
+  hConc: "Cuanto más concentradas, más “pasada” queda la mezcla respecto a lo que puede mantener disuelto: mayor sobresaturación.",
+  lblAdd: "Adición del reactivo precipitante", add_fast: "De golpe", add_mod: "Moderada", add_slow: "Gota a gota",
+  hAdd: "Si cae de golpe, justo donde cae hay un gran exceso local de reactivo.",
+  lblStir: "Agitación", stir_none: "Sin agitar", stir_mod: "Moderada", stir_const: "Constante",
+  hStir: "Agitar reparte el reactivo enseguida y evita esos excesos locales.",
+  lblT: "Temperatura", hT: "Al calentar aumenta la solubilidad del precipitado: la mezcla queda menos sobresaturada.",
+  lblPresets: "Condiciones de partida", preBad: "Mal hecho", preMid: "Intermedio", preGood: "Bien hecho",
+  beakerTitle: "El vaso de precipitados",
+  beakerDesc: "Los iones del analito (azul) reaccionan con los del reactivo precipitante (magenta) y forman el precipitado (partículas claras).",
+  beakerAria: "Animación de un vaso de precipitados en el que se forma un precipitado",
+  btnPause: "Pausa", btnPlay: "Reanudar", btnRestart: "Repetir", lblSpeed: "Velocidad",
+  lgA: "Ion del analito", lgB: "Ion del reactivo", lgP: "Precipitado",
+  magTitle: "Zoom a una partícula", magAria: "Ampliación de una partícula del precipitado",
+  magNone: "Sin precipitado", magWait: "Esperando…",
+  magLegCol: "Coloide: la partícula adsorbe iones y se rodea de una doble capa eléctrica. Todas tienen la misma carga, se repelen y no se juntan.",
+  magLegCry: "Cristal: red ordenada y compacta. Es pesado y sedimenta rápido.",
+  magLegFloc: "Flóculo: partículas coloidales unidas al neutralizarse su carga. Es grande y sedimenta.",
+  gaugeTitle: "Tamaño de partícula", gaugeAria: "Escala de tamaño de partícula: coloidal, fino, grueso",
+  gzCol: "coloidal", gzFine: "fino", gzCoarse: "grueso",
+  progLabel: "Reactivo consumido: {p} %",
+  lvN: "Nº de partículas", lvSize: "Tamaño", lvType: "Tipo de precipitado", lvState: "Estado",
+  size_col: "muy pequeño", size_fine: "pequeño", size_coarse: "grande", size_floc: "grande (flóculo)",
+  cls_col: "Coloidal", cls_fine: "Cristalino fino", cls_coarse: "Cristalino grueso", cls_floc: "Flóculos",
+  st_run: "Precipitando…", st_done: "Terminado", st_none: "No precipita", st_dig: "Digiriendo…", st_coag: "Coagulando…",
+  msgNone: "Con estas condiciones la mezcla no está sobresaturada y no precipita nada. Aumenta la concentración o enfría.",
+  msg_col: "Se han formado muchísimos núcleos y casi no han crecido: precipitado coloidal. Atraviesa el filtro y es muy difícil de lavar.",
+  msg_fine: "Precipitado cristalino fino: demasiados núcleos y poco crecimiento. Se filtra con dificultad y puede obstruir el filtro.",
+  msg_coarse: "Pocos núcleos que han crecido mucho: cristales grandes, fáciles de filtrar y de lavar, y más puros. ¡Buen resultado!",
+  msg_floc: "Los coloides se han unido en flóculos: ahora sedimentan y se filtran bien. Ojo: lavarlos con agua pura puede volver a dispersarlos (peptización).",
+  msg_dig: "Digestión: las partículas pequeñas, más solubles, se disuelven y el material se deposita en las grandes. Quedan menos partículas, más grandes y más puras.",
+  whyTitle: "¿Por qué ha pasado esto?",
+  why_none: "Sin sobresaturación no hay fuerza impulsora: la sal no precipita.",
+  why_grow: "La sobresaturación se mantiene baja. Nacen pocos núcleos y los iones que llegan se depositan en ellos: los cristales crecen.",
+  why_trans: "Sobresaturación intermedia: nacen bastantes núcleos y crecen algo. El resultado es un precipitado fino.",
+  why_nuc: "La sobresaturación es muy alta (sobre todo en la zona de adición). Nacen muchísimos núcleos a la vez y los iones se reparten entre todos: ninguno crece.",
+  tipsTitle: "¿Cómo mejorarlo?", tipsOk: "Ya estás en buenas condiciones para obtener cristales grandes.",
+  tipConc: "Usa disoluciones más diluidas.", tipAdd: "Añade el reactivo gota a gota.", tipStir: "Agita constantemente.",
+  tipT: "Calienta la disolución.", tipPost: "Si aun así queda coloidal, trátalo con coagulación y/o digestión.",
+  postTitle: "Tratar el precipitado ya formado", postDesc: "Cuando termina la precipitación puedes modificar el precipitado:",
+  btnCoag: "Coagulación (añadir electrolito)", btnDig: "Digestión (calentar y esperar)",
+  postWait: "Disponibles cuando termine la precipitación.",
+  stepsTitle: "Paso a paso", stepsDesc: "Seis ideas para entender por qué unas veces se obtienen cristales grandes y otras un coloide.",
+  btnPrev: "Anterior", btnNext: "Siguiente", tryIt: "Probar en el simulador",
+  step0t: "Sobresaturación: la fuerza impulsora", step1t: "Dos procesos en competencia", step2t: "Mucha o poca sobresaturación",
+  step3t: "Los cuatro mandos", step4t: "Si queda coloidal: coagulación y digestión",
+  step0p: "Una disolución está sobresaturada cuando contiene más sal disuelta de la que admitiría en equilibrio. Cuanto más se pasa, mayor es la sobresaturación. Sin sobresaturación no hay precipitación; con demasiada, el precipitado sale mal.",
+  step1p: "Al precipitar ocurren dos cosas a la vez: la <b>nucleación</b> (nacen partículas diminutas nuevas) y el <b>crecimiento</b> (los iones se depositan sobre partículas ya existentes). Los iones disponibles se reparten entre ambos procesos.",
+  step2p: "Con <b>mucha</b> sobresaturación domina la nucleación: salen muchísimos núcleos y ninguno crece (coloide). Con <b>poca</b>, domina el crecimiento: pocos núcleos que se hacen cristales grandes. Compara «mal hecho» y «bien hecho».",
+  step3p: "Para mantener baja la sobresaturación: <b>disoluciones diluidas</b>, <b>reactivo gota a gota</b>, <b>agitación constante</b> (evita excesos locales) y <b>calentar</b> (aumenta la solubilidad). Cada mando actúa sobre lo mismo: cuánto se pasa la mezcla de lo que puede mantener disuelto.",
+  step4p: "Un coloide se estabiliza porque sus partículas, cargadas, se repelen. La <b>coagulación</b> (electrolito y calor) neutraliza esa carga y las une en flóculos que sedimentan. La <b>digestión</b> (calentar y esperar) hace que las partículas pequeñas se disuelvan y los cristales grandes crezcan: más puros y filtrables.",
+  prTitle: "Práctica", prDesc: "Se genera un caso al azar. Predice qué se obtendrá antes de comprobarlo.",
+  prScen: "Se mezclan dos disoluciones con estas condiciones:", prQ1: "1. ¿Qué tipo de precipitado se obtendrá?",
+  prQ2: "2. Pregunta de concepto", prCheck: "Comprobar", prNew: "Nuevo ejercicio", prShow: "Verlo en el simulador",
+  prScore: "Aciertos: {ok} / {n}", prPickAll: "Elige una respuesta en cada pregunta.",
+  prRes1ok: "Correcto: el precipitado será «{x}».", prRes1bad: "Se obtendrá «{x}». {w}",
+  prRes2ok: "Correcto.", prRes2bad: "No es esa. Respuesta correcta: «{x}».",
+  prConc: "Disoluciones {x}", cn_dil: "diluidas", cn_mid: "de concentración media", cn_con: "concentradas", cn_vcon: "muy concentradas",
+  prAdd: "Reactivo añadido: {x}", prStir: "Agitación: {x}", prTemp: "Temperatura: {x}",
+  tp_cold: "ambiente (25 °C)", tp_warm: "templada (60 °C)", tp_hot: "caliente (90 °C)",
+  q0q: "¿Qué ocurre si el reactivo precipitante se añade de golpe y sin agitar?",
+  q0a: ["Hay un exceso local, la sobresaturación se dispara y salen muchísimos núcleos (coloide)", "Se forman cristales más grandes", "No cambia nada"],
+  q1q: "Para favorecer el crecimiento frente a la nucleación hay que…",
+  q1a: ["mantener la sobresaturación lo más baja posible", "mantener la sobresaturación lo más alta posible", "enfriar y añadir el reactivo de golpe"],
+  q2q: "¿Para qué sirve la digestión del precipitado?",
+  q2a: ["Para que las partículas pequeñas se disuelvan y los cristales grandes crezcan (más puros y filtrables)", "Para disolver el precipitado", "Para formar coloides"],
+  q3q: "¿Qué efecto tiene añadir un electrolito a un coloide?",
+  q3a: ["Neutraliza la carga de las partículas y se unen (coagulación)", "Aumenta la repulsión y lo estabiliza", "Lo disuelve"],
+  q4q: "¿Por qué no conviene lavar con agua pura un precipitado coagulado?",
+  q4a: ["Porque puede volver a dispersarse como coloide (peptización)", "Porque el agua pura lo disuelve siempre", "Porque aumenta su tamaño"],
+  q5q: "¿Por qué ayuda calentar para obtener cristales más grandes?",
+  q5a: ["Porque aumenta la solubilidad y baja la sobresaturación", "Porque disminuye la solubilidad", "Porque favorece la nucleación"],
+  w_col: "Condiciones muy sobresaturadas: muchísimos núcleos y poco crecimiento.",
+  w_fine: "Sobresaturación intermedia: bastantes núcleos y crecimiento limitado.",
+  w_coarse: "Sobresaturación baja: pocos núcleos que crecen mucho.",
+  w_none: "La mezcla no está sobresaturada."
+};
+
+T.va = {
+  lblPrec: "Precipitat (de les taules de constants)",
+  tend_col: "tendix a formar col·loides", tend_mid: "comportament intermedi", tend_cry: "tendix a formar cristalls",
+  precNote: "Cada precipitat té la seua pròpia sobresaturació crítica: per damunt d'ella la nucleació es dispara. Els menys solubles queden més sobresaturats amb les mateixes concentracions.",
+  chartTitle: "Nucleació i creixement enfront de la sobresaturació",
+  chartDesc: "Velocitat de cada procés segons la sobresaturació relativa. El punt mostra la situació del got en cada instant: en consumir-se els ions, la sobresaturació baixa i el punt es desplaça cap a l'esquerra.",
+  ratesAria: "Gràfica de les velocitats de nucleació i de creixement enfront de la sobresaturació relativa",
+  axSR: "Sobresaturació relativa (escala logarítmica) →", axV: "Velocitat (escala log.) →",
+  lgGrow: "Creixement cristal·lí", lgNuc: "Nucleació", lgHet: "Nucleació sobre impureses", lgDot: "Estat del got ara",
+  bandGrow: "domina el creixement", bandNuc: "domina la nucleació", crossLbl: "s'igualen",
+  chartNote: "Per davall de la sobresaturació crítica (SR<sub>c</sub>) quasi no es formen nuclis nous i els ions es dipositen en els existents. Per damunt, la velocitat de nucleació creix molt més de pressa que la de creixement: es formen moltíssimes partícules diminutes.",
+  ph_mix: "Mesclant", ph_nuc: "Nucleació!", ph_grow: "Creixement dels cristalls", ph_sed: "Sedimentació", ph_done: "Precipitat format",
+  ph_coag: "Coagulació", ph_dig: "Digestió", ph_none: "Sense sobresaturació",
+  gGro: "creix.", gNuc: "nucl.",
+  step5t: "No tots els precipitats són iguals",
+  step5p: "Amb les mateixes condicions, l'AgCl tendix a donar un col·loide i el BaSO<sub>4</sub> cristalls. Cada substància té la seua pròpia sobresaturació crítica: si és baixa (halurs de plata), la nucleació es dispara de seguida; si és alta (BaSO<sub>4</sub>), hi ha molt de marge per al creixement. Prova el mateix cas amb els dos.",
+  tryAgCl: "Provar amb AgCl", tryBaSO4: "Provar amb BaSO₄",
+  prPrec: "Precipitat: {x}",
+
+  eyebrow: "Química Analítica I · Grau en Química",
+  h1: "Nucleació i creixement cristal·lí",
+  sub: "Mescla dues dissolucions i observa com les condicions de precipitació decideixen si es formen pocs cristalls grans o moltes partícules col·loïdals.",
+  ariaLang: "Idioma", ariaTabs: "Modes de treball",
+  tabSim: "Simulador", tabSteps: "Pas a pas", tabPractice: "Pràctica",
+  footer1: FOOT.va,
+  ctrlTitle: "Condicions de precipitació",
+  ctrlDesc: "Mou els comandaments: el got es reinicia sol i veuràs quin precipitat es forma.",
+  lblConc: "Concentració de les dissolucions", cDil: "diluïdes", cConc: "concentrades",
+  hConc: "Com més concentrades, més “passada” queda la mescla respecte a allò que pot mantindre dissolt: major sobresaturació.",
+  lblAdd: "Addició del reactiu precipitant", add_fast: "De colp", add_mod: "Moderada", add_slow: "Gota a gota",
+  hAdd: "Si cau de colp, just on cau hi ha un gran excés local de reactiu.",
+  lblStir: "Agitació", stir_none: "Sense agitar", stir_mod: "Moderada", stir_const: "Constant",
+  hStir: "Agitar reparteix el reactiu ràpidament i evita eixos excessos locals.",
+  lblT: "Temperatura", hT: "En escalfar augmenta la solubilitat del precipitat: la mescla queda menys sobresaturada.",
+  lblPresets: "Condicions de partida", preBad: "Mal fet", preMid: "Intermedi", preGood: "Ben fet",
+  beakerTitle: "El got de precipitats",
+  beakerDesc: "Els ions de l'analit (blau) reaccionen amb els del reactiu precipitant (magenta) i formen el precipitat (partícules clares).",
+  beakerAria: "Animació d'un got de precipitats on es forma un precipitat",
+  btnPause: "Pausa", btnPlay: "Reprén", btnRestart: "Repeteix", lblSpeed: "Velocitat",
+  lgA: "Ió de l'analit", lgB: "Ió del reactiu", lgP: "Precipitat",
+  magTitle: "Zoom a una partícula", magAria: "Ampliació d'una partícula del precipitat",
+  magNone: "Sense precipitat", magWait: "Esperant…",
+  magLegCol: "Col·loide: la partícula adsorbeix ions i s'envolta d'una doble capa elèctrica. Totes tenen la mateixa càrrega, es repelixen i no s'ajunten.",
+  magLegCry: "Cristall: xarxa ordenada i compacta. És pesat i sedimenta ràpid.",
+  magLegFloc: "Flòcul: partícules col·loïdals unides en neutralitzar-se la seua càrrega. És gran i sedimenta.",
+  gaugeTitle: "Grandària de partícula", gaugeAria: "Escala de grandària de partícula: col·loïdal, fi, gros",
+  gzCol: "col·loïdal", gzFine: "fi", gzCoarse: "gros",
+  progLabel: "Reactiu consumit: {p} %",
+  lvN: "N.º de partícules", lvSize: "Grandària", lvType: "Tipus de precipitat", lvState: "Estat",
+  size_col: "molt xicoteta", size_fine: "xicoteta", size_coarse: "gran", size_floc: "gran (flòcul)",
+  cls_col: "Col·loïdal", cls_fine: "Cristal·lí fi", cls_coarse: "Cristal·lí gros", cls_floc: "Flòculs",
+  st_run: "Precipitant…", st_done: "Acabat", st_none: "No precipita", st_dig: "Digerint…", st_coag: "Coagulant…",
+  msgNone: "Amb estes condicions la mescla no està sobresaturada i no precipita res. Augmenta la concentració o refreda.",
+  msg_col: "S'han format moltíssims nuclis i quasi no han crescut: precipitat col·loïdal. Travessa el filtre i és molt difícil de rentar.",
+  msg_fine: "Precipitat cristal·lí fi: massa nuclis i poc creixement. Es filtra amb dificultat i pot obstruir el filtre.",
+  msg_coarse: "Pocs nuclis que han crescut molt: cristalls grans, fàcils de filtrar i de rentar, i més purs. Bon resultat!",
+  msg_floc: "Els col·loides s'han unit en flòculs: ara sedimenten i es filtren bé. Compte: rentar-los amb aigua pura pot tornar a dispersar-los (peptització).",
+  msg_dig: "Digestió: les partícules xicotetes, més solubles, es dissolen i el material es diposita en les grans. Queden menys partícules, més grans i més pures.",
+  whyTitle: "Per què ha passat això?",
+  why_none: "Sense sobresaturació no hi ha força impulsora: la sal no precipita.",
+  why_grow: "La sobresaturació es manté baixa. Naixen pocs nuclis i els ions que arriben es dipositen en ells: els cristalls creixen.",
+  why_trans: "Sobresaturació intermèdia: naixen bastants nuclis i creixen un poc. El resultat és un precipitat fi.",
+  why_nuc: "La sobresaturació és molt alta (sobretot a la zona d'addició). Naixen moltíssims nuclis alhora i els ions es reparteixen entre tots: cap no creix.",
+  tipsTitle: "Com millorar-ho?", tipsOk: "Ja estàs en bones condicions per a obtindre cristalls grans.",
+  tipConc: "Usa dissolucions més diluïdes.", tipAdd: "Afig el reactiu gota a gota.", tipStir: "Agita constantment.",
+  tipT: "Escalfa la dissolució.", tipPost: "Si tot i això queda col·loïdal, tracta'l amb coagulació i/o digestió.",
+  postTitle: "Tractar el precipitat ja format", postDesc: "Quan acaba la precipitació pots modificar el precipitat:",
+  btnCoag: "Coagulació (afegir electròlit)", btnDig: "Digestió (escalfar i esperar)",
+  postWait: "Disponibles quan acabe la precipitació.",
+  stepsTitle: "Pas a pas", stepsDesc: "Sis idees per a entendre per què unes voltes s'obtenen cristalls grans i altres un col·loide.",
+  btnPrev: "Anterior", btnNext: "Següent", tryIt: "Provar en el simulador",
+  step0t: "Sobresaturació: la força impulsora", step1t: "Dos processos en competència", step2t: "Molta o poca sobresaturació",
+  step3t: "Els quatre comandaments", step4t: "Si queda col·loïdal: coagulació i digestió",
+  step0p: "Una dissolució està sobresaturada quan conté més sal dissolta de la que admetria en equilibri. Com més se'n passa, major és la sobresaturació. Sense sobresaturació no hi ha precipitació; amb massa, el precipitat ix malament.",
+  step1p: "En precipitar passen dues coses alhora: la <b>nucleació</b> (naixen partícules diminutes noves) i el <b>creixement</b> (els ions es dipositen sobre partícules ja existents). Els ions disponibles es reparteixen entre els dos processos.",
+  step2p: "Amb <b>molta</b> sobresaturació domina la nucleació: ixen moltíssims nuclis i cap no creix (col·loide). Amb <b>poca</b>, domina el creixement: pocs nuclis que es fan cristalls grans. Compara «mal fet» i «ben fet».",
+  step3p: "Per a mantindre baixa la sobresaturació: <b>dissolucions diluïdes</b>, <b>reactiu gota a gota</b>, <b>agitació constant</b> (evita excessos locals) i <b>escalfar</b> (augmenta la solubilitat). Cada comandament actua sobre el mateix: quant se'n passa la mescla d'allò que pot mantindre dissolt.",
+  step4p: "Un col·loide s'estabilitza perquè les seues partícules, carregades, es repelixen. La <b>coagulació</b> (electròlit i calor) neutralitza eixa càrrega i les uneix en flòculs que sedimenten. La <b>digestió</b> (escalfar i esperar) fa que les partícules xicotetes es dissolguen i els cristalls grans creixquen: més purs i filtrables.",
+  prTitle: "Pràctica", prDesc: "Es genera un cas a l'atzar. Prediu què s'obtindrà abans de comprovar-ho.",
+  prScen: "Es mesclen dues dissolucions amb estes condicions:", prQ1: "1. Quin tipus de precipitat s'obtindrà?",
+  prQ2: "2. Pregunta de concepte", prCheck: "Comprovar", prNew: "Nou exercici", prShow: "Vore'l en el simulador",
+  prScore: "Encerts: {ok} / {n}", prPickAll: "Tria una resposta en cada pregunta.",
+  prRes1ok: "Correcte: el precipitat serà «{x}».", prRes1bad: "S'obtindrà «{x}». {w}",
+  prRes2ok: "Correcte.", prRes2bad: "No és eixa. Resposta correcta: «{x}».",
+  prConc: "Dissolucions {x}", cn_dil: "diluïdes", cn_mid: "de concentració mitjana", cn_con: "concentrades", cn_vcon: "molt concentrades",
+  prAdd: "Reactiu afegit: {x}", prStir: "Agitació: {x}", prTemp: "Temperatura: {x}",
+  tp_cold: "ambient (25 °C)", tp_warm: "temperada (60 °C)", tp_hot: "calenta (90 °C)",
+  q0q: "Què passa si el reactiu precipitant s'afig de colp i sense agitar?",
+  q0a: ["Hi ha un excés local, la sobresaturació es dispara i ixen moltíssims nuclis (col·loide)", "Es formen cristalls més grans", "No canvia res"],
+  q1q: "Per a afavorir el creixement enfront de la nucleació cal…",
+  q1a: ["mantindre la sobresaturació tan baixa com siga possible", "mantindre la sobresaturació tan alta com siga possible", "refredar i afegir el reactiu de colp"],
+  q2q: "Per a què serveix la digestió del precipitat?",
+  q2a: ["Perquè les partícules xicotetes es dissolguen i els cristalls grans creixquen (més purs i filtrables)", "Per a dissoldre el precipitat", "Per a formar col·loides"],
+  q3q: "Quin efecte té afegir un electròlit a un col·loide?",
+  q3a: ["Neutralitza la càrrega de les partícules i s'uneixen (coagulació)", "Augmenta la repulsió i l'estabilitza", "El dissol"],
+  q4q: "Per què no convé rentar amb aigua pura un precipitat coagulat?",
+  q4a: ["Perquè pot tornar a dispersar-se com a col·loide (peptització)", "Perquè l'aigua pura el dissol sempre", "Perquè n'augmenta la grandària"],
+  q5q: "Per què ajuda escalfar per a obtindre cristalls més grans?",
+  q5a: ["Perquè augmenta la solubilitat i baixa la sobresaturació", "Perquè disminuïx la solubilitat", "Perquè afavorix la nucleació"],
+  w_col: "Condicions molt sobresaturades: moltíssims nuclis i poc creixement.",
+  w_fine: "Sobresaturació intermèdia: bastants nuclis i creixement limitat.",
+  w_coarse: "Sobresaturació baixa: pocs nuclis que creixen molt.",
+  w_none: "La mescla no està sobresaturada."
+};
+
+T.en = {
+  lblPrec: "Precipitate (from the constants tables)",
+  tend_col: "tends to form colloids", tend_mid: "intermediate behaviour", tend_cry: "tends to form crystals",
+  precNote: "Each precipitate has its own critical supersaturation: above it, nucleation soars. The less soluble ones are more supersaturated at the same concentrations.",
+  chartTitle: "Nucleation and growth versus supersaturation",
+  chartDesc: "Rate of each process as a function of relative supersaturation. The dot shows the state of the beaker at each moment: as ions are consumed, supersaturation drops and the dot moves to the left.",
+  ratesAria: "Chart of nucleation and growth rates versus relative supersaturation",
+  axSR: "Relative supersaturation (log scale) →", axV: "Rate (log scale) →",
+  lgGrow: "Crystal growth", lgNuc: "Nucleation", lgHet: "Nucleation on impurities", lgDot: "Beaker state now",
+  bandGrow: "growth dominates", bandNuc: "nucleation dominates", crossLbl: "equal rates",
+  chartNote: "Below the critical supersaturation (SR<sub>c</sub>) hardly any new nuclei form and ions deposit on existing ones. Above it, the nucleation rate rises much faster than the growth rate: a huge number of tiny particles form.",
+  ph_mix: "Mixing", ph_nuc: "Nucleation!", ph_grow: "Crystal growth", ph_sed: "Settling", ph_done: "Precipitate formed",
+  ph_coag: "Coagulation", ph_dig: "Digestion", ph_none: "No supersaturation",
+  gGro: "growth", gNuc: "nucl.",
+  step5t: "Not all precipitates are alike",
+  step5p: "Under the same conditions, AgCl tends to give a colloid and BaSO<sub>4</sub> crystals. Each substance has its own critical supersaturation: if it is low (silver halides), nucleation soars at once; if it is high (BaSO<sub>4</sub>), there is plenty of room for growth. Try the same case with both.",
+  tryAgCl: "Try with AgCl", tryBaSO4: "Try with BaSO₄",
+  prPrec: "Precipitate: {x}",
+
+  eyebrow: "Química Analítica I · Grado en Química",
+  h1: "Nucleation and crystal growth",
+  sub: "Mix two solutions and see how the precipitation conditions decide whether you get a few large crystals or many colloidal particles.",
+  ariaLang: "Language", ariaTabs: "Work modes",
+  tabSim: "Simulator", tabSteps: "Step by step", tabPractice: "Practice",
+  footer1: FOOT.en,
+  ctrlTitle: "Precipitation conditions",
+  ctrlDesc: "Move the controls: the beaker restarts by itself and you will see which precipitate forms.",
+  lblConc: "Concentration of the solutions", cDil: "dilute", cConc: "concentrated",
+  hConc: "The more concentrated they are, the further the mixture exceeds what it can keep dissolved: higher supersaturation.",
+  lblAdd: "Addition of the precipitating reagent", add_fast: "All at once", add_mod: "Moderate", add_slow: "Dropwise",
+  hAdd: "If it falls all at once, there is a large local excess of reagent right where it lands.",
+  lblStir: "Stirring", stir_none: "No stirring", stir_mod: "Moderate", stir_const: "Constant",
+  hStir: "Stirring spreads the reagent quickly and avoids those local excesses.",
+  lblT: "Temperature", hT: "Heating increases the solubility of the precipitate: the mixture is less supersaturated.",
+  lblPresets: "Starting conditions", preBad: "Badly done", preMid: "Intermediate", preGood: "Well done",
+  beakerTitle: "The beaker",
+  beakerDesc: "Analyte ions (blue) react with the precipitating reagent ions (magenta) and form the precipitate (pale particles).",
+  beakerAria: "Animation of a beaker in which a precipitate forms",
+  btnPause: "Pause", btnPlay: "Resume", btnRestart: "Replay", lblSpeed: "Speed",
+  lgA: "Analyte ion", lgB: "Reagent ion", lgP: "Precipitate",
+  magTitle: "Zoom on one particle", magAria: "Magnified view of a precipitate particle",
+  magNone: "No precipitate", magWait: "Waiting…",
+  magLegCol: "Colloid: the particle adsorbs ions and is surrounded by an electrical double layer. All particles carry the same charge, repel each other and do not stick together.",
+  magLegCry: "Crystal: ordered, compact lattice. It is heavy and settles quickly.",
+  magLegFloc: "Floc: colloidal particles joined once their charge is neutralised. It is large and settles.",
+  gaugeTitle: "Particle size", gaugeAria: "Particle size scale: colloidal, fine, coarse",
+  gzCol: "colloidal", gzFine: "fine", gzCoarse: "coarse",
+  progLabel: "Reagent consumed: {p} %",
+  lvN: "No. of particles", lvSize: "Size", lvType: "Type of precipitate", lvState: "Status",
+  size_col: "very small", size_fine: "small", size_coarse: "large", size_floc: "large (floc)",
+  cls_col: "Colloidal", cls_fine: "Fine crystalline", cls_coarse: "Coarse crystalline", cls_floc: "Flocs",
+  st_run: "Precipitating…", st_done: "Finished", st_none: "No precipitation", st_dig: "Digesting…", st_coag: "Coagulating…",
+  msgNone: "Under these conditions the mixture is not supersaturated and nothing precipitates. Increase the concentration or cool it down.",
+  msg_col: "A huge number of nuclei formed and hardly any grew: colloidal precipitate. It passes through the filter and is very hard to wash.",
+  msg_fine: "Fine crystalline precipitate: too many nuclei and little growth. It filters slowly and can clog the filter.",
+  msg_coarse: "Few nuclei that grew a lot: large crystals, easy to filter and wash, and purer. Good result!",
+  msg_floc: "The colloids have joined into flocs: they now settle and filter well. Careful: washing them with pure water may disperse them again (peptisation).",
+  msg_dig: "Digestion: small particles, which are more soluble, dissolve and the material is deposited on the large ones. Fewer, larger and purer particles remain.",
+  whyTitle: "Why did this happen?",
+  why_none: "Without supersaturation there is no driving force: the salt does not precipitate.",
+  why_grow: "Supersaturation stays low. Few nuclei are born and the arriving ions deposit on them: the crystals grow.",
+  why_trans: "Intermediate supersaturation: quite a few nuclei are born and grow a little. The result is a fine precipitate.",
+  why_nuc: "Supersaturation is very high (especially at the point of addition). A huge number of nuclei are born at once and the ions are shared among them all: none grows.",
+  tipsTitle: "How to improve it?", tipsOk: "You are already in good conditions to obtain large crystals.",
+  tipConc: "Use more dilute solutions.", tipAdd: "Add the reagent dropwise.", tipStir: "Stir constantly.",
+  tipT: "Heat the solution.", tipPost: "If it is still colloidal, treat it with coagulation and/or digestion.",
+  postTitle: "Treat the precipitate once formed", postDesc: "When precipitation has finished you can modify the precipitate:",
+  btnCoag: "Coagulation (add electrolyte)", btnDig: "Digestion (heat and wait)",
+  postWait: "Available once precipitation has finished.",
+  stepsTitle: "Step by step", stepsDesc: "Six ideas to understand why sometimes you get large crystals and sometimes a colloid.",
+  btnPrev: "Previous", btnNext: "Next", tryIt: "Try it in the simulator",
+  step0t: "Supersaturation: the driving force", step1t: "Two competing processes", step2t: "High or low supersaturation",
+  step3t: "The four controls", step4t: "If it stays colloidal: coagulation and digestion",
+  step0p: "A solution is supersaturated when it holds more dissolved salt than it would at equilibrium. The further it exceeds that, the higher the supersaturation. Without supersaturation there is no precipitation; with too much, the precipitate turns out badly.",
+  step1p: "Two things happen at once when a precipitate forms: <b>nucleation</b> (new tiny particles are born) and <b>growth</b> (ions deposit on existing particles). The available ions are shared between both processes.",
+  step2p: "With <b>high</b> supersaturation nucleation dominates: a huge number of nuclei appear and none grows (colloid). With <b>low</b> supersaturation growth dominates: few nuclei that become large crystals. Compare “badly done” and “well done”.",
+  step3p: "To keep supersaturation low: <b>dilute solutions</b>, <b>reagent dropwise</b>, <b>constant stirring</b> (avoids local excesses) and <b>heating</b> (raises solubility). Every control acts on the same thing: how far the mixture exceeds what it can keep dissolved.",
+  step4p: "A colloid is stable because its charged particles repel each other. <b>Coagulation</b> (electrolyte and heat) neutralises that charge and joins them into flocs that settle. <b>Digestion</b> (heat and wait) makes small particles dissolve and large crystals grow: purer and easier to filter.",
+  prTitle: "Practice", prDesc: "A random case is generated. Predict what will be obtained before checking it.",
+  prScen: "Two solutions are mixed under these conditions:", prQ1: "1. What kind of precipitate will be obtained?",
+  prQ2: "2. Concept question", prCheck: "Check", prNew: "New exercise", prShow: "See it in the simulator",
+  prScore: "Correct: {ok} / {n}", prPickAll: "Choose an answer for each question.",
+  prRes1ok: "Correct: the precipitate will be “{x}”.", prRes1bad: "You will get “{x}”. {w}",
+  prRes2ok: "Correct.", prRes2bad: "Not that one. Correct answer: “{x}”.",
+  prConc: "Solutions: {x}", cn_dil: "dilute", cn_mid: "of medium concentration", cn_con: "concentrated", cn_vcon: "very concentrated",
+  prAdd: "Reagent addition: {x}", prStir: "Stirring: {x}", prTemp: "Temperature: {x}",
+  tp_cold: "room temperature (25 °C)", tp_warm: "warm (60 °C)", tp_hot: "hot (90 °C)",
+  q0q: "What happens if the precipitating reagent is added all at once without stirring?",
+  q0a: ["There is a local excess, supersaturation soars and a huge number of nuclei form (colloid)", "Larger crystals form", "Nothing changes"],
+  q1q: "To favour growth over nucleation you must…",
+  q1a: ["keep supersaturation as low as possible", "keep supersaturation as high as possible", "cool down and add the reagent all at once"],
+  q2q: "What is the digestion of a precipitate for?",
+  q2a: ["So that small particles dissolve and large crystals grow (purer, easier to filter)", "To dissolve the precipitate", "To form colloids"],
+  q3q: "What effect does adding an electrolyte to a colloid have?",
+  q3a: ["It neutralises the particle charge and they join together (coagulation)", "It increases repulsion and stabilises it", "It dissolves it"],
+  q4q: "Why should a coagulated precipitate not be washed with pure water?",
+  q4a: ["Because it may disperse again as a colloid (peptisation)", "Because pure water always dissolves it", "Because it increases its size"],
+  q5q: "Why does heating help to obtain larger crystals?",
+  q5a: ["Because it raises solubility and lowers supersaturation", "Because it lowers solubility", "Because it favours nucleation"],
+  w_col: "Highly supersaturated conditions: a huge number of nuclei and little growth.",
+  w_fine: "Intermediate supersaturation: quite a few nuclei and limited growth.",
+  w_coarse: "Low supersaturation: few nuclei that grow a lot.",
+  w_none: "The mixture is not supersaturated."
+};
+
+/* ===== NÚCLEO: datos, cálculo de sobresaturación y motor de simulación ===== */
+var CORE = (function(){
+  var RGAS = 8.314, T0 = 298.15;
+  var MINUS = "&minus;";
+
+  // Precipitados de las tablas de constantes (pKs tabulados). dH: entalpía de disolución orientativa (kJ/mol).
+  // SRc: sobresaturación relativa crítica de nucleación homogénea (parámetro didáctico del modelo).
+  var PREC = [
+    { id:"AgCl",   f:"AgCl",   cat:"Ag<sup>+</sup>",  an:"Cl<sup>"+MINUS+"</sup>",  m:1, n:1, pKs:9.75,  dH:65.7, SRc:5.5,  pKa:null,        color:"#EDEDE6", anKey:"Cl" },
+    { id:"AgBr",   f:"AgBr",   cat:"Ag<sup>+</sup>",  an:"Br<sup>"+MINUS+"</sup>",  m:1, n:1, pKs:12.28, dH:84.4, SRc:3.5,  pKa:null,        color:"#EFE7B0", anKey:"Br" },
+    { id:"AgI",    f:"AgI",    cat:"Ag<sup>+</sup>",  an:"I<sup>"+MINUS+"</sup>",   m:1, n:1, pKs:16.08, dH:112,  SRc:2,    pKa:null,        color:"#E8D95E", anKey:"I" },
+    { id:"BaSO4",  f:"BaSO<sub>4</sub>",  cat:"Ba<sup>2+</sup>", an:"SO<sub>4</sub><sup>2"+MINUS+"</sup>", m:1, n:1, pKs:9.97,  dH:26,   SRc:1000, pKa:[1.921],     color:"#F4F4F0", anKey:"SO4" },
+    { id:"PbSO4",  f:"PbSO<sub>4</sub>",  cat:"Pb<sup>2+</sup>", an:"SO<sub>4</sub><sup>2"+MINUS+"</sup>", m:1, n:1, pKs:7.8,   dH:9,    SRc:100,  pKa:[1.921],     color:"#F1F1EC", anKey:"SO4" },
+    { id:"BaCrO4", f:"BaCrO<sub>4</sub>", cat:"Ba<sup>2+</sup>", an:"CrO<sub>4</sub><sup>2"+MINUS+"</sup>", m:1, n:1, pKs:9.93,  dH:27,   SRc:120,  pKa:[-1,6.5],    color:"#E7D54A", anKey:"CrO4" },
+    { id:"PbCrO4", f:"PbCrO<sub>4</sub>", cat:"Pb<sup>2+</sup>", an:"CrO<sub>4</sub><sup>2"+MINUS+"</sup>", m:1, n:1, pKs:13.75, dH:40,   SRc:50,   pKa:[-1,6.5],    color:"#E3B100", anKey:"CrO4" },
+    { id:"CaC2O4", f:"CaC<sub>2</sub>O<sub>4</sub>", cat:"Ca<sup>2+</sup>", an:"C<sub>2</sub>O<sub>4</sub><sup>2"+MINUS+"</sup>", m:1, n:1, pKs:8.64,  dH:20,   SRc:40,   pKa:[1.271,4.266], color:"#F2F2EE", anKey:"C2O4" },
+    { id:"Ag2CrO4",f:"Ag<sub>2</sub>CrO<sub>4</sub>", cat:"Ag<sup>+</sup>", an:"CrO<sub>4</sub><sup>2"+MINUS+"</sup>", m:2, n:1, pKs:11.95, dH:62,   SRc:20,   pKa:[-1,6.5],    color:"#B23A24", anKey:"CrO4" }
+  ];
+  function findP(id){ for (var i=0;i<PREC.length;i++){ if (PREC[i].id===id) return PREC[i]; } return PREC[0]; }
+
+  var ADD = { fast:1, mod:0.4, slow:0.1 };      // velocidad de adición relativa
+  var STIR = { none:0, mod:0.5, const:0.95 };   // eficacia de la agitación
+  var FMAX = 30;                                // exceso local máximo del reactivo
+  var HOMO_FRAC = 0.2;                          // SR máxima mantenida en precipitación homogénea (fracción de SRc)
+  var COL_FACTOR = 3;                           // SR/SRc a partir de la cual la nucleación domina claramente
+
+  function log10(x){ return Math.log(x)/Math.LN10; }
+
+  // Suma de los términos 1 + Σ [H]^j / (Ka_n ... Ka_{n-j+1}) = 1/alfa (fracción de anión libre)
+  function protSum(pKa, pH){
+    if (!pKa || !pKa.length) return { sum:1, terms:[1] };
+    var h = Math.pow(10,-pH), n = pKa.length, denom = 1, total = 1, terms = [1];
+    for (var j=1;j<=n;j++){
+      denom *= Math.pow(10, -pKa[n-j]);
+      var term = Math.pow(h,j)/denom;
+      total += term; terms.push(term);
+    }
+    return { sum:total, terms:terms };
+  }
+
+  function ksAtT(p, TC){
+    var T = TC + 273.15;
+    return Math.pow(10,-p.pKs) * Math.exp(-(p.dH*1000/RGAS) * (1/T - 1/T0));
+  }
+  function solFromKs(Ks, p){ return Math.pow(Ks/(Math.pow(p.m,p.m)*Math.pow(p.n,p.n)), 1/(p.m+p.n)); }
+
+  // Velocidades relativas (unidades arbitrarias)
+  function rates(SR, SRc){
+    var Vg = Math.max(SR,0);
+    var Vn = SR>SRc ? (0.75/SRc)*Math.pow(SR-SRc,2) : 0;
+    var Vh = SR>0 ? 0.005*Math.pow(SR,1.3) : 0;
+    return { Vg:Vg, Vn:Vn, Vh:Vh, rho: Vg>0 ? (Vn+Vh)/Vg : 0 };
+  }
+
+  function regimeOf(SR, SRc){
+    if (!(SR>0)) return "none";
+    if (SR < SRc) return "grow";
+    if (SR < COL_FACTOR*SRc) return "trans";
+    return "nuc";
+  }
+
+  // st: { id, logCM, logCA, pH, T, add, stir, homo }
+  function compute(st){
+    var p = findP(st.id), m = p.m, n = p.n;
+    var cM = Math.pow(10, st.logCM), cA = Math.pow(10, st.logCA);
+    var Ks25 = Math.pow(10,-p.pKs);
+    var KsT = ksAtT(p, st.T);
+    var ps = protSum(p.pKa, st.pH);
+    var KsC = KsT * Math.pow(ps.sum, n);
+    var S25 = solFromKs(Ks25, p), ST = solFromKs(KsT, p), S = solFromKs(KsC, p);
+    var Qmix = Math.pow(Math.pow(cM,m)*Math.pow(cA,n)/(Math.pow(m,m)*Math.pow(n,n)), 1/(m+n));
+    var f = 1 + FMAX*ADD[st.add]*(1-STIR[st.stir]);
+    var Qloc = Qmix*f, capped = false;
+    if (st.homo){
+      f = 1;
+      var Qh = S*(1+HOMO_FRAC*p.SRc);
+      Qloc = Math.min(Qmix, Qh); capped = Qmix>Qh;
+    }
+    var SRmix = Qmix/S - 1;
+    var SR = Qloc/S - 1;
+    var rt = rates(SR, p.SRc);
+    return {
+      p:p, cM:cM, cA:cA, Ks25:Ks25, KsT:KsT, KsC:KsC, protSum:ps.sum, protTerms:ps.terms, hasPH: !!p.pKa,
+      S25:S25, ST:ST, S:S, Qmix:Qmix, f:f, Qloc:Qloc, homoCapped:capped, SRmix:SRmix, SR:SR,
+      SRc:p.SRc, SRcol:COL_FACTOR*p.SRc, rates:rt, regime:regimeOf(SR,p.SRc),
+      // sobresaturación crítica expresada como producto iónico
+      Qcrit: S*(1+p.SRc)
+    };
+  }
+
+  // Tamaño orientativo (nm) a partir del número de partículas (escala logarítmica)
+  var NMAX = 60;
+  function sizeFromN(N){
+    var fr = Math.min(1, Math.max(1,N)/NMAX);
+    return 4000*Math.exp(-Math.log(4000)*Math.pow(fr,0.6));
+  }
+  function sizeClass(d){ return d<100 ? "col" : (d<1000 ? "fine" : "coarse"); }
+
+  /* ---------- Motor de simulación (balance de masa con nucleación y crecimiento) ---------- */
+  var SIM = { M0:120, n0:2, J0:24, kappa:2, doneFrac:0.03, nucPerStep:4 };
+  function mkSim(SR0, SRc, rng){
+    rng = rng || Math.random;
+    var s = { SR0:SR0, SRc:SRc, M:SIM.M0, free:SIM.M0, parts:[], t:0, done:false, nuclei:0, rng:rng, none:!(SR0>0) };
+    if (!s.none){ s.parts.push({ m:SIM.n0, born:0 }); s.free -= SIM.n0; s.nuclei = 1; }
+    else s.done = true;
+    return s;
+  }
+  function stepSim(s, dt){
+    if (s.done) return s;
+    var phi = Math.max(0, s.free/s.M);
+    var SR = s.SR0*phi;
+    var rt = rates(SR, s.SRc);
+    // nucleación
+    var lam = SIM.J0*rt.rho*phi*dt, k=0;
+    while (lam>0 && k<SIM.nucPerStep){
+      if (s.rng() < Math.min(1,lam) && s.free >= SIM.n0){
+        s.parts.push({ m:SIM.n0, born:s.t }); s.free -= SIM.n0; s.nuclei++;
+      }
+      lam -= 1; k++;
+    }
+    // crecimiento (superficie ~ m^(2/3), limitado por el reactivo libre)
+    for (var i=0;i<s.parts.length;i++){
+      var dm = SIM.kappa*Math.pow(s.parts[i].m, 2/3)*phi*dt;
+      if (dm > s.free) dm = s.free;
+      s.parts[i].m += dm; s.free -= dm;
+    }
+    s.t += dt;
+    if (s.free/s.M < SIM.doneFrac) s.done = true;
+    return s;
+  }
+  function runSim(SR0, SRc, rng){
+    var s = mkSim(SR0, SRc, rng), guard=0;
+    while(!s.done && guard<200000){ stepSim(s, 0.02); guard++; }
+    return s;
+  }
+
+  return {
+    PREC:PREC, findP:findP, ADD:ADD, STIR:STIR, FMAX:FMAX, HOMO_FRAC:HOMO_FRAC, COL_FACTOR:COL_FACTOR,
+    compute:compute, rates:rates, regimeOf:regimeOf, protSum:protSum, ksAtT:ksAtT, solFromKs:solFromKs,
+    sizeFromN:sizeFromN, sizeClass:sizeClass, mkSim:mkSim, stepSim:stepSim, runSim:runSim, SIM:SIM, NMAX:NMAX, log10:log10
+  };
+})();
+
+
+/* ===== ANIMACIÓN DEL VASO DE PRECIPITADOS (canvas) ===== */
+var Anim = (function(){
+  var W = 560, H = 380;
+  var BL = 100, BR = 460, FLOOR = 335, SURF = 96, DROPX = 392, CX = 280, CY = 215;
+  var cv=null, ctx=null, mv=null, dpr=1, pal={};
+  var sim=null, ions=[], pts=[], P=null, RES=null, ST=null;
+  var running=true, speed=1, raf=0, last=0, turb=0, plume=0, plumeT=0, tAnim=0, rodAng=0;
+  var drops=[], ripples=[], dropClock=0, sparks=[];
+  var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var onTick = null, postKind = null, tscale = 1, flashes = [], realT = 0, lastNucReal = -9, LBL = {}, magClock = 0;
+  var TARGET_S = 16;
+  var SWIRL = { none:0, mod:0.3, const:0.8 };
+  var DROP_EVERY = { fast:0, mod:0.28, slow:1.1 };
+
+  function rnd(){ return Math.random(); }
+  function randn(){ return (rnd()+rnd()+rnd()+rnd()-2)*1.2; }
+  function clamp(x,a,b){ return x<a?a:(x>b?b:x); }
+  function hexRGB(h){
+    h = (h||"#888888").trim();
+    if (h.charAt(0)==="#"){
+      if (h.length===4) h = "#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];
+      return [parseInt(h.substr(1,2),16), parseInt(h.substr(3,2),16), parseInt(h.substr(5,2),16)];
+    }
+    var m = h.match(/\d+(\.\d+)?/g); return m ? [+m[0],+m[1],+m[2]] : [136,136,136];
+  }
+  function rgba(h,a){ var c=hexRGB(h); return "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")"; }
+  function shade(h,k){ var c=hexRGB(h); function f(v){ return Math.round(clamp(k>=0 ? v+(255-v)*k : v*(1+k),0,255)); } return "rgb("+f(c[0])+","+f(c[1])+","+f(c[2])+")"; }
+
+  function readPalette(){
+    var cs = getComputedStyle(document.documentElement);
+    function g(n){ return cs.getPropertyValue(n).trim(); }
+    pal = { surface:g("--surface"), surface2:g("--surface-2"), border:g("--border-strong"), ink:g("--ink"), muted:g("--ink-muted"),
+            sec:g("--ink-secondary"), accent:g("--accent"), a2:g("--accent-2"), b:g("--series-b"), good:g("--good"), crit:g("--critical") };
+  }
+
+  function init(canvas, magCanvas){
+    cv = canvas; mv = magCanvas; ctx = cv.getContext("2d");
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    readPalette();
+  }
+
+  function newIon(type){
+    var a = rnd()*Math.PI*2;
+    return { type:type, x:BL+8+rnd()*(BR-BL-16), y:SURF+8+rnd()*(FLOOR-SURF-16), vx:Math.cos(a)*20, vy:Math.sin(a)*20, tgt:-1 };
+  }
+
+  function restart(res, st){
+    RES = res; ST = st; P = res.p; postKind = null;
+    sim = CORE.mkSim(res.SR, res.SRc);
+    tscale = 1; if (res.SR>0){ var pr = CORE.runSim(res.SR, res.SRc); tscale = clamp(pr.t/TARGET_S, 0.015, 1.5); }
+    ions = []; pts = []; drops = []; ripples = []; sparks = [];
+    for (var i=0;i<CORE.SIM.M0;i++){ ions.push(newIon(0)); ions.push(newIon(1)); }
+    turb = 0; plume = 0; tAnim = 0; dropClock = 0; flashes = []; realT = 0; lastNucReal = -9;
+    syncParts();
+    if (reduce){ finishInstantly(); running = false; draw(); tick(); }
+    else { running = true; }
+  }
+
+  function spawnPos(){
+    var w = 0.85*plume;
+    if (rnd() < w) return { x: clamp(DROPX + randn()*22, BL+10, BR-10), y: SURF + 18 + rnd()*46 };
+    return { x: BL+12+rnd()*(BR-BL-24), y: SURF+14+rnd()*(FLOOR-SURF-40) };
+  }
+  function syncParts(){
+    for (var i=pts.length;i<sim.parts.length;i++){
+      var pos = (i===0 && sim.parts.length===1 && pts.length===0) ? { x: BL+30+rnd()*(BR-BL-60), y: SURF+20+rnd()*60 } : spawnPos();
+      var sh=[]; for (var k=0;k<6;k++) sh.push(0.82+0.3*rnd());
+      pts.push({ ref:sim.parts[i], x:pos.x, y:pos.y, rest:false, rot:rnd()*Math.PI, shape:sh, wob:rnd()*6 });
+      if (!reduce){ flashes.push({ x:pos.x, y:pos.y, a:1 }); lastNucReal = realT; }
+    }
+  }
+  function radius(pt){ return 3.1*Math.pow(pt.ref.m, 1/3); }
+
+  function finishInstantly(){
+    var g=0; while(!sim.done && g<100000){ CORE.stepSim(sim, 0.03); syncParts(); g++; }
+    // consumir los iones restantes y asentar
+    ions = ions.slice(0, 0);
+    var nFree = Math.round(sim.free);
+    for (var i=0;i<nFree;i++){ ions.push(newIon(0)); ions.push(newIon(1)); }
+    pts.forEach(function(p){
+      var r = radius(p);
+      if (r > 8){ p.rest = true; p.y = FLOOR - r*0.8; p.x = BL+14+rnd()*(BR-BL-28); }
+      else { p.x = BL+12+rnd()*(BR-BL-24); p.y = SURF+14+rnd()*(FLOOR-SURF-30); }
+    });
+    var S=0; pts.forEach(function(p){ if(!p.rest){ var r=radius(p); S+=r*r; } });
+    turb = Math.min(0.6, 0.0035*S);
+  }
+
+  function syncIons(){
+    var desired = Math.max(0, Math.round(sim.free));
+    for (var ty=0; ty<2; ty++){
+      var free = [];
+      for (var i=0;i<ions.length;i++){ if (ions[i].type===ty && ions[i].tgt<0) free.push(ions[i]); }
+      var extra = free.length - desired;
+      while (extra>0 && pts.length){
+        var ion = free.splice(Math.floor(rnd()*free.length),1)[0];
+        var best=-1, bd=1e9;
+        for (var j=0;j<pts.length;j++){ var dx=pts[j].x-ion.x, dy=pts[j].y-ion.y, d=dx*dx+dy*dy; if (d<bd){ bd=d; best=j; } }
+        ion.tgt = best; extra--;
+      }
+    }
+  }
+
+  function update(dt){
+    var sdt = dt*speed*tscale; realT += dt*speed;
+    for (var fl=flashes.length-1; fl>=0; fl--){ flashes[fl].a -= dt*1.3; if (flashes[fl].a<=0) flashes.splice(fl,1); }
+    if (running && !sim.done){
+      var rem = sdt;
+      while (rem>1e-6){ var h=Math.min(0.02, rem); CORE.stepSim(sim, h); rem -= h; if (sim.done) break; }
+      syncParts();
+      syncIons();
+    }
+    if (running && sim.done && postKind){ postStep(sdt); }
+    tAnim += (running && !sim.done) ? sdt : 0;
+    var swirl = SWIRL[ST.stir]||0, th = Math.sqrt((ST.T+273.15)/298.15);
+    rodAng += (running ? dt : 0) * (0.5+ swirl*5);
+    // iones
+    var dts = dt*60;
+    for (var i=ions.length-1;i>=0;i--){
+      var o = ions[i];
+      if (o.tgt>=0){
+        var p = pts[o.tgt];
+        if (!p){ o.tgt=-1; continue; }
+        var dx=p.x-o.x, dy=p.y-o.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+        if (d < radius(p)+2.5){ ions.splice(i,1); continue; }
+        var sp = 110*dt*Math.max(0.6, speed);
+        o.px = o.x; o.py = o.y; o.x += dx/d*sp; o.y += dy/d*sp;
+        continue;
+      }
+      if (running){
+        o.vx = o.vx*0.9 + randn()*9*th*dts; o.vy = o.vy*0.9 + randn()*9*th*dts;
+        var fx = -(o.y-CY)*swirl, fy = (o.x-CX)*swirl;
+        o.x += (o.vx+fx)*dt; o.y += (o.vy+fy)*dt;
+      }
+      if (o.x<BL+3){ o.x=BL+3; o.vx=Math.abs(o.vx); } else if (o.x>BR-3){ o.x=BR-3; o.vx=-Math.abs(o.vx); }
+      if (o.y<SURF+3){ o.y=SURF+3; o.vy=Math.abs(o.vy); } else if (o.y>FLOOR-3){ o.y=FLOOR-3; o.vy=-Math.abs(o.vy); }
+    }
+    // partículas: sedimentación (Stokes ~ r²), agitación térmica y arrastre del remolino
+    var susp = 0;
+    for (var k=0;k<pts.length;k++){
+      var q = pts[k], r = radius(q);
+      if (!q.rest && running){
+        var vs = 0.55*r*r;
+        var fx2 = -(q.y-CY)*swirl*0.8, fy2 = (q.x-CX)*swirl*0.8;
+        q.x += (fx2 + randn()*(26/r))*sdt;
+        q.y += (vs + fy2*0.2 + randn()*(26/r))*sdt;
+        if (q.x<BL+r){ q.x=BL+r; } else if (q.x>BR-r){ q.x=BR-r; }
+        if (q.y<SURF+r){ q.y=SURF+r; }
+        if (q.y >= FLOOR - r*0.8){ q.y = FLOOR - r*0.8; q.rest = true; }
+      }
+      if (!q.rest) susp += r*r;
+    }
+    var target = Math.min(0.6, 0.0035*susp);
+    turb += (target-turb)*Math.min(1, dt*3);
+    // reactivo añadido
+    var adding = running && !sim.done && !ST.homo && sim.free > 0.15*sim.M;
+    var pt = adding && RES.f>1.2 ? clamp((RES.f-1)/22, 0, 1) : 0;
+    plume += (pt-plume)*Math.min(1, dt*2.5);
+    plumeT += dt;
+    if (adding){
+      var every = DROP_EVERY[ST.add];
+      if (every>0){ dropClock += dt; if (dropClock>every){ dropClock=0; drops.push({ y:84, v:260 }); } }
+    }
+    for (var d2=drops.length-1; d2>=0; d2--){
+      drops[d2].y += drops[d2].v*dt; drops[d2].v += 500*dt;
+      if (drops[d2].y >= SURF){ ripples.push({ r:2, a:0.7 }); drops.splice(d2,1); }
+    }
+    for (var r2=ripples.length-1; r2>=0; r2--){ ripples[r2].r += 38*dt; ripples[r2].a -= dt*1.6; if (ripples[r2].a<=0) ripples.splice(r2,1); }
+    // chispas de generación in situ (precipitación homogénea)
+    if (running && ST.homo && !sim.done && rnd() < dt*14){ sparks.push({ x:BL+12+rnd()*(BR-BL-24), y:SURF+12+rnd()*(FLOOR-SURF-30), a:1 }); }
+    for (var s2=sparks.length-1; s2>=0; s2--){ sparks[s2].a -= dt*1.4; if (sparks[s2].a<=0) sparks.splice(s2,1); }
+  }
+
+  /* ---------- dibujo ---------- */
+  function liquidPath(c){
+    var r=12;
+    c.beginPath(); c.moveTo(BL, SURF); c.lineTo(BL, FLOOR-r); c.quadraticCurveTo(BL, FLOOR, BL+r, FLOOR);
+    c.lineTo(BR-r, FLOOR); c.quadraticCurveTo(BR, FLOOR, BR, FLOOR-r); c.lineTo(BR, SURF); c.closePath();
+  }
+  function drawPoly(c, x, y, r, pt, col){
+    if (r < 3.6){ c.beginPath(); c.arc(x,y,r,0,Math.PI*2); c.fill(); c.stroke(); return; }
+    c.beginPath();
+    for (var i=0;i<6;i++){
+      var a = pt.rot + i*Math.PI/3, rr = r*pt.shape[i];
+      var px = x+Math.cos(a)*rr, py = y+Math.sin(a)*rr;
+      if (i===0) c.moveTo(px,py); else c.lineTo(px,py);
+    }
+    c.closePath(); c.fill(); c.stroke();
+    if (r > 6){
+      c.save(); c.fillStyle = "rgba(255,255,255,0.35)";
+      c.beginPath(); c.moveTo(x,y);
+      for (var j=0;j<3;j++){ var a2=pt.rot+j*Math.PI/3, r2=r*pt.shape[j]; c.lineTo(x+Math.cos(a2)*r2, y+Math.sin(a2)*r2); }
+      c.closePath(); c.fill(); c.restore();
+    }
+  }
+
+  function draw(){
+    if (!ctx || !sim) return;
+    var c = ctx;
+    c.clearRect(0,0,W,H);
+    c.fillStyle = pal.surface2; c.fillRect(0,0,W,H);
+    // placa calefactora
+    var heat = clamp((ST.T-25)/70, 0, 1); if (postKind==="digest") heat = Math.max(heat, 0.85);
+    c.fillStyle = pal.border; c.fillRect(BL-24, FLOOR+8, BR-BL+48, 14);
+    if (heat>0.02){
+      var gr = c.createLinearGradient(0,FLOOR+8,0,FLOOR+22);
+      gr.addColorStop(0, "rgba(232,98,36,"+(0.25+0.65*heat)+")"); gr.addColorStop(1, "rgba(232,98,36,"+(0.05+0.2*heat)+")");
+      c.fillStyle = gr; c.fillRect(BL-24, FLOOR+8, BR-BL+48, 14);
+    }
+    // líquido
+    c.save(); liquidPath(c); c.clip();
+    c.fillStyle = rgba(pal.b, 0.20); c.fillRect(BL, SURF, BR-BL, FLOOR-SURF);
+    if (turb>0.01){ c.fillStyle = rgba(P.color, turb); c.fillRect(BL, SURF, BR-BL, FLOOR-SURF); }
+    // penacho de reactivo concentrado
+    if (plume>0.02){
+      var pr = 28 + 70*plume, pa = 0.10 + 0.38*plume*(0.85+0.15*Math.sin(plumeT*6));
+      var rg = c.createRadialGradient(DROPX, SURF+26, 2, DROPX, SURF+26, pr);
+      rg.addColorStop(0, rgba(pal.a2, pa)); rg.addColorStop(1, rgba(pal.a2, 0));
+      c.fillStyle = rg; c.fillRect(BL, SURF, BR-BL, FLOOR-SURF);
+    }
+    // chispas (generación homogénea)
+    for (var s=0;s<sparks.length;s++){
+      c.fillStyle = rgba(pal.a2, 0.5*sparks[s].a);
+      c.beginPath(); c.arc(sparks[s].x, sparks[s].y, 3+ (1-sparks[s].a)*9, 0, Math.PI*2); c.fill();
+    }
+    // iones
+    for (var i=0;i<ions.length;i++){
+      var o = ions[i];
+      var oc = o.type===0 ? pal.b : pal.a2;
+      if (o.tgt>=0 && o.px!==undefined){
+        var tx = o.x-(o.x-o.px)*5, ty = o.y-(o.y-o.py)*5;
+        var lg = c.createLinearGradient(tx, ty, o.x, o.y); lg.addColorStop(0, rgba(oc,0)); lg.addColorStop(1, rgba(oc,0.7));
+        c.strokeStyle = lg; c.lineWidth = 2; c.beginPath(); c.moveTo(tx, ty); c.lineTo(o.x, o.y); c.stroke();
+      }
+      c.fillStyle = oc;
+      c.beginPath(); c.arc(o.x, o.y, o.type===0 ? 2.3 : 2.9, 0, Math.PI*2); c.fill();
+    }
+    // destellos de nucleación
+    for (var fq=0; fq<flashes.length; fq++){
+      var fz = flashes[fq], rr0 = 3 + (1-fz.a)*16;
+      var rgf = c.createRadialGradient(fz.x, fz.y, 0, fz.x, fz.y, rr0+6);
+      rgf.addColorStop(0, rgba(pal.a2, 0.55*fz.a)); rgf.addColorStop(1, rgba(pal.a2, 0));
+      c.fillStyle = rgf; c.beginPath(); c.arc(fz.x, fz.y, rr0+6, 0, Math.PI*2); c.fill();
+      c.strokeStyle = rgba(pal.a2, 0.9*fz.a); c.lineWidth = 1.4; c.beginPath(); c.arc(fz.x, fz.y, rr0, 0, Math.PI*2); c.stroke();
+    }
+    // partículas (ordenadas: pequeñas delante)
+    var colloidal = sim.nuclei >= 15;
+    c.lineWidth = 1; c.strokeStyle = rgba(pal.muted, 0.95);
+    for (var k=0;k<pts.length;k++){
+      var q = pts[k], r = radius(q);
+      c.fillStyle = P.color;
+      if (q.floc && q.fl){ for (var fi=0; fi<q.fl.length; fi++){ var fo=q.fl[fi]; c.beginPath(); c.arc(q.x+Math.cos(fo[0])*r*fo[1], q.y+Math.sin(fo[0])*r*fo[1], r*fo[2]+1.2, 0, Math.PI*2); c.fill(); c.stroke(); } }
+      else drawPoly(c, q.x, q.y, r, q, P.color);
+      if (colloidal && !q.rest && r < 9 && !q.floc){
+        c.save(); c.strokeStyle = rgba(pal.a2, 0.65); c.setLineDash([2,2.5]);
+        c.beginPath(); c.arc(q.x, q.y, r+3.6, 0, Math.PI*2); c.stroke(); c.restore();
+      }
+    }
+    c.restore();
+    // vidrio
+    c.lineWidth = 2.5; c.strokeStyle = pal.border; c.lineJoin = "round";
+    c.beginPath(); c.moveTo(BL-8, 36); c.lineTo(BL, 44); c.lineTo(BL, FLOOR-12); c.quadraticCurveTo(BL, FLOOR, BL+12, FLOOR);
+    c.lineTo(BR-12, FLOOR); c.quadraticCurveTo(BR, FLOOR, BR, FLOOR-12); c.lineTo(BR, 44); c.lineTo(BR+8, 36); c.stroke();
+    c.lineWidth = 1.2; c.strokeStyle = rgba(pal.border, 0.8);
+    c.beginPath(); c.moveTo(BL, SURF); c.lineTo(BR, SURF); c.stroke();
+    c.font = "10px 'IBM Plex Mono', monospace"; c.fillStyle = pal.muted; c.textAlign = "left";
+    c.fillText("100 mL", BR+10, SURF+4);
+    // varilla agitadora
+    var swirl = SWIRL[ST.stir]||0;
+    var rx = CX - 62 + (swirl>0 ? Math.cos(rodAng)*14 : 0), ry = (swirl>0 ? Math.sin(rodAng)*6 : 0);
+    c.lineWidth = 4; c.lineCap = "round"; c.strokeStyle = rgba(pal.sec, 0.55);
+    c.beginPath(); c.moveTo(rx-26, 14); c.lineTo(rx, FLOOR-34+ry); c.stroke();
+    c.lineWidth = 2; c.strokeStyle = rgba(pal.surface, 0.8);
+    c.beginPath(); c.moveTo(rx-26, 14); c.lineTo(rx, FLOOR-34+ry); c.stroke();
+    // cuentagotas
+    if (!ST.homo){
+      c.lineWidth = 2; c.strokeStyle = pal.muted; c.fillStyle = rgba(pal.a2, 0.2);
+      c.beginPath(); c.ellipse(DROPX, 18, 9, 12, 0, 0, Math.PI*2); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(DROPX-4, 29); c.lineTo(DROPX-3, 78); c.lineTo(DROPX, 86); c.lineTo(DROPX+3, 78); c.lineTo(DROPX+4, 29); c.stroke();
+      var adding = running && !sim.done && sim.free > 0.15*sim.M && !sim.none;
+      if (adding && ST.add==="fast"){
+        c.lineWidth = 3.2; c.strokeStyle = rgba(pal.a2, 0.85);
+        c.beginPath(); c.moveTo(DROPX, 88); c.lineTo(DROPX, SURF); c.stroke();
+      }
+      c.fillStyle = pal.a2;
+      for (var d=0; d<drops.length; d++){ c.beginPath(); c.ellipse(DROPX, drops[d].y, 2.6, 3.6, 0, 0, Math.PI*2); c.fill(); }
+      c.lineWidth = 1.3;
+      for (var r=0;r<ripples.length;r++){ c.strokeStyle = rgba(pal.a2, ripples[r].a); c.beginPath(); c.ellipse(DROPX, SURF+1, ripples[r].r*1.6, ripples[r].r*0.5, 0, 0, Math.PI*2); c.stroke(); }
+    }
+    // etiquetas
+    c.fillStyle = pal.sec; c.textAlign = "left"; c.font = "11px 'IBM Plex Mono', monospace";
+    c.fillText(Math.round(ST.T) + " °C", BL-22, FLOOR+34);
+    drawGauge(c); drawPhase(c);
+    c.textAlign = "right";
+    c.fillText("N = " + sim.parts.length, W-10, 16);
+  }
+
+  function info(){
+    var N = sim ? sim.parts.length : 0;
+    var consumed = sim ? 1 - Math.max(0, sim.free)/sim.M : 0;
+    var d = N>0 ? CORE.sizeFromN(N) : null;
+    return { t:tAnim, done: sim ? sim.done : false, none: sim ? sim.none : true, N:N, consumed:consumed, d:d,
+             cls: d ? CORE.sizeClass(d) : null, SRt: sim ? sim.SR0*Math.max(0, sim.free/sim.M) : 0, running:running,
+             post:postKind, postDone:postDone(), colloids: colloidCount(), phase: phase(),
+             dlive: (sim && !sim.none && N>0) ? CORE.sizeFromN(N)*Math.pow(Math.max(0.02, consumed), 1/3) : null };
+  }
+
+
+  /* ---------- tratamientos posteriores: digestión y coagulación ---------- */
+  function removePart(i){ pts.splice(i,1); sim.parts.splice(i,1); }
+  function colloidCount(){ var n=0; for (var i=0;i<pts.length;i++){ if (radius(pts[i])<8 && !pts[i].floc) n++; } return n; }
+  function postDone(){
+    if (!postKind) return false;
+    if (postKind==="digest") return pts.length<=3;
+    return pts.length<=1 || colloidCount()<=0;
+  }
+  function postStep(dt){
+    if (postDone()) return;
+    if (postKind==="digest"){
+      var si=0, bi=0;
+      for (var i=1;i<sim.parts.length;i++){ if (sim.parts[i].m<sim.parts[si].m) si=i; if (sim.parts[i].m>sim.parts[bi].m) bi=i; }
+      if (si===bi) return;
+      var dm = Math.min(22*dt, sim.parts[si].m);
+      sim.parts[si].m -= dm; sim.parts[bi].m += dm;
+      if (sim.parts[si].m <= 0.6){ sim.parts[bi].m += sim.parts[si].m; removePart(si); }
+    } else {
+      for (var a=pts.length-1; a>=0; a--){
+        var p = pts[a]; if (!p || radius(p)>=8 || p.floc) continue;
+        var best=-1, bd=1e9;
+        for (var b=0;b<pts.length;b++){ if (b===a) continue; var dx=pts[b].x-p.x, dy=pts[b].y-p.y, d=dx*dx+dy*dy; if (d<bd){ bd=d; best=b; } }
+        if (best<0) continue;
+        var q = pts[best], dist = Math.sqrt(bd)||1;
+        if (dist < radius(p)+radius(q)+1){
+          q.ref.m += p.ref.m; q.floc = true;
+          if (!q.fl){ q.fl=[]; for (var k=0;k<8;k++) q.fl.push([rnd()*Math.PI*2, 0.15+rnd()*0.6, 0.32+rnd()*0.2]); }
+          removePart(a);
+        } else {
+          var sp = 55*dt; p.x += (q.x-p.x)/dist*sp; p.y += (q.y-p.y)/dist*sp; p.rest = false;
+        }
+      }
+    }
+  }
+  function setPost(kind){ if (sim && sim.done && !sim.none){ postKind = kind; } }
+
+
+  /* medidor de sobresaturación (cualitativo) y rótulo de fase */
+  function srPos(sr){ var top = Math.log(1+40*RES.SRc), v = Math.log(1+Math.max(0,sr)); return clamp(v/top, 0, 1); }
+  function drawGauge(c){
+    if (!RES) return;
+    var x = 30, w = 16, y0 = FLOOR, y1 = SURF+10, hh = y0-y1;
+    var p1 = srPos(RES.SRc), p3 = srPos(3*RES.SRc);
+    c.fillStyle = rgba(pal.good, 0.35); c.fillRect(x, y0-hh*p1, w, hh*p1);
+    c.fillStyle = rgba("#D4A017", 0.40); c.fillRect(x, y0-hh*p3, w, hh*(p3-p1));
+    c.fillStyle = rgba(pal.a2, 0.35); c.fillRect(x, y1, w, hh*(1-p3));
+    c.strokeStyle = pal.border; c.lineWidth = 1.2; c.strokeRect(x, y1, w, hh);
+    var sr = sim ? (sim.none ? 0 : sim.SR0*Math.max(0, sim.free/sim.M)) : 0;
+    var pc = srPos(sr), yy = y0 - hh*pc;
+    c.fillStyle = pal.ink; c.beginPath(); c.moveTo(x+w+2, yy); c.lineTo(x+w+10, yy-5); c.lineTo(x+w+10, yy+5); c.closePath(); c.fill();
+    c.fillRect(x-3, yy-1.2, w+6, 2.4);
+    c.save(); c.font = "600 10px 'IBM Plex Mono', monospace"; c.fillStyle = pal.sec; c.textAlign = "center";
+    c.fillText(LBL.sr || "SR", x+w/2, y1-8);
+    c.font = "9px 'IBM Plex Mono', monospace";
+    c.translate(x-7, 0);
+    c.save(); c.translate(0, y0-hh*p1/2); c.rotate(-Math.PI/2); c.fillStyle = pal.good; c.fillText(LBL.gro || "", 0, 0); c.restore();
+    c.save(); c.translate(0, y1+hh*(1-p3)/2); c.rotate(-Math.PI/2); c.fillStyle = pal.a2; c.fillText(LBL.nuc || "", 0, 0); c.restore();
+    c.restore();
+  }
+  function phase(){
+    if (!sim) return "";
+    if (sim.none) return "none";
+    if (postKind) return postDone() ? "done" : (postKind==="coag" ? "coag" : "dig");
+    if (!sim.done){
+      if (realT < 0.9 && sim.free/sim.M > 0.97) return "mix";
+      return (realT - lastNucReal < 0.7) ? "nuc" : "grow";
+    }
+    for (var i=0;i<pts.length;i++){ if (!pts[i].rest && radius(pts[i]) >= 6) return "sed"; }
+    return "done";
+  }
+  function drawPhase(c){
+    var ph = phase(), txt = LBL["ph_"+ph]; if (!txt) return;
+    c.save(); c.font = "600 12px 'IBM Plex Sans', sans-serif";
+    var w = c.measureText(txt).width + 22, x = (BL+BR)/2 - w/2, y = 50;
+    var col = ph==="nuc" ? pal.a2 : (ph==="grow" ? pal.good : (ph==="none" ? pal.muted : pal.accent));
+    c.fillStyle = rgba(pal.surface, 0.92); c.strokeStyle = col; c.lineWidth = 1.5;
+    c.beginPath(); if (c.roundRect) c.roundRect(x, y-15, w, 22, 11); else c.rect(x, y-15, w, 22); c.fill(); c.stroke();
+    c.fillStyle = col; c.textAlign = "center"; c.fillText(txt, x+w/2, y);
+    c.restore();
+  }
+
+  function tick(){ if (onTick) onTick(info()); }
+
+  function frame(ts){
+    raf = 0;
+    if (!cv || !cv.isConnected){ return; }
+    var dt = last ? Math.min(0.05, (ts-last)/1000) : 0.016;
+    last = ts;
+    if (!document.hidden){ update(dt); draw(); tick(); }
+    raf = requestAnimationFrame(frame);
+  }
+  function start(){ if (!raf && !reduce){ last = 0; raf = requestAnimationFrame(frame); } else if (reduce){ draw(); tick(); } }
+  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
+
+  /* ---------- vista ampliada de la partícula media ---------- */
+  function drawMag(canvas, opts){
+    if (!canvas) return;
+    var c = canvas.getContext("2d"), w = canvas.width, h = canvas.height, cx = w/2, cy = h/2;
+    c.clearRect(0,0,w,h); c.fillStyle = pal.surface2; c.fillRect(0,0,w,h);
+    if (!opts || !opts.d){ c.fillStyle = pal.muted; c.font = "13px 'IBM Plex Sans', sans-serif"; c.textAlign = "center"; c.fillText(opts && opts.empty ? opts.empty : "—", cx, cy); return; }
+    var col = opts.color, col_ = opts.d < 100;
+    if (opts.floc){
+      c.lineWidth = 1.3; c.strokeStyle = pal.muted;
+      var offs = [[0,0],[26,-8],[-24,-12],[10,26],[-14,24],[34,18],[-36,10]];
+      offs.forEach(function(o){ var g2 = c.createRadialGradient(cx+o[0]-5, cy+o[1]-5, 2, cx+o[0], cy+o[1], 20); g2.addColorStop(0, shade(col,0.4)); g2.addColorStop(1, col); c.fillStyle=g2; c.beginPath(); c.arc(cx+o[0], cy+o[1], 20, 0, Math.PI*2); c.fill(); c.stroke(); });
+      for (var qi=0; qi<9; qi++){ var aa=qi/9*Math.PI*2+0.3; c.fillStyle = pal.b; c.beginPath(); c.arc(cx+Math.cos(aa)*78, cy+Math.sin(aa)*66, 3.4, 0, Math.PI*2); c.fill(); }
+      return;
+    }
+    var R0 = col_ ? 34 + 14*Math.log(opts.d)/Math.LN10 : 52 + 22*Math.min(1, Math.log(opts.d/100)/Math.log(40));
+    c.lineWidth = 1.5; c.strokeStyle = pal.muted;
+    if (col_){
+      var g = c.createRadialGradient(cx-R0*0.3, cy-R0*0.3, R0*0.1, cx, cy, R0);
+      g.addColorStop(0, shade(col, 0.4)); g.addColorStop(1, col);
+      c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R0, 0, Math.PI*2); c.fill(); c.stroke();
+      // capa de adsorción primaria
+      var n1 = 22, cat = !!opts.cationExcess;
+      for (var i=0;i<n1;i++){
+        var a = i/n1*Math.PI*2, x = cx+Math.cos(a)*(R0+8), y = cy+Math.sin(a)*(R0+8);
+        c.fillStyle = cat ? pal.b : pal.a2; c.beginPath(); c.arc(x,y,4.2,0,Math.PI*2); c.fill();
+      }
+      // segunda capa: contraiones
+      var n2 = 15;
+      for (var j=0;j<n2;j++){
+        var b = (j+0.4*Math.sin(j*2.1))/n2*Math.PI*2, rr = R0+26+6*Math.sin(j*3.7);
+        c.fillStyle = cat ? pal.a2 : pal.b; c.beginPath(); c.arc(cx+Math.cos(b)*rr, cy+Math.sin(b)*rr, 3.6, 0, Math.PI*2); c.fill();
+      }
+      c.save(); c.setLineDash([3,4]); c.lineWidth = 1; c.strokeStyle = rgba(pal.muted, 0.8);
+      c.beginPath(); c.arc(cx, cy, R0+26, 0, Math.PI*2); c.stroke(); c.restore();
+    } else {
+      // cristal facetado con red cristalina
+      var pts6 = [];
+      for (var k=0;k<6;k++){ var ang = Math.PI/6 + k*Math.PI/3, rr2 = R0*(0.92+0.1*Math.sin(k*2.3)); pts6.push([cx+Math.cos(ang)*rr2, cy+Math.sin(ang)*rr2]); }
+      c.fillStyle = col; c.beginPath(); pts6.forEach(function(p,ix){ if(ix===0) c.moveTo(p[0],p[1]); else c.lineTo(p[0],p[1]); }); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = "rgba(255,255,255,0.35)"; c.beginPath(); c.moveTo(cx,cy); [0,1,2].forEach(function(ix){ c.lineTo(pts6[ix][0], pts6[ix][1]); }); c.closePath(); c.fill();
+      c.save(); c.beginPath(); pts6.forEach(function(p,ix){ if(ix===0) c.moveTo(p[0],p[1]); else c.lineTo(p[0],p[1]); }); c.closePath(); c.clip();
+      var sp = 12;
+      for (var gx=-6; gx<=6; gx++){ for (var gy=-6; gy<=6; gy++){
+        c.fillStyle = ((gx+gy)&1) ? rgba(pal.b, 0.85) : rgba(pal.a2, 0.85);
+        c.beginPath(); c.arc(cx+gx*sp, cy+gy*sp, 2.4, 0, Math.PI*2); c.fill();
+      } }
+      c.restore();
+    }
+  }
+
+  return {
+    init:init, restart:restart, start:start, stop:stop, draw:function(){ if (sim) draw(); }, info:info, drawMag:drawMag,
+    setSpeed:function(v){ speed = v; },
+    toggle:function(){ running = !running; if (reduce){ running = false; } return running; },
+    isRunning:function(){ return running; }, post:setPost, setLabels:function(o){ LBL = o || {}; },
+    setOnTick:function(fn){ onTick = fn; },
+    refreshPalette:function(){ readPalette(); if (sim) draw(); },
+    reduced:reduce
+  };
+})();
+
+/* ===== GRÁFICOS SVG (usan solo variables CSS del tema) ===== */
+var Charts = (function(){
+  function f1(x){ return (Math.round(x*10)/10).toString(); }
+  function p10(k, x, y, cls, anchor){
+    return '<text class="' + cls + '" x="' + f1(x) + '" y="' + f1(y) + '" text-anchor="' + (anchor||"middle") + '">10<tspan dy="-4" font-size="8.5">' + k + '</tspan></text>';
+  }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  /* ----- diagrama lineal de zonas en función de Q/S (escala logarítmica) ----- */
+  function zoneBar(R){
+    var W = 700, H = 190, x0 = 24, x1 = W-24, yb = 54, hb = 34;
+    var SRc = R.SRc, pLoc = Math.log(1+R.SR)/Math.LN10, pMix = Math.log(1+R.SRmix)/Math.LN10;
+    var xs = [pLoc, pMix, Math.log(1+3*SRc)/Math.LN10 + 1].filter(function(v){ return isFinite(v); });
+    var lo = -0.7, hi = Math.min(8, Math.max(3.2, Math.max.apply(null, xs) + 0.4));
+    if (hi - lo < 4) hi = lo + 4;
+    function X(v){ return x0 + (v-lo)/(hi-lo)*(x1-x0); }
+    var b1 = 0, b2 = Math.log(1+SRc)/Math.LN10, b3 = Math.log(1+3*SRc)/Math.LN10;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t("zoneAria")) + '">';
+    function zone(a, b, cls, label){
+      var xa = X(Math.max(a,lo)), xb = X(Math.min(b,hi));
+      if (xb - xa < 1) return "";
+      var out = '<rect class="' + cls + '" x="' + f1(xa) + '" y="' + yb + '" width="' + f1(xb-xa) + '" height="' + hb + '"/>';
+      if (xb - xa > label.length*6.4 + 8){
+        out += '<text class="sv-z" x="' + f1((xa+xb)/2) + '" y="' + (yb+hb/2+4) + '" text-anchor="middle">' + esc(label) + '</text>';
+      }
+      return out;
+    }
+    s += zone(lo, b1, "z-none", t("zoneNone"));
+    s += zone(b1, b2, "z-grow", t("zoneGrow"));
+    s += zone(b2, b3, "z-trans", t("zoneTrans"));
+    s += zone(b3, hi, "z-nuc", t("zoneNuc"));
+    s += '<rect class="sv-frame" x="' + x0 + '" y="' + yb + '" width="' + (x1-x0) + '" height="' + hb + '"/>';
+    // fronteras (etiquetas en dos alturas para que no se pisen)
+    var bds = [[b1,"Q = S\u2032"],[b2,"Q = S\u2032(1+SR<tspan dy=\"2\" font-size=\"8\">c</tspan><tspan dy=\"-2\">)</tspan>"],[b3,"SR = 3\u00b7SR<tspan dy=\"2\" font-size=\"8\">c</tspan>"]];
+    var lastX = -999, lvl = 0;
+    bds.forEach(function(bd){
+      if (bd[0] < lo || bd[0] > hi) return;
+      var x = X(bd[0]);
+      lvl = (x - lastX < 120) ? (lvl+1)%2 : 0; lastX = x;
+      s += '<line class="sv-bd" x1="' + f1(x) + '" y1="' + (yb-6) + '" x2="' + f1(x) + '" y2="' + (yb+hb+6+lvl*16) + '"/>';
+      s += '<text class="sv-b" x="' + f1(x) + '" y="' + (yb+hb+32+lvl*16) + '" text-anchor="middle">' + bd[1] + '</text>';
+    });
+    // marcadores
+    function marker(v, up, label, cls){
+      if (!isFinite(v)) return "";
+      var xx = Math.min(Math.max(X(v), x0+2), x1-2);
+      var y = up ? yb-4 : yb+hb+4, d = up ? -1 : 1;
+      var anchor = xx > x1-90 ? "end" : (xx < x0+90 ? "start" : "middle");
+      var tx = anchor==="end" ? xx+6 : (anchor==="start" ? xx-6 : xx);
+      return '<path class="' + cls + '" d="M' + f1(xx) + ' ' + y + ' l-6 ' + (d*-11) + ' l12 0 z"/>' +
+             '<text class="sv-m ' + cls + '-t" x="' + f1(tx) + '" y="' + (up ? yb-20 : yb+hb+76) + '" text-anchor="' + anchor + '">' + esc(label) + '</text>';
+    }
+    var same = Math.abs(pLoc-pMix) < 0.02;
+    s += marker(pLoc, true, same ? t("mkQ") : t("mkQloc"), "mk-loc");
+    if (!same) s += marker(pMix, false, t("mkQmix"), "mk-mix");
+    // eje: potencias de 10 de Q/S′ bajo la banda
+    var kmin = Math.ceil(lo), kmax = Math.floor(hi);
+    for (var k=kmin; k<=kmax; k++){
+      var xk = X(k);
+      s += '<line class="sv-tick" x1="' + f1(xk) + '" y1="' + (yb+hb) + '" x2="' + f1(xk) + '" y2="' + (yb+hb+4) + '"/>';
+      s += p10(k, xk, yb+hb+15, "sv-tk", "middle");
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  /* ----- velocidades de nucleación y de crecimiento frente a SR (log-log) ----- */
+  function ratesChart(R){
+    var W = 700, H = 330, ml = 34, mr = 18, mt = 16, mb = 34;
+    var SRc = R.SRc;
+    var xlo = -1, xhi = 5.2;
+    var ylo = -4, yhi = Math.ceil(xhi + 4.2);
+    function X(v){ return ml + (v-xlo)/(xhi-xlo)*(W-ml-mr); }
+    function Y(v){ return H-mb - (v-ylo)/(yhi-ylo)*(H-mt-mb); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t("ratesAria")) + '" id="ratesSvg">';
+    s += '<defs><clipPath id="clipPlot"><rect x="' + ml + '" y="' + mt + '" width="' + (W-ml-mr) + '" height="' + (H-mt-mb) + '"/></clipPath></defs>';
+    var c1 = Math.log(SRc)/Math.LN10, c3 = Math.log(3*SRc)/Math.LN10;
+    function band(a, b, cls){
+      var xa = X(Math.max(a, xlo)), xb = X(Math.min(b, xhi)); if (xb <= xa) return "";
+      return '<rect class="' + cls + '" x="' + f1(xa) + '" y="' + mt + '" width="' + f1(xb-xa) + '" height="' + (H-mt-mb) + '"/>';
+    }
+    s += band(xlo, c1, "band-grow") + band(c1, c3, "band-trans") + band(c3, xhi, "band-nuc");
+    function blab(a, b, txt, cls){ var xa = X(Math.max(a,xlo)), xb = X(Math.min(b,xhi)); if (xb-xa < txt.length*6.6+10) return ""; return '<text class="sv-bl ' + cls + '" x="' + f1((xa+xb)/2) + '" y="' + (H-mb-10) + '" text-anchor="middle">' + esc(txt) + '</text>'; }
+    s += blab(xlo, c1, t("bandGrow"), "bl-g") + blab(c3, xhi, t("bandNuc"), "bl-n");
+    // rejilla y ejes
+    for (var k=Math.ceil(xlo); k<=Math.floor(xhi); k++){
+      s += '<line class="sv-grid" x1="' + f1(X(k)) + '" y1="' + mt + '" x2="' + f1(X(k)) + '" y2="' + (H-mb) + '"/>';
+    }
+    for (var j=ylo; j<=yhi; j+=2){
+      s += '<line class="sv-grid" x1="' + ml + '" y1="' + f1(Y(j)) + '" x2="' + (W-mr) + '" y2="' + f1(Y(j)) + '"/>';
+    }
+    s += '<rect class="sv-frame" x="' + ml + '" y="' + mt + '" width="' + (W-ml-mr) + '" height="' + (H-mt-mb) + '"/>';
+    s += '<text class="sv-ax" x="' + (ml+(W-ml-mr)/2) + '" y="' + (H-8) + '" text-anchor="middle">' + esc(t("axSR")) + '</text>';
+    s += '<text class="sv-ax" transform="translate(14 ' + (mt+(H-mt-mb)/2) + ') rotate(-90)" text-anchor="middle">' + esc(t("axV")) + '</text>';
+    // curvas
+    var N = 220, gPts = [], nPts = [], hPts = [];
+    for (var i=0;i<=N;i++){
+      var xv = xlo + (xhi-xlo)*i/N, sr = Math.pow(10, xv);
+      var rt = CORE.rates(sr, SRc);
+      gPts.push(f1(X(xv)) + "," + f1(Y(Math.log(rt.Vg)/Math.LN10)));
+      hPts.push(f1(X(xv)) + "," + f1(Y(Math.log(rt.Vh)/Math.LN10)));
+    }
+    var startSR = SRc*1.00005;
+    for (var q=0;q<=N;q++){
+      var xv2 = Math.log(startSR)/Math.LN10 + (xhi - Math.log(startSR)/Math.LN10)*Math.pow(q/N, 1.6);
+      var sr2 = Math.pow(10, xv2), rt2 = CORE.rates(sr2, SRc);
+      if (rt2.Vn > 0) nPts.push(f1(X(xv2)) + "," + f1(Y(Math.log(rt2.Vn)/Math.LN10)));
+    }
+    s += '<g clip-path="url(#clipPlot)">';
+    s += '<polyline class="cv-het" points="' + hPts.join(" ") + '"/>';
+    s += '<polyline class="cv-g" points="' + gPts.join(" ") + '"/>';
+    s += '<polyline class="cv-n" points="' + nPts.join(" ") + '"/>';
+    s += '</g>';
+    // SRc y cruce
+    s += '<line class="sv-bd" x1="' + f1(X(c1)) + '" y1="' + mt + '" x2="' + f1(X(c1)) + '" y2="' + (H-mb) + '"/>';
+    s += '<text class="sv-b" x="' + f1(X(c1)+4) + '" y="' + (mt+12) + '">SR<tspan dy="2" font-size="8">c</tspan></text>';
+    s += '<circle class="cv-cross" cx="' + f1(X(c3)) + '" cy="' + f1(Y(c3)) + '" r="4.5"/>';
+    s += '<text class="sv-b" x="' + f1(X(c3)+8) + '" y="' + f1(Y(c3)+16) + '">' + esc(t("crossLbl")) + '</text>';
+    // punto móvil
+    s += '<g id="rateDot" style="visibility:hidden"><line class="cv-cur" id="rdLine" x1="0" y1="' + mt + '" x2="0" y2="' + (H-mb) + '"/>' +
+         '<circle class="cv-dotg" id="rdG" r="5.5" cx="0" cy="0"/><circle class="cv-dotn" id="rdN" r="5.5" cx="0" cy="0"/>' +
+         '<text class="sv-m mk-loc-t" id="rdLbl" x="0" y="' + (mt+26) + '">SR(t)</text></g>';
+    s += '</svg>';
+    return { svg:s, X:X, Y:Y, W:W, H:H, ml:ml, mr:mr, mt:mt, mb:mb, xlo:xlo, xhi:xhi, ylo:ylo, yhi:yhi };
+  }
+
+  function moveDot(root, geom, SRt, SRc){
+    var g = root.querySelector("#rateDot"); if (!g) return;
+    if (!(SRt > 0)){ g.style.visibility = "hidden"; return; }
+    var xv = Math.log(SRt)/Math.LN10;
+    xv = Math.max(geom.xlo, Math.min(geom.xhi, xv));
+    SRt = Math.pow(10, xv);
+    var rt = CORE.rates(SRt, SRc);
+    var x = geom.X(xv);
+    var yg = geom.Y(Math.log(rt.Vg)/Math.LN10);
+    var yn = geom.Y(Math.log(rt.Vn + rt.Vh)/Math.LN10);
+    var ln = root.querySelector("#rdLine"), cg = root.querySelector("#rdG"), cn = root.querySelector("#rdN"), lb = root.querySelector("#rdLbl");
+    ln.setAttribute("x1", x); ln.setAttribute("x2", x);
+    cg.setAttribute("cx", x); cg.setAttribute("cy", yg);
+    cn.setAttribute("cx", x); cn.setAttribute("cy", Math.max(geom.mt, Math.min(geom.H, yn)));
+    var anch = x > geom.W - 120 ? "end" : "start";
+    lb.setAttribute("x", anch==="end" ? x-6 : x+6); lb.setAttribute("text-anchor", anch);
+    g.style.visibility = "visible";
+  }
+
+  /* ----- indicador de tamaño de partícula (escala logarítmica) ----- */
+  function sizeGauge(d){
+    var lo = 0, hi = 4; // 1 nm … 10 µm
+    var pos = d ? Math.min(1, Math.max(0, (Math.log(d)/Math.LN10 - lo)/(hi-lo)))*100 : null;
+    var h = '<div class="gauge" role="img" aria-label="' + esc(t("gaugeAria")) + '">';
+    h += '<div class="gz gz-col" style="width:50%"><span>' + t("gzCol") + '</span></div>';
+    h += '<div class="gz gz-fine" style="width:25%"><span>' + t("gzFine") + '</span></div>';
+    h += '<div class="gz gz-coarse" style="width:25%"><span>' + t("gzCoarse") + '</span></div>';
+    if (pos !== null) h += '<div class="gmark" style="left:' + pos.toFixed(1) + '%"></div>';
+    h += '</div><div class="gticks"><span>1 nm</span><span style="left:50%">100 nm</span><span style="left:75%">1 &micro;m</span><span style="left:100%">10 &micro;m</span></div>';
+    return h;
+  }
+
+  return { zoneBar:zoneBar, ratesChart:ratesChart, moveDot:moveDot, sizeGauge:sizeGauge };
+})();
+
+/* ===== INTERFAZ (versión cualitativa) ===== */
+var PLAIN = { AgCl:"AgCl", AgBr:"AgBr", AgI:"AgI", BaSO4:"BaSO₄", PbSO4:"PbSO₄", BaCrO4:"BaCrO₄", PbCrO4:"PbCrO₄", CaC2O4:"CaC₂O₄", Ag2CrO4:"Ag₂CrO₄" };
+var ADDKEYS = ["fast","mod","slow"], STIRKEYS = ["none","mod","const"];
+var VADD = { fast:1, mod:0.4, slow:0.1 }, VSTIR = { none:0, mod:0.5, const:0.95 };
+var PRESETS = {
+  bad:  { c:85, add:"fast", stir:"none",  T:25 },
+  mid:  { c:35, add:"mod",  stir:"mod",   T:25 },
+  good: { c:20, add:"slow", stir:"const", T:80 }
+};
+var S = { tab:"sim", id:"BaSO4", c:85, add:"fast", stir:"none", T:25, speed:1, step:0, pr:null, prStats:{ ok:0, n:0 } };
+var restartTimer = 0, lastLive = {}, rateGeom = null, rateFor = "", lastMag = 0;
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+
+/* Traducción cualitativa de los mandos a la sobresaturación local (el modelo no se muestra) */
+function tendOf(p){ return p.SRc < 10 ? "col" : (p.SRc >= 100 ? "cry" : "mid"); }
+function qual(st){
+  var p = CORE.findP(st.id || "BaSO4");
+  var srMix = 0.4*Math.pow(10, st.c*0.032) * Math.pow(10, (p.pKs-9.75)*0.25);
+  var f = 1 + 30*VADD[st.add]*(1-VSTIR[st.stir]);
+  var sf = 1 + (st.T-25)/75;
+  var SR = (1+srMix)*f/sf - 1;
+  return { p:p, SR:SR, SRc:p.SRc, f:f, regime:CORE.regimeOf(SR, p.SRc) };
+}
+function stOf(st){ return { stir:st.stir, add:st.add, homo:false, T:st.T }; }
+function clsName(c){ return c ? t("cls_"+c) : "—"; }
+
+function renderTabs(){
+  var tabs = [["sim","tabSim"],["steps","tabSteps"],["practice","tabPractice"]], h = "";
+  tabs.forEach(function(x){ h += '<button type="button" class="tabbtn" role="tab" data-action="tab" data-tab="' + x[0] + '" aria-selected="' + (S.tab===x[0]) + '">' + t(x[1]) + '</button>'; });
+  $("tabbar").innerHTML = h; $("tabbar").setAttribute("aria-label", t("ariaTabs"));
+}
+function renderMain(){
+  Anim.stop();
+  var host = $("tabContent");
+  if (S.tab==="sim"){ host.innerHTML = simTab(); bindSim(); }
+  else if (S.tab==="steps"){ host.innerHTML = stepsTab(); renderStep(); }
+  else { if (!S.pr) S.pr = genExercise(); host.innerHTML = practiceTab(); }
+  renderTabs();
+}
+
+/* ================= SIMULADOR ================= */
+function seg(group, keys, cur, prefix){
+  var h = '<div class="seg full" role="group">';
+  keys.forEach(function(k){ h += '<button type="button" data-action="' + group + '" data-v="' + k + '" aria-pressed="' + (cur===k) + '">' + t(prefix+k) + '</button>'; });
+  return h + '</div>';
+}
+function ctrlPanel(){
+  var h = '<section class="panel"><div class="panel-head"><div><h2>' + t("ctrlTitle") + '</h2><p class="desc">' + t("ctrlDesc") + '</p></div></div>';
+  h += '<div class="ctrl"><label class="field-label" for="selPrec">' + t("lblPrec") + '</label><select class="select" id="selPrec">';
+  CORE.PREC.forEach(function(p){ h += '<option value="' + p.id + '"' + (p.id===S.id?" selected":"") + '>' + PLAIN[p.id] + '</option>'; });
+  h += '</select><div id="precInfo"></div><div class="hint">' + t("precNote") + '</div></div>';
+  h += '<div class="ctrl"><label class="field-label" for="rngC">' + t("lblConc") + '</label><div class="row"><span class="mini">' + t("cDil") + '</span><input type="range" id="rngC" min="0" max="100" step="1" value="' + S.c + '"><span class="mini r">' + t("cConc") + '</span></div><div class="hint">' + t("hConc") + '</div></div>';
+  h += '<div class="ctrl"><div class="field-label">' + t("lblAdd") + '</div><div id="segAdd"></div><div class="hint">' + t("hAdd") + '</div></div>';
+  h += '<div class="ctrl"><div class="field-label">' + t("lblStir") + '</div><div id="segStir"></div><div class="hint">' + t("hStir") + '</div></div>';
+  h += '<div class="ctrl"><label class="field-label" for="rngT">' + t("lblT") + '</label><div class="row"><input type="range" id="rngT" min="20" max="95" step="1" value="' + S.T + '"><output class="numout" id="outT"></output></div><div class="hint">' + t("hT") + '</div></div>';
+  h += '<div class="ctrl"><div class="field-label">' + t("lblPresets") + '</div><div class="presets">' +
+       '<button type="button" class="pill" data-action="preset" data-v="bad">' + t("preBad") + '</button>' +
+       '<button type="button" class="pill" data-action="preset" data-v="mid">' + t("preMid") + '</button>' +
+       '<button type="button" class="pill" data-action="preset" data-v="good">' + t("preGood") + '</button></div></div>';
+  return h + '</section>';
+}
+function simTab(){
+  var h = '<div class="explore-grid"><div class="stack">' + ctrlPanel() + '</div><div class="stack">';
+  h += '<section class="panel"><div class="panel-head"><div><h2>' + t("beakerTitle") + '</h2><p class="desc">' + t("beakerDesc") + '</p></div></div>';
+  h += '<div class="beaker-grid"><div class="beaker-main"><div class="canvaswrap"><canvas id="beaker" aria-label="' + esc(t("beakerAria")) + '" role="img"></canvas></div>';
+  h += '<div class="btnrow simbtns"><button type="button" class="btn primary sm" data-action="toggle" id="btnToggle">' + t("btnPause") + '</button><button type="button" class="btn sm" data-action="restart">' + t("btnRestart") + '</button>' +
+       '<div class="seg" role="group" aria-label="' + t("lblSpeed") + '" id="segSpeed">' + [0.5,1,2,4].map(function(v){ return '<button type="button" data-action="speed" data-v="' + v + '" aria-pressed="' + (S.speed===v) + '">' + (v===0.5 ? fmtNum(0.5,1) : v) + '×</button>'; }).join("") + '</div></div>';
+  h += '<div class="legend" id="legend"></div></div>';
+  h += '<div class="beaker-side"><div class="subhead nm">' + t("magTitle") + '</div><canvas id="magCanvas" width="260" height="260" aria-label="' + esc(t("magAria")) + '" role="img"></canvas><div class="hint" id="magLegend"></div>';
+  h += '<div class="subhead">' + t("gaugeTitle") + '</div><div id="gaugeWrap"></div></div></div>';
+  h += '<div class="progresswrap"><div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progBar"><div class="progfill" id="progFill"></div></div><div class="proglabel" id="progLabel"></div></div>';
+  h += '<div class="statrow big" id="liveStats"></div><div id="liveMsg"></div></section>';
+  h += '<section class="panel"><div class="panel-head"><div><h2>' + t("chartTitle") + '</h2><p class="desc">' + t("chartDesc") + '</p></div></div><div class="chartwrap" id="ratesWrap"></div>';
+  h += '<div class="chart-legend"><span class="lg"><span class="ln" style="border-color:var(--series-b)"></span>' + t("lgGrow") + '</span><span class="lg"><span class="ln" style="border-color:var(--accent-2)"></span>' + t("lgNuc") + '</span><span class="lg"><span class="ln dash" style="border-color:var(--ink-muted)"></span>' + t("lgHet") + '</span><span class="lg"><span class="sw" style="background:var(--series-b)"></span><span class="sw" style="background:var(--accent-2);margin-left:-3px"></span>' + t("lgDot") + '</span></div>';
+  h += '<div class="notice">' + t("chartNote") + '</div></section>';
+  h += '<section class="panel"><div class="panel-head"><div><h2>' + t("postTitle") + '</h2><p class="desc" id="postDesc"></p></div></div><div class="btnrow"><button type="button" class="btn primary" data-action="post" data-v="coag" id="btnCoag" disabled>' + t("btnCoag") + '</button><button type="button" class="btn primary" data-action="post" data-v="digest" id="btnDig" disabled>' + t("btnDig") + '</button></div></section>';
+  h += '<section class="panel" id="whyPanel"></section>';
+  h += '</div></div>';
+  return h;
+}
+function syncPrec(){
+  var p = CORE.findP(S.id), tk = tendOf(p);
+  $("selPrec").value = S.id;
+  $("precInfo").innerHTML = '<div class="precinfo"><span class="swatch" style="background:' + p.color + '"></span><span><b>' + p.f + '</b> &nbsp;<span class="rgpill tend-' + tk + '">' + t("tend_"+tk) + '</span></span></div>';
+  $("legend").innerHTML = '<span class="lg"><span class="dotc" style="background:var(--series-b)"></span><span>' + p.cat + ' · ' + t("lgA") + '</span></span><span class="lg"><span class="dotc big" style="background:var(--accent-2)"></span><span>' + p.an + ' · ' + t("lgB") + '</span></span><span class="lg"><span class="dotc big" style="background:' + p.color + ';border:1px solid var(--ink-muted)"></span><span>' + p.f + ' · ' + t("lgP") + '</span></span>';
+  if (rateFor !== S.id){ rateGeom = Charts.ratesChart({ SRc:p.SRc }); $("ratesWrap").innerHTML = rateGeom.svg; rateFor = S.id; }
+}
+function syncCtrl(){
+  syncPrec();
+  $("rngC").value = S.c; $("rngT").value = S.T; $("outT").textContent = Math.round(S.T) + " °C";
+  $("segAdd").innerHTML = seg("setadd", ADDKEYS, S.add, "add_");
+  $("segStir").innerHTML = seg("setstir", STIRKEYS, S.stir, "stir_");
+}
+function scheduleRestart(){ clearTimeout(restartTimer); restartTimer = setTimeout(doRestart, 220); }
+function doRestart(){
+  lastLive = {}; lastMag = 0;
+  Anim.setLabels({ sr:"SR", gro:t("gGro"), nuc:t("gNuc"), ph_mix:t("ph_mix"), ph_nuc:t("ph_nuc"), ph_grow:t("ph_grow"), ph_sed:t("ph_sed"), ph_done:t("ph_done"), ph_coag:t("ph_coag"), ph_dig:t("ph_dig"), ph_none:t("ph_none") });
+  Anim.restart(qual(S), stOf(S));
+  Anim.setSpeed(S.speed);
+  if ($("btnToggle")) $("btnToggle").textContent = Anim.isRunning() ? t("btnPause") : t("btnPlay");
+  updateLive(Anim.info());
+}
+function effCls(inf){ return inf.post==="coag" ? "floc" : inf.cls; }
+
+function whyHTML(inf){
+  var q = qual(S), key = q.regime==="none" ? "none" : (q.regime==="grow" ? "grow" : (q.regime==="trans" ? "trans" : "nuc"));
+  var h = '<div class="panel-head"><div><h2>' + t("whyTitle") + '</h2></div></div><p class="stp">' + t("why_"+key) + '</p>';
+  var cls = inf.cls, tips = [];
+  if (inf.done && !inf.none && cls !== "coarse" && !inf.post){
+    if (S.c > 35) tips.push("tipConc");
+    if (S.add !== "slow") tips.push("tipAdd");
+    if (S.stir !== "const") tips.push("tipStir");
+    if (S.T < 70) tips.push("tipT");
+    if (cls === "col") tips.push("tipPost");
+  }
+  if (inf.done && !inf.none && !inf.post){
+    h += '<div class="subhead">' + t("tipsTitle") + '</div>';
+    if (cls === "coarse" || !tips.length) h += '<div class="markrow ok">' + t("tipsOk") + '</div>';
+    else { h += '<ul class="tips">'; tips.forEach(function(k){ h += '<li>' + t(k) + '</li>'; }); h += '</ul>'; }
+  }
+  return h;
+}
+
+function updateLive(inf){
+  var set = function(id, val){ if (lastLive[id] !== val){ lastLive[id] = val; var el = $(id); if (el) el.innerHTML = val; } };
+  var pct = Math.round(inf.consumed*100);
+  if (lastLive.pct !== pct){ lastLive.pct = pct; var f = $("progFill"); if (f) f.style.width = pct + "%"; var pb = $("progBar"); if (pb) pb.setAttribute("aria-valuenow", pct); }
+  set("progLabel", t("progLabel", { p:pct }));
+  var cls = effCls(inf), done = inf.done && !inf.none;
+  var stKey = inf.none ? "st_none" : (inf.post ? (inf.postDone ? "st_done" : (inf.post==="coag" ? "st_coag" : "st_dig")) : (inf.done ? "st_done" : "st_run"));
+  var sizeTxt = done && cls ? t("size_" + cls) : "…";
+  set("liveStats",
+    '<div class="statitem"><div class="k">' + t("lvN") + '</div><div class="v">' + (inf.none ? "0" : inf.N) + '</div></div>' +
+    '<div class="statitem key"><div class="k">' + t("lvType") + '</div><div class="v">' + (done && cls ? clsName(cls) : "…") + '</div></div>' +
+    '<div class="statitem"><div class="k">' + t("lvSize") + '</div><div class="v">' + sizeTxt + '</div></div>' +
+    '<div class="statitem"><div class="k">' + t("lvState") + '</div><div class="v">' + t(stKey) + '</div></div>');
+  if (rateGeom && $("ratesWrap")) Charts.moveDot($("ratesWrap"), rateGeom, inf.none ? 0 : inf.SRt, CORE.findP(S.id).SRc);
+  var pcol = CORE.findP(S.id).color;
+  if (!inf.done && !inf.none && inf.dlive){
+    var now = Date.now();
+    if (now - lastMag > 260){
+      lastMag = now;
+      var mc0 = $("magCanvas"); if (mc0) Anim.drawMag(mc0, { d:inf.dlive, color:pcol, cationExcess:true });
+      var ml0 = $("magLegend"); if (ml0) ml0.textContent = inf.dlive < 100 ? t("magLegCol") : t("magLegCry");
+      var gw0 = $("gaugeWrap"); if (gw0) gw0.innerHTML = Charts.sizeGauge(inf.dlive);
+    }
+  }
+  var canPost = done && !inf.post;
+  var b1 = $("btnCoag"), b2 = $("btnDig");
+  if (b1) b1.disabled = !canPost; if (b2) b2.disabled = !canPost;
+  set("postDesc", canPost || inf.post ? t("postDesc") : t("postWait"));
+  var key = inf.none ? "none" : (inf.done ? ("d" + cls + (inf.post||"") + (inf.postDone?"x":"")) : "run");
+  if (lastLive.key !== key){
+    lastLive.key = key;
+    var msg = "";
+    if (inf.none) msg = '<div class="markrow warn">' + t("msgNone") + '</div>';
+    else if (inf.done){
+      var mk = inf.post==="digest" ? "msg_dig" : "msg_" + cls;
+      msg = '<div class="markrow ' + (cls==="col" ? "bad" : (cls==="fine" ? "warn" : "ok")) + '">' + t(mk) + '</div>';
+    }
+    var lm = $("liveMsg"); if (lm) lm.innerHTML = msg;
+    var gw = $("gaugeWrap"); if (gw && (inf.done || inf.none)) gw.innerHTML = Charts.sizeGauge(done && inf.d && cls!=="floc" ? inf.d : (cls==="floc" ? 3000 : null));
+    var mc = $("magCanvas");
+    if (mc && (inf.done || inf.none)){
+      if (done && cls){ Anim.drawMag(mc, { d: cls==="floc" ? 3000 : inf.d, color:pcol, floc: cls==="floc", cationExcess:true }); }
+      else Anim.drawMag(mc, { d:null, empty: inf.none ? t("magNone") : t("magWait") });
+      var ml = $("magLegend"); if (ml) ml.textContent = (done && cls) ? (cls==="floc" ? t("magLegFloc") : (cls==="col" ? t("magLegCol") : t("magLegCry"))) : "";
+    }
+    var wp = $("whyPanel"); if (wp) wp.innerHTML = whyHTML(inf);
+  }
+}
+function bindSim(){
+  rateFor = "";
+  Anim.init($("beaker"), $("magCanvas"));
+  Anim.setOnTick(updateLive);
+  syncCtrl(); doRestart(); Anim.start();
+}
+
+/* ================= PASO A PASO ================= */
+var STEP_COUNT = 6;
+var STEP_TRY = [null, null, "bad", "good", "bad", null];
+function stepsTab(){
+  var h = '<section class="panel"><div class="panel-head"><div><h2>' + t("stepsTitle") + '</h2><p class="desc">' + t("stepsDesc") + '</p></div></div>';
+  h += '<div class="stepdots" id="stepDots"></div><div id="stepBody"></div>';
+  h += '<div class="btnrow stepnav"><button type="button" class="btn" data-action="stepprev" id="btnPrev">' + t("btnPrev") + '</button><button type="button" class="btn primary" data-action="stepnext" id="btnNext">' + t("btnNext") + '</button></div></section>';
+  return h;
+}
+function renderStep(){
+  var i = S.step, dots = "";
+  for (var k=0;k<STEP_COUNT;k++) dots += '<button type="button" class="stepdot' + (k===i?" on":"") + (k<i?" done":"") + '" data-action="gostep" data-i="' + k + '" aria-label="' + esc(t("step"+k+"t")) + '" aria-current="' + (k===i) + '"><span>' + (k+1) + '</span></button>';
+  $("stepDots").innerHTML = dots;
+  var h = '<h3 class="steph">' + (i+1) + '. ' + t("step"+i+"t") + '</h3><p class="stp">' + t("step"+i+"p") + '</p>';
+  if (STEP_TRY[i]) h += '<div class="btnrow"><button type="button" class="btn primary" data-action="trypreset" data-v="' + STEP_TRY[i] + '">' + (i===2 ? t("preBad") : t("tryIt")) + '</button>' + (i===2 ? '<button type="button" class="btn" data-action="trypreset" data-v="good">' + t("preGood") + '</button>' : '') + '</div>';
+  if (i===5) h += '<div class="btnrow"><button type="button" class="btn primary" data-action="tryprec" data-id="AgCl">' + t("tryAgCl") + '</button><button type="button" class="btn primary" data-action="tryprec" data-id="BaSO4">' + t("tryBaSO4") + '</button></div>';
+  $("stepBody").innerHTML = h;
+  $("btnPrev").disabled = i===0; $("btnNext").disabled = i===STEP_COUNT-1;
+}
+
+/* ================= PRÁCTICA ================= */
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; var t2=Math.imul(a^a>>>15,1|a); t2=t2+Math.imul(t2^t2>>>7,61|t2)^t2; return ((t2^t2>>>14)>>>0)/4294967296; }; }
+function avgN(SR, SRc){
+  var rng = mulberry(12345), tot = 0, K = 14;
+  for (var i=0;i<K;i++) tot += CORE.runSim(SR, SRc, rng).nuclei;
+  return tot/K;
+}
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+function genExercise(){
+  var st, N, g = 0;
+  do {
+    st = { id:pick(CORE.PREC).id, c:pick([15,25,40,55,70,85]), add:pick(ADDKEYS), stir:pick(STIRKEYS), T:pick([25,60,90]) };
+    var qq = qual(st); N = qq.SR>0.3 ? avgN(qq.SR, qq.SRc) : 0; g++;
+  } while (g<60 && (N===0 || (N>=12 && N<=19) || (N>=2.2 && N<=4.2)));
+  var cls = CORE.sizeClass(CORE.sizeFromN(Math.max(1,N)));
+  return { st:st, cls:cls, q:Math.floor(Math.random()*6), order:shuffle([0,1,2]), ord1:shuffle(["col","fine","coarse"]), a1:null, a2:null, checked:false };
+}
+function concWord(c){ return t(c<=25 ? "cn_dil" : (c<=50 ? "cn_mid" : (c<=70 ? "cn_con" : "cn_vcon"))); }
+function tempWord(T){ return t(T<=30 ? "tp_cold" : (T<=70 ? "tp_warm" : "tp_hot")); }
+function practiceTab(){
+  var e = S.pr, st = e.st;
+  var h = '<section class="panel"><div class="panel-head"><div><h2>' + t("prTitle") + '</h2><p class="desc">' + t("prDesc") + '</p></div><span class="score">' + t("prScore", { ok:S.prStats.ok, n:S.prStats.n }) + '</span></div>';
+  h += '<div class="prstate"><p class="stp">' + t("prScen") + '</p><ul class="tips"><li>' + t("prPrec", { x:CORE.findP(st.id).f }) + '</li><li>' + t("prConc", { x:concWord(st.c) }) + '</li><li>' + t("prAdd", { x:t("add_"+st.add).toLowerCase() }) + '</li><li>' + t("prStir", { x:t("stir_"+st.stir).toLowerCase() }) + '</li><li>' + t("prTemp", { x:tempWord(st.T) }) + '</li></ul></div>';
+  h += '<div class="decisions"><fieldset class="dec"><legend>' + t("prQ1") + '</legend>';
+  e.ord1.forEach(function(k){ h += '<label class="opt"><input type="radio" name="q1" value="' + k + '"' + (e.a1===k?" checked":"") + (e.checked?" disabled":"") + ' data-action="prset" data-q="a1"> ' + clsName(k) + '</label>'; });
+  h += '</fieldset><fieldset class="dec"><legend>' + t("prQ2") + ': ' + t("q"+e.q+"q") + '</legend>';
+  var opts = T[LANG]["q"+e.q+"a"] || T.es["q"+e.q+"a"];
+  e.order.forEach(function(ix){ h += '<label class="opt"><input type="radio" name="q2" value="' + ix + '"' + (String(e.a2)===String(ix)?" checked":"") + (e.checked?" disabled":"") + ' data-action="prset" data-q="a2"> ' + opts[ix] + '</label>'; });
+  h += '</fieldset></div><div class="btnrow">';
+  if (!e.checked) h += '<button type="button" class="btn primary" data-action="prcheck">' + t("prCheck") + '</button>';
+  else h += '<button type="button" class="btn" data-action="prshow">' + t("prShow") + '</button>';
+  h += '<button type="button" class="btn' + (e.checked ? " primary" : "") + '" data-action="prnew">' + t("prNew") + '</button></div>';
+  h += '<div id="prMsg">' + (e.msg || "") + '</div>';
+  return h + '</section>';
+}
+function prCheck(){
+  var e = S.pr;
+  if (e.a1===null || e.a2===null){ e.msg = '<div class="markrow warn">' + t("prPickAll") + '</div>'; renderMain(); return; }
+  var opts = T[LANG]["q"+e.q+"a"] || T.es["q"+e.q+"a"];
+  var ok1 = e.a1===e.cls, ok2 = String(e.a2)==="0";
+  var h = ok1 ? '<div class="markrow ok">' + t("prRes1ok", { x:clsName(e.cls) }) + '</div>' : '<div class="markrow bad">' + t("prRes1bad", { x:clsName(e.cls), w:t("w_"+e.cls) }) + '</div>';
+  h += ok2 ? '<div class="markrow ok">' + t("prRes2ok") + '</div>' : '<div class="markrow bad">' + t("prRes2bad", { x:opts[0] }) + '</div>';
+  var n = (ok1?1:0)+(ok2?1:0), cl = n===2 ? "accept" : (n===1 ? "warn" : "reject");
+  h += '<div class="verdict ' + cl + '"><div class="ic">' + (n===2?"✓":(n===1?"~":"!")) + '</div><div><h3>' + n + ' / 2</h3></div></div>';
+  e.msg = h; e.checked = true; S.prStats.n++; if (n===2) S.prStats.ok++;
+  renderMain();
+}
+
+/* ================= EVENTOS ================= */
+function loadPreset(k){ var p = PRESETS[k]; S.c = p.c; S.add = p.add; S.stir = p.stir; S.T = p.T; }
+function onAction(btn){
+  var a = btn.getAttribute("data-action"), v = btn.getAttribute("data-v");
+  switch (a){
+    case "setlang": LANG = btn.getAttribute("data-lang"); applyStaticI18n(); renderMain(); break;
+    case "tab": if (S.tab !== btn.getAttribute("data-tab")){ S.tab = btn.getAttribute("data-tab"); renderMain(); window.scrollTo({ top:0 }); } break;
+    case "setadd": S.add = v; syncCtrl(); scheduleRestart(); break;
+    case "setstir": S.stir = v; syncCtrl(); scheduleRestart(); break;
+    case "preset": loadPreset(v); syncCtrl(); scheduleRestart(); break;
+    case "post": Anim.post(v); updateLive(Anim.info()); break;
+    case "toggle": var run = Anim.toggle(); btn.textContent = run ? t("btnPause") : t("btnPlay"); break;
+    case "restart": doRestart(); break;
+    case "speed": S.speed = +v; Anim.setSpeed(S.speed); Array.prototype.forEach.call($("segSpeed").querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-v")===v)); }); break;
+    case "stepprev": if (S.step>0){ S.step--; renderStep(); } break;
+    case "stepnext": if (S.step<STEP_COUNT-1){ S.step++; renderStep(); } break;
+    case "gostep": S.step = +btn.getAttribute("data-i"); renderStep(); break;
+    case "trypreset": loadPreset(v); S.tab = "sim"; renderMain(); window.scrollTo({ top:0 }); break;
+    case "prcheck": prCheck(); break;
+    case "prnew": S.pr = genExercise(); renderMain(); break;
+    case "tryprec": loadPreset("mid"); S.id = btn.getAttribute("data-id"); S.tab = "sim"; renderMain(); window.scrollTo({ top:0 }); break;
+    case "prshow": S.id = S.pr.st.id; S.c = S.pr.st.c; S.add = S.pr.st.add; S.stir = S.pr.st.stir; S.T = S.pr.st.T; S.tab = "sim"; renderMain(); window.scrollTo({ top:0 }); break;
+  }
+}
+function repaint(){ Anim.refreshPalette(); lastLive.key = null; if ($("magCanvas")) updateLive(Anim.info()); }
+function bindEvents(){
+  document.addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-action]") : null;
+    if (!btn || btn.disabled || btn.tagName === "INPUT") return;
+    onAction(btn);
+  });
+  document.addEventListener("input", function(ev){
+    var el = ev.target;
+    if (el.id==="rngC"){ S.c = +el.value; scheduleRestart(); }
+    else if (el.id==="rngT"){ S.T = +el.value; $("outT").textContent = Math.round(S.T) + " °C"; scheduleRestart(); }
+  });
+  document.addEventListener("change", function(ev){
+    var el = ev.target;
+    if (el.id==="selPrec"){ S.id = el.value; syncPrec(); scheduleRestart(); return; }
+    if (el.getAttribute && el.getAttribute("data-action")==="prset" && !S.pr.checked){ S.pr[el.getAttribute("data-q")] = el.value; }
+  });
+  if (window.MutationObserver){ new MutationObserver(function(){ repaint(); }).observe(document.documentElement, { attributes:true, attributeFilter:["data-theme"] }); }
+  if (window.matchMedia){ var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", function(){ repaint(); }); }
+}
+function applyStaticI18n(){
+  document.documentElement.setAttribute("lang", LOC_LANG[LANG] || LANG);
+  var e1 = $("eyebrow"); if (e1) e1.textContent = t("eyebrow");
+  var e2 = $("mastH1"); if (e2) e2.textContent = t("h1");
+  var e3 = $("mastSub"); if (e3) e3.innerHTML = t("sub");
+  var e4 = $("footer"); if (e4) e4.innerHTML = "<span>" + t("footer1") + "</span>";
+  var ls = $("langSeg");
+  if (ls){ ls.setAttribute("aria-label", t("ariaLang")); Array.prototype.forEach.call(ls.querySelectorAll("button"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-lang")===LANG)); }); }
+}
+applyStaticI18n();
+bindEvents();
+renderMain();
+
+})();
+
+</script>
+
+</body></html>

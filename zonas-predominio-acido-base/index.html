@@ -1,0 +1,293 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!-- CANDADO-EXAMEN:START -->
+<script>
+(function(){
+  // Yolanda: para bloquear el simulador cambia "activo" a true, o define "inicio"/"fin"
+  // (formato "2026-10-15T09:00:00+02:00") para que se bloquee/desbloquee solo en una franja horaria.
+  var LOCK = { activo: false, inicio: null, fin: null };
+  function estaBloqueado(){
+    if (LOCK.activo) return true;
+    if (LOCK.inicio && LOCK.fin) {
+      var ahora = new Date(), ini = new Date(LOCK.inicio), fin = new Date(LOCK.fin);
+      if (ahora >= ini && ahora <= fin) return true;
+    }
+    return false;
+  }
+  if (estaBloqueado()) {
+    document.addEventListener('DOMContentLoaded', function(){
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413;text-align:center;"><div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">&#128274;</div><h1 style="font-size:20px;margin:0 0 8px;">Simulador no disponible temporalmente</h1><p style="font-size:15px;color:#5a5850;margin:0;">Vuelve a intentarlo m&aacute;s tarde. Si tienes dudas, consulta con tu profesora.</p></div></div>';
+    });
+  }
+})();
+</script>
+<!-- CANDADO-EXAMEN:END -->
+<title>Zonas de Predominio Ácido-Base</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;100,700;112,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<div class="app" id="app" data-theme-target>
+
+  <header class="masthead">
+    <div class="titles">
+      <span class="eyebrow" id="eyebrow">Química Analítica I · Grado en Química</span>
+      <h1 id="mastH1">Diagramas de zonas de predominio ácido-base</h1>
+      <p id="mastSub">Elige un sistema ácido-base real o uno personalizado y explora, en tiempo real, el diagrama lineal de zonas de predominio y el diagrama de distribución de especies.</p>
+    </div>
+    <div class="masthead-actions">
+      <div class="seg langs" role="group" aria-label="Idioma" id="langSeg">
+        <button type="button" data-action="setlang" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" data-action="setlang" data-lang="va" title="Valencià" aria-pressed="false">VA</button>
+        <button type="button" data-action="setlang" data-lang="en" title="English" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="panel" id="panelSystem">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="panelA_title">Configura tu sistema ácido-base</h2>
+          <p class="desc" data-i18n="panelA_desc">Elige un ácido o base de la lista (o un sistema personalizado) y ajusta, si quieres, sus valores de pKa.</p>
+        </div>
+      </div>
+
+      <label class="field-label" for="systemSelect" data-i18n="lbl_system">Sistema ácido-base</label>
+      <select class="select" id="systemSelect"></select>
+
+      <div id="customNWrap" hidden style="margin-top:16px;">
+        <label class="field-label" data-i18n="lbl_nprotons">Número de protones ionizables (n)</label>
+        <div class="seg" id="nSeg" role="group">
+          <button type="button" data-action="setn" data-value="1" aria-pressed="false">1</button>
+          <button type="button" data-action="setn" data-value="2" aria-pressed="false">2</button>
+          <button type="button" data-action="setn" data-value="3" aria-pressed="true">3</button>
+          <button type="button" data-action="setn" data-value="4" aria-pressed="false">4</button>
+        </div>
+      </div>
+
+      <label class="field-label" style="margin-top:16px;" data-i18n="lbl_pkavalues">Valores de pKa</label>
+      <div class="pka-grid" id="pkaGrid"></div>
+      <p class="field-hint warn" id="resortNote" hidden data-i18n="note_resorted">Los valores se han reordenado de menor a mayor para mantener la secuencia de especies.</p>
+
+      <div class="betatable-wrap" id="constTables"></div>
+
+      <label class="field-label" style="margin-top:18px;" data-i18n="lbl_viewmode">Modo de visualización</label>
+      <div class="ph-control">
+        <div class="seg" id="modeSeg" role="group">
+          <button type="button" data-action="setmode" data-value="delta" aria-pressed="true" data-i18n="mode_delta">Fracción molar (δ)</button>
+          <button type="button" data-action="setmode" data-value="conc" aria-pressed="false" data-i18n="mode_conc">Concentración</button>
+        </div>
+        <span class="custom-conf"><span data-i18n="lbl_analytical_c">C =</span><input type="number" id="concInput" min="0.0001" step="0.01" value="0.10"><span>mol/L</span></span>
+      </div>
+
+      <div class="field-label-row" style="margin-top:18px;">
+        <label class="field-label" data-i18n="lbl_phwork">pH de trabajo</label>
+        <span class="ph-readout"><span data-i18n="lbl_ph_short">pH</span> = <b id="phReadoutVal">7.00</b></span>
+      </div>
+      <div class="ph-control">
+        <div class="ph-slider-track" id="phSliderTrack">
+          <input type="range" id="phSlider" min="0" max="14" step="0.01" value="7">
+        </div>
+      </div>
+
+      <div class="statrow" id="statRow"></div>
+    </section>
+
+    <section class="panel" id="panelDist">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="panelC_title">Diagrama de distribución de especies</h2>
+          <p class="desc" data-i18n="panelC_desc">Elige arriba si quieres ver la fracción molar (δ) o la concentración de cada especie frente al pH. Las fracciones molares de todas las especies suman siempre 1.</p>
+        </div>
+      </div>
+      <div class="chartwrap" id="distChartWrap"></div>
+      <div class="chartwrap chartwrap-zone" id="zoneChartWrap"></div>
+      <div class="chart-legend" id="distLegend"></div>
+      <p class="field-hint" id="distNote" hidden data-i18n="note_conc">En modo concentración, [especie] = δᵢ · C.</p>
+    </section>
+
+    <section class="panel" id="panelFormulas">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="panelD_title">Fracciones molares: expresiones generales</h2>
+          <p class="desc" data-i18n="panelD_desc">Expresiones generales para un sistema con n protones ionizables, válidas para cualquier valor de pKa.</p>
+        </div>
+      </div>
+      <div id="formulaBlock"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer" id="footer"><span>Material desarrollado por la Prof. Yolanda Martín Biosca (Universitat de València) con el soporte de IA Claude. © 2026. Licencia CC BY-NC-SA 4.0. Este recurso se ha elaborado gracias al proyecto PIEE4422073, concedido por el Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València.</span></footer>
+
+</div>
+
+<script src="app.js"></script>
+
+<!-- NOTA-SUGERENCIAS:START -->
+<script>window.FB_SUBJECT = "Simulador Zonas de Predominio Ácido-Base";
+window.FB_URL = location.href.split("#")[0];</script>
+<style>
+.fb-note{margin:28px 0 0;padding:14px 18px;
+  border-radius:var(--radius-md,8px);background:var(--accent-soft,#D6E9EA);
+  border:1px solid var(--border,#D8E0E3);border-left:4px solid var(--accent,#0E6B73);
+  font-family:var(--font-body,"IBM Plex Sans",system-ui,sans-serif);font-size:13.5px;line-height:1.55;
+  color:var(--ink-secondary,#47565F);text-align:left}
+.fb-note .fb-row{display:flex;gap:14px;align-items:center}
+.fb-note .fb-ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent,#0E6B73);
+  color:var(--ink-on-accent,#FFFFFF);display:flex;align-items:center;justify-content:center}
+.fb-note .fb-ic svg{width:17px;height:17px}
+.fb-note .fb-txt{flex:1;min-width:0}
+.fb-note p{margin:0}
+.fb-note b{color:var(--ink,#0F181E);font-weight:600}
+.fb-note a{color:var(--accent-strong,#094F55);font-weight:600;font-family:var(--font-mono,"IBM Plex Mono",monospace);
+  font-size:13px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.fb-note a:hover{color:var(--accent,#0E6B73)}
+.fb-note .fb-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;
+  font:600 12.5px/1.2 var(--font-body,"IBM Plex Sans",system-ui,sans-serif);color:var(--accent-strong,#094F55);
+  background:var(--surface,#FFFFFF);border:1px solid var(--accent,#0E6B73);border-radius:var(--radius-sm,6px);cursor:pointer}
+.fb-note .fb-btn:hover{background:var(--accent,#0E6B73);color:var(--ink-on-accent,#FFFFFF)}
+.fb-note .fb-btn svg{width:14px;height:14px}
+.fb-note .fb-btn .chev{transition:transform .15s ease}
+.fb-note .fb-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fb-note .fb-cite{margin:12px 0 0 46px;padding:12px 14px;background:var(--surface,#FFFFFF);
+  border:1px solid var(--border,#D8E0E3);border-radius:var(--radius-sm,6px)}
+.fb-note .fb-cite[hidden]{display:none}
+.fb-note .fb-lab{font-family:var(--font-mono,"IBM Plex Mono",monospace);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-muted,#78888F);margin-bottom:6px}
+.fb-note .fb-ref{color:var(--ink,#0F181E);font-size:13.5px;line-height:1.6;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.fb-note .fb-ref .u{font-family:var(--font-mono,"IBM Plex Mono",monospace);font-size:12.5px}
+.fb-note .fb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.fb-note .fb-actions .fb-btn{margin-top:0}
+.fb-note .fb-ok{font-size:12.5px;color:var(--good,#22804B);font-weight:600}
+.fb-note .fb-hint{font-size:12px;color:var(--ink-muted,#78888F);margin-top:8px}
+@media (max-width:560px){.fb-note .fb-cite{margin-left:0}}
+</style>
+<script>
+(function(){
+  var U = ["yolanda.martin", "uv.es"];
+  var TXT = {
+    es: { msg: "<b>¿Has encontrado un error o tienes una sugerencia?</b> Tus comentarios ayudan a mejorar estos simuladores. Escríbeme a {m}",
+          cite: "Cómo citar", lab: "Cita recomendada (APA 7)", copy: "Copiar cita", ok: "¡Copiada!",
+          kind: "Simulador web", proj: "Proyecto de Innovación Docente PIEE4422073",
+          hint: "Al copiar se conserva la cursiva del título si pegas en un procesador de textos.", aria: "Sugerencias y cita" },
+    va: { msg: "<b>Has trobat un error o tens un suggeriment?</b> Els teus comentaris ajuden a millorar estos simuladors. Escriu-me a {m}",
+          cite: "Com citar", lab: "Cita recomanada (APA 7)", copy: "Copiar la cita", ok: "Copiada!",
+          kind: "Simulador web", proj: "Projecte d'Innovació Docent PIEE4422073",
+          hint: "En copiar es conserva la cursiva del títol si apegues en un processador de textos.", aria: "Suggeriments i cita" },
+    en: { msg: "<b>Found an error or have a suggestion?</b> Your feedback helps improve these simulators. Write to me at {m}",
+          cite: "How to cite", lab: "Recommended citation (APA 7)", copy: "Copy citation", ok: "Copied!",
+          kind: "Web simulator", proj: "Teaching Innovation Project PIEE4422073",
+          hint: "The italic title is kept when you paste into a word processor.", aria: "Feedback and citation" }
+  };
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+  var Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>';
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function lang(){
+    var b = document.querySelector('.langs button[aria-pressed="true"], #langSeg button[aria-pressed="true"]');
+    var l = b && b.getAttribute("data-lang");
+    if (l && TXT[l]) return l;
+    var h = (document.documentElement.getAttribute("lang") || "es").toLowerCase();
+    if (h.indexOf("ca") === 0 || h.indexOf("va") === 0) return "va";
+    if (h.indexOf("en") === 0) return "en";
+    return "es";
+  }
+  function workTitle(){
+    var h = document.getElementById("mastH1") || document.querySelector(".masthead h1, header h1, h1");
+    var s = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+    return s || window.FB_TITLE || document.title;
+  }
+  function citation(L){
+    var T = TXT[L], title = workTitle(), url = window.FB_URL || "";
+    var head = "Martín Biosca, Y. (2026). ";
+    var kind = (window.FB_KIND && window.FB_KIND[L]) || T.kind;
+    var tail = " [" + kind + "]. Universitat de València, " + T.proj + "." + (url ? " " + url : "");
+    return {
+      text: head + title + tail,
+      html: esc(head) + "<i>" + esc(title) + "</i>" + esc(tail).replace(esc(url), url ? '<span class="u">' + esc(url) + '</span>' : "")
+    };
+  }
+  function copyCite(c, done){
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = c.text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          "text/plain": new Blob([c.text], { type: "text/plain" }),
+          "text/html": new Blob(["<span>" + c.html.replace(/<span class="u">|<\/span>/g, "") + "</span>"], { type: "text/html" })
+        });
+        navigator.clipboard.write([item]).then(function(){ done(true); }, function(){
+          navigator.clipboard.writeText(c.text).then(function(){ done(true); }, fallback);
+        });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(c.text).then(function(){ done(true); }, fallback); return; }
+    } catch (e) {}
+    fallback();
+  }
+  var last = "", open = false, okTimer = null;
+  function render(){
+    var foot = document.getElementById("footer") || document.querySelector(".footer");
+    if (!foot || !foot.parentNode) return;
+    var el = document.getElementById("fbNote");
+    if (!el || el.nextElementSibling !== foot) {
+      if (el) el.remove();
+      el = document.createElement("aside");
+      el.id = "fbNote"; el.className = "fb-note"; last = "";
+      foot.parentNode.insertBefore(el, foot);
+      el.addEventListener("click", onClick);
+    }
+    var L = lang(), key = L + "|" + workTitle();
+    if (key === last) return;
+    last = key;
+    var T = TXT[L], mail = U.join("@");
+    var subj = "[" + (window.FB_SUBJECT || ("Simulador " + document.title)) + "] Sugerencias/dudas";
+    var a = '<a href="mailto:' + mail + '?subject=' + encodeURIComponent(subj) + '">' + mail + '</a>';
+    var c = citation(L);
+    el.setAttribute("aria-label", T.aria);
+    el.innerHTML =
+      '<div class="fb-row"><span class="fb-ic">' + ICON + '</span><div class="fb-txt"><p>' + T.msg.replace("{m}", a) + '</p>' +
+      '<button type="button" class="fb-btn" data-fb="toggle" aria-expanded="' + open + '" aria-controls="fbCite">' + Q + T.cite + CHEV + '</button></div></div>' +
+      '<div class="fb-cite" id="fbCite"' + (open ? "" : " hidden") + '><div class="fb-lab">' + T.lab + '</div>' +
+      '<p class="fb-ref">' + c.html + '</p>' +
+      '<div class="fb-actions"><button type="button" class="fb-btn" data-fb="copy">' + CP + T.copy + '</button><span class="fb-ok" aria-live="polite"></span></div>' +
+      '<p class="fb-hint">' + T.hint + '</p></div>';
+  }
+  function onClick(ev){
+    var b = ev.target.closest && ev.target.closest("[data-fb]"); if (!b) return;
+    var el = document.getElementById("fbNote");
+    if (b.getAttribute("data-fb") === "toggle") {
+      open = !open;
+      b.setAttribute("aria-expanded", String(open));
+      document.getElementById("fbCite").hidden = !open;
+    } else {
+      var L = lang(), ok = el.querySelector(".fb-ok");
+      copyCite(citation(L), function(success){
+        ok.textContent = success ? TXT[L].ok : "";
+        if (!success) { var r = document.createRange(); r.selectNodeContents(el.querySelector(".fb-ref")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+        clearTimeout(okTimer); okTimer = setTimeout(function(){ ok.textContent = ""; }, 2200);
+      });
+    }
+  }
+  var queued = false;
+  function schedule(){ if (queued) return; queued = true; setTimeout(function(){ queued = false; render(); }, 30); }
+  function start(){
+    render();
+    try { new MutationObserver(function(muts){
+            for (var i = 0; i < muts.length; i++) { var n = muts[i].target; if (!(n.closest && n.closest("#fbNote"))) { schedule(); return; } }
+          }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-pressed", "lang"] });
+          new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<!-- NOTA-SUGERENCIAS:END -->
+</body></html>

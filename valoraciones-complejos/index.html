@@ -1,0 +1,2291 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!-- CANDADO-EXAMEN:START -->
+<script>
+(function(){
+  // Yolanda: para bloquear el simulador cambia "activo" a true, o define "inicio"/"fin"
+  // (formato "2026-10-15T09:00:00+02:00") para que se bloquee/desbloquee solo en una franja horaria.
+  var LOCK = { activo: false, inicio: null, fin: null };
+  function estaBloqueado(){
+    if (LOCK.activo) return true;
+    if (LOCK.inicio && LOCK.fin) {
+      var ahora = new Date(), ini = new Date(LOCK.inicio), fin = new Date(LOCK.fin);
+      if (ahora >= ini && ahora <= fin) return true;
+    }
+    return false;
+  }
+  if (estaBloqueado()) {
+    document.addEventListener('DOMContentLoaded', function(){
+      document.body.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413;text-align:center;"><div style="max-width:420px;"><div style="font-size:40px;margin-bottom:12px;">&#128274;</div><h1 style="font-size:20px;margin:0 0 8px;">Simulador no disponible temporalmente</h1><p style="font-size:15px;color:#5a5850;margin:0;">Vuelve a intentarlo m&aacute;s tarde. Si tienes dudas, consulta con tu profesora.</p></div></div>';
+    });
+  }
+})();
+</script>
+<!-- CANDADO-EXAMEN:END -->
+
+<title>Valoraciones de formación de complejos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,500;100,600;100,700;112,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#EDF1F2;
+  --surface:#FFFFFF;
+  --surface-2:#F5F8F9;
+  --surface-3:#E7EDEF;
+  --ink:#0F181E;
+  --ink-secondary:#47565F;
+  --ink-muted:#78888F;
+  --ink-on-accent:#FFF7F9;
+  --border:#D8E0E3;
+  --border-strong:#BAC6CB;
+  --accent-2:#0E6B73;
+  --accent-2-soft:#D6E9EA;
+  --accent:#8C2346;
+  --accent-strong:#6A1934;
+  --accent-soft:#F3E0E6;
+  --deriv:#A9540A;
+  --series-b:#2a78d6;
+  --series-b-soft:#E1EBFB;
+  --s2:#eb6834;
+  --s3:#1baf7a;
+  --s4:#eda100;
+  --good:#22804B;
+  --good-soft:#DFF1E6;
+  --good-ink:#14512F;
+  --critical:#A83B27;
+  --critical-soft:#F6E4DC;
+  --critical-ink:#6E2814;
+  --focus-ring:#8C2346;
+  --shadow-sm:0 1px 2px rgba(15,24,30,.06), 0 8px 24px -18px rgba(15,24,30,.35);
+  --shadow-md:0 1px 2px rgba(15,24,30,.08), 0 14px 32px -16px rgba(15,24,30,.45);
+  --glass:#C9DBDE;
+  --glass-2:#E4EFF0;
+  --grid:rgba(15,24,30,.05);
+  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace;
+  --radius-sm:6px;
+  --radius-md:8px;
+  --radius-lg:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0C1216;
+    --surface:#141D23;
+    --surface-2:#1A252C;
+    --surface-3:#223038;
+    --ink:#E8EFF2;
+    --ink-secondary:#A2B1BA;
+    --ink-muted:#75858E;
+    --ink-on-accent:#2A0912;
+    --border:#25333B;
+    --border-strong:#3B4D57;
+    --accent-2:#4FC2C9;
+    --accent-2-soft:#17383B;
+    --accent:#E58AA6;
+    --accent-strong:#F4B3C7;
+    --accent-soft:#3B1A25;
+    --deriv:#E0A458;
+    --series-b:#3987e5;
+    --series-b-soft:#1B2C3C;
+    --s2:#d95926;
+    --s3:#199e70;
+    --s4:#c98500;
+    --good:#62CC93;
+    --good-soft:#17362A;
+    --good-ink:#B6EDCD;
+    --critical:#E0876A;
+    --critical-soft:#3B241B;
+    --critical-ink:#F4C5B0;
+    --focus-ring:#F4B3C7;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.8);
+    --shadow-md:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -16px rgba(0,0,0,.85);
+    --glass:#2C3F47;
+    --glass-2:#1E2A31;
+    --grid:rgba(232,239,242,.05);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0C1216;
+  --surface:#141D23;
+  --surface-2:#1A252C;
+  --surface-3:#223038;
+  --ink:#E8EFF2;
+  --ink-secondary:#A2B1BA;
+  --ink-muted:#75858E;
+  --ink-on-accent:#2A0912;
+  --border:#25333B;
+  --border-strong:#3B4D57;
+  --accent-2:#4FC2C9;
+  --accent-2-soft:#17383B;
+  --accent:#E58AA6;
+  --accent-strong:#F4B3C7;
+  --accent-soft:#3B1A25;
+  --deriv:#E0A458;
+  --series-b:#3987e5;
+  --series-b-soft:#1B2C3C;
+  --s2:#d95926;
+  --s3:#199e70;
+  --s4:#c98500;
+  --good:#62CC93;
+  --good-soft:#17362A;
+  --good-ink:#B6EDCD;
+  --critical:#E0876A;
+  --critical-soft:#3B241B;
+  --critical-ink:#F4C5B0;
+  --focus-ring:#F4B3C7;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.8);
+  --shadow-md:0 1px 2px rgba(0,0,0,.45), 0 16px 36px -16px rgba(0,0,0,.85);
+  --glass:#2C3F47;
+  --glass-2:#1E2A31;
+  --grid:rgba(232,239,242,.05);
+}
+
+*{box-sizing:border-box}
+body{
+  /* papel milimetrado de cuaderno de laboratorio */
+  background-color:var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:27px 27px;
+  background-position:-1px -1px;
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  padding-inline:max(16px, env(safe-area-inset-left));
+}
+h1,h2,h3{margin:0;text-wrap:balance}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+.app{max-width:1280px;margin:0 auto;padding:22px 20px 56px;display:grid;gap:18px}
+
+/* ── cabecera (masthead PIEE4422073) ───────────────────────────── */
+.masthead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-end;justify-content:space-between;
+  padding-bottom:20px;margin-bottom:2px;border-bottom:1px solid var(--border)}
+.masthead .titles{max-width:62ch}
+.eyebrow{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-2);font-weight:500;margin-bottom:6px;display:block}
+.masthead h1{font-family:var(--font-display);font-variation-settings:"wdth" 112;
+  font-weight:700;font-size:clamp(26px,3.8vw,38px);line-height:1.04;letter-spacing:-.015em}
+.masthead p{margin:8px 0 0;color:var(--ink-secondary);font-size:14.5px;max-width:58ch}
+.masthead-actions{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0}
+.seg.langs button{padding:7px 11px;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.04em}
+.cond{font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);text-align:right;line-height:1.7}
+.cond b{color:var(--ink-secondary);font-weight:500}
+
+/* ── escala de pH (indicador universal) ──── */
+.phbar{display:flex;align-items:center;gap:18px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:11px 18px 9px}
+.phbar-k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-secondary);line-height:1.75;flex:none}
+.phbar-k em{display:block;font-style:normal;color:var(--ink-muted);letter-spacing:.1em}
+.phbar-track{position:relative;flex:1;min-width:120px}
+.phbar-grad{height:17px;border-radius:3px;margin-top:23px;
+  background:linear-gradient(90deg,
+    #D92B2B 0%, #E8481F 14.3%, #EE8419 28.6%, #F0BC17 35.7%,
+    #C4CE24 42.9%, #3EA847 50%, #22A38B 57.1%, #1D82B4 64.3%,
+    #2A5DA6 71.4%, #3B4A9C 78.6%, #563A94 85.7%, #6A2F8A 100%)}
+.phbar-int{position:absolute;top:20px;height:23px;border:1.5px solid var(--accent-2);border-radius:4px;
+  box-shadow:0 0 0 1.5px var(--surface);pointer-events:none;z-index:1}
+.phbar-notch{position:absolute;top:23px;width:2px;height:17px;background:var(--surface);opacity:.9;z-index:1}
+.phbar-mark{position:absolute;left:0;top:0;transform:translateX(-50%);z-index:3;
+  display:grid;justify-items:center;pointer-events:none;transition:left .18s ease-out}
+.phbar-mark b{font-family:var(--font-mono);font-size:10.5px;font-weight:600;
+  background:var(--ink);color:var(--bg);padding:2px 6px;border-radius:4px;white-space:nowrap;
+  font-variant-numeric:tabular-nums}
+.phbar-mark::after{content:"";width:3px;height:22px;background:var(--ink);border-radius:0 0 2px 2px;
+  box-shadow:0 0 0 1.5px var(--surface)}
+.phbar-ticks{position:relative;height:13px;margin-top:3px}
+.phbar-ticks span{position:absolute;transform:translateX(-50%);font-family:var(--font-mono);
+  font-size:9.5px;color:var(--ink-muted)}
+@media (max-width:640px){ .phbar-k{display:none} }
+@media (prefers-reduced-motion:reduce){ .phbar-mark{transition:none} }
+
+/* ── banco de trabajo ───────────────────── */
+.bench{display:grid;grid-template-columns:294px minmax(0,1fr) 196px;gap:18px;align-items:start}
+.col-mid{display:grid;gap:14px;min-width:0}
+@media (max-width:1120px){ .bench{grid-template-columns:280px minmax(0,1fr)} .rig{grid-column:1/-1;display:grid;grid-template-columns:170px 1fr;gap:18px} }
+@media (max-width:760px){ .bench{grid-template-columns:1fr} .rig{grid-template-columns:150px 1fr} }
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 14px;border-bottom:1px solid var(--border)}
+.panel-t{font-family:var(--font-display);font-variation-settings:"wdth" 100;font-weight:600;
+  font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-secondary)}
+.panel-b{padding:14px}
+
+/* controles */
+.grp{display:grid;gap:9px}
+.grp + .grp{margin-top:16px;padding-top:16px;border-top:1px dashed var(--border)}
+.grp-t{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--ink-muted)}
+label.f{display:grid;gap:4px}
+label.f > span{font-size:12px;color:var(--ink-secondary)}
+select,input[type=number],input[type=text]{
+  width:100%;padding:7px 9px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);
+  background:var(--surface-2);color:var(--ink);font-size:13px;
+  font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+select{font-family:var(--font-body);cursor:pointer}
+input:focus-visible,select:focus-visible,button:focus-visible,.tab:focus-visible{
+  outline:2px solid var(--accent-2);outline-offset:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.unit{position:relative}
+.unit .u{position:absolute;right:9px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);pointer-events:none}
+.unit input{padding-right:34px}
+
+.seg{display:flex;border:1px solid var(--border-strong);border-radius:var(--radius-sm);overflow:hidden}
+.seg button{flex:1;border:0;background:var(--surface-2);color:var(--ink-secondary);padding:7px 4px;
+  font:inherit;font-size:12px;cursor:pointer}
+.seg button + button{border-left:1px solid var(--border-strong)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--ink-on-accent);font-weight:600}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+
+/* constantes de acidez del analito */
+.consts{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;
+  font-family:var(--font-mono)}
+.consts .c{background:var(--surface-2);padding:6px 9px;display:grid;gap:1px;min-width:0}
+.consts .wide{grid-column:1/-1}
+.consts .wide .lbl{overflow:hidden;text-overflow:ellipsis}
+.consts .comp .lbl{color:var(--accent);font-weight:500}
+.consts .lbl{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
+.consts b{font-size:14px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+.consts .ka{font-size:9.5px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.chk{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink-secondary);cursor:pointer}
+.chk input{accent-color:var(--accent);width:15px;height:15px}
+
+/* gráfico */
+.chartwrap{position:relative;padding:10px 10px 4px}
+canvas{display:block;width:100%}
+#cMain{height:334px}
+#cSec{height:176px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);padding:7px 9px;font-family:var(--font-mono);font-size:11.5px;
+  box-shadow:var(--shadow-sm);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;line-height:1.55}
+.tip b{color:var(--accent)}
+.tip.on{opacity:1}
+
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:9px 14px 12px;border-top:1px solid var(--border)}
+.lg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-secondary)}
+.lg i{width:18px;height:0;border-top-width:2.5px;border-top-style:solid;display:inline-block;flex:none}
+.lg i.rombo{width:9px;height:9px;border:0;background:var(--accent-2);transform:rotate(45deg);margin:0 4px}
+
+/* mando de volumen */
+.drive{display:grid;gap:9px;padding:12px 14px;border-top:1px solid var(--border);background:var(--surface-2);
+  border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+input[type=range]{width:100%;accent-color:var(--accent);height:22px}
+.drive-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+button.b{border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);
+  border-radius:var(--radius-sm);padding:6px 10px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+button.b:hover{border-color:var(--accent);color:var(--accent)}
+button.b.primary{background:var(--accent);border-color:var(--accent);color:var(--ink-on-accent);font-weight:600;min-width:92px}
+button.b.primary:hover{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--ink-on-accent);filter:none}
+.spacer{flex:1}
+
+/* montaje + lecturas */
+.rig{display:grid;gap:14px}
+.apparatus{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:10px 6px 6px;box-shadow:var(--shadow-sm)}
+.apparatus svg{display:block;width:100%;height:auto}
+
+.readout{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);overflow:hidden}
+.ph{padding:13px 14px 11px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.ph .k{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink-muted)}
+.ph .v{font-family:var(--font-mono);font-size:38px;font-weight:600;line-height:1.05;
+  letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+dl.rd{margin:0;display:grid}
+dl.rd > div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:7px 14px;border-bottom:1px solid var(--border)}
+dl.rd > div:last-child{border-bottom:0}
+dl.rd dt{font-size:11.5px;color:var(--ink-muted);margin:0}
+dl.rd dd{margin:0;font-family:var(--font-mono);font-size:12.5px;font-weight:500;
+  color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.stage{display:flex;align-items:center;gap:7px;padding:9px 14px;font-size:11.5px;
+  border-bottom:1px solid var(--border);color:var(--ink-secondary)}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ink-muted)}
+.dot.eq{background:var(--accent-2)}
+.dot.after{background:var(--series-b)}
+
+/* tira de puntos de equivalencia */
+.strip{display:flex;flex-wrap:wrap;gap:0;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.cell{flex:1 1 150px;padding:11px 15px;border-right:1px solid var(--border);min-width:0}
+.cell:last-child{border-right:0}
+.cell .k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--ink-muted);display:block}
+.cell .v{font-family:var(--font-mono);font-size:17px;font-weight:600;
+  color:var(--ink);font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.cell .n{font-size:11px;color:var(--ink-muted);display:block;margin-top:1px}
+.cell.mark{box-shadow:inset 3px 0 0 var(--accent-2)}
+.cell .v.warnv{color:var(--deriv)}
+
+/* tabs */
+.tabs{display:flex;gap:2px}
+.tab{border:0;background:transparent;color:var(--ink-muted);font:inherit;font-size:12px;
+  padding:6px 11px;border-radius:var(--radius-sm);cursor:pointer}
+.tab[aria-selected=true]{background:var(--surface-3);color:var(--ink);font-weight:600}
+.tabpane[hidden]{display:none}
+
+table.dt{width:100%;border-collapse:collapse;font-family:var(--font-mono);
+  font-size:12px;font-variant-numeric:tabular-nums}
+table.dt th{position:sticky;top:0;background:var(--surface);text-align:right;
+  font-weight:500;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-muted);
+  padding:7px 12px;border-bottom:1px solid var(--border-strong);z-index:1}
+table.dt th:first-child,table.dt td:first-child{text-align:left}
+table.dt td{padding:5px 12px;text-align:right;border-bottom:1px solid var(--border);color:var(--ink-secondary)}
+table.dt tr.hl td{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.scroll{max-height:280px;overflow:auto}
+.note{font-size:11.5px;color:var(--ink-muted);padding:2px 14px 12px;line-height:1.55;margin:0}
+.note code{font-family:var(--font-mono);background:var(--surface-2);
+  padding:1px 4px;border-radius:3px;color:var(--ink-secondary)}
+
+.methodnote{font-size:11.5px;color:var(--ink-muted);line-height:1.65;border-top:1px solid var(--border);padding-top:12px}
+.methodnote b{color:var(--ink-secondary);font-weight:500}
+
+/* ── pie de página (PIEE4422073, texto fijo) ───────────────────── */
+.footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);color:var(--ink-muted);
+  font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@keyframes caer{0%{transform:translateY(0);opacity:0}
+  12%{opacity:1}85%{opacity:1}100%{transform:translateY(58px);opacity:0}}
+.gota{opacity:0}
+.gota.on{animation:caer .62s linear infinite}
+.gota.once{animation:caer .5s ease-in 1}
+@media (prefers-reduced-motion:reduce){
+  .gota.on{animation:none;opacity:.8}
+  .gota.once{animation:none;opacity:.8}
+}
+
+/* ── ajustes propios del simulador de complejos ───────────────────── */
+.eyebrow{color:var(--accent)}
+.phbar-grad{background:var(--surface-3)}
+.phbar-band{position:absolute;top:23px;height:17px;border-radius:2px;pointer-events:none}
+.phbar-band.n2{top:31px;height:9px;opacity:.75}
+.cond a{color:var(--accent-strong)}
+.consts .c.k2 .lbl{color:var(--s3)}
+.consts .warnb{color:var(--deriv)}
+.seg.mini button{padding:5px 10px;font-size:11.5px;flex:none}
+.seg.mini{flex:none}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--accent-strong);
+  text-decoration:none;border:1px dashed var(--border-strong);border-radius:var(--radius-sm);padding:6px 9px;
+  background:var(--surface-2)}
+.linkbtn:hover{border-color:var(--accent);color:var(--accent)}
+.hint{font-size:11.5px;color:var(--ink-muted);line-height:1.5;margin:0}
+.hint b{color:var(--ink-secondary);font-weight:500}
+
+/* pestaña de constantes condicionales */
+.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;padding:14px}
+.kcard{border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;background:var(--surface)}
+.kcard h4{margin:0;font-family:var(--font-display);font-variation-settings:"wdth" 100;font-weight:600;font-size:13px;
+  padding:8px 12px;background:var(--accent-soft);color:var(--accent-strong)}
+.kcard.n2 h4{background:color-mix(in srgb, var(--s3) 18%, var(--surface));color:var(--ink)}
+.kcard.ind h4{background:var(--accent-2-soft);color:var(--ink)}
+table.kt{width:100%;border-collapse:collapse;font-family:var(--font-mono);font-size:12.5px;font-variant-numeric:tabular-nums}
+table.kt td{padding:5px 12px;border-bottom:1px solid var(--border);color:var(--ink-secondary)}
+table.kt td:last-child{text-align:right;color:var(--ink)}
+table.kt tr.tot td{font-weight:600;color:var(--ink);background:var(--surface-2);border-bottom:0}
+table.kt .sm{font-size:10.5px;color:var(--ink-muted)}
+.diag{padding:6px 12px 10px}
+.diag svg{display:block;width:100%;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 12px 12px;align-items:center;font-size:12px;color:var(--ink-secondary)}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.chip i{width:16px;height:16px;border-radius:4px;border:1px solid var(--border-strong);display:inline-block}
+
+/* pestaña de error: pasos */
+.steps{display:grid;gap:10px;padding:14px}
+.stp{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start}
+.stp .nn{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--ink-on-accent);
+  font-family:var(--font-mono);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.stp .tt{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.stp .xx{font-size:12.5px;color:var(--ink-secondary);line-height:1.55}
+.fx{font-family:var(--font-mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--border);
+  border-left:3px solid var(--series-b);border-radius:var(--radius-sm);padding:7px 10px;margin:5px 0;overflow-x:auto;white-space:nowrap;color:var(--ink)}
+.fx b{color:var(--accent-strong)}
+.cmp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:4px}
+.cmpc{border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;background:var(--surface-2)}
+.cmpc.ex{border-left:4px solid var(--series-b)}
+.cmpc.ap{border-left:4px solid var(--accent)}
+.cmpc .k{font-size:11px;color:var(--ink-muted);display:block}
+.cmpc .v{font-family:var(--font-mono);font-size:15px;font-weight:600;color:var(--ink)}
+.crit{display:grid;gap:6px;padding:0 14px 14px}
+.mk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;padding:7px 10px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);border-left-width:4px;line-height:1.45}
+.mk .ic{font-weight:700;flex:none;width:16px;text-align:center}
+.mk.ok{background:var(--good-soft);border-color:var(--good);color:var(--good-ink)}
+.mk.bad{background:var(--critical-soft);border-color:var(--critical);color:var(--critical-ink)}
+.mk.warn{background:#FFF8E7;border-color:#B8860B;color:#7A5A09}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .mk.warn{background:#2A2210;color:#F0D080;border-color:#D4A017} }
+:root[data-theme="dark"] .mk.warn{background:#2A2210;color:#F0D080;border-color:#D4A017}
+.cell .v.badv{color:var(--critical)}
+.cell .v.okv{color:var(--good)}
+.srcnote{font-size:11px;color:var(--ink-muted);padding:0 14px 12px;margin:0;line-height:1.5}
+@media (max-width:760px){ .bench{grid-template-columns:minmax(0,1fr)} }
+.stp > div{min-width:0}
+.panel-h{flex-wrap:wrap}
+.cmpc{min-width:0}
+#consts{grid-template-columns:1fr 1fr}
+.consts .lbl sub, .cell .k sub{text-transform:none}
+
+
+/* ── cabecera con fondo de color (diseño común de los simuladores de valoraciones) ── */
+:root{--hero-a:#6A1934;--hero-b:#A3305A}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--hero-a:#3A0F1F;--hero-b:#6A1D3A} }
+:root[data-theme="dark"]{--hero-a:#3A0F1F;--hero-b:#6A1D3A}
+.masthead{position:relative;overflow:hidden;border-radius:var(--radius-lg);padding:26px 26px 24px;color:#FFF8F5;
+  background:linear-gradient(120deg,var(--hero-a),var(--hero-b));box-shadow:var(--shadow-md);border-bottom:0;margin-bottom:0}
+.masthead::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104' fill='none' stroke='%23fff' stroke-width='1.4'%3E%3Cpath d='M30 4l26 15v30L30 64 4 49V19z'/%3E%3Cpath d='M86 56l26 15v30l-26 15-26-15V71z' transform='translate(0 -42)'/%3E%3Ccircle cx='30' cy='4' r='3.5' fill='%23fff'/%3E%3Ccircle cx='56' cy='49' r='3.5' fill='%23fff'/%3E%3Ccircle cx='112' cy='29' r='3.5' fill='%23fff'/%3E%3C/svg%3E");
+  background-size:120px 104px}
+.masthead > *{position:relative}
+.masthead .eyebrow{color:rgba(255,255,255,.8)}
+.masthead p{color:rgba(255,255,255,.9)}
+.masthead .cond{color:rgba(255,255,255,.78)}
+.masthead .cond b,.masthead .cond a{color:#FFF8F5}
+.masthead .seg.langs{border-color:rgba(255,255,255,.45)}
+.masthead .seg.langs button{background:transparent;color:#FFF8F5}
+.masthead .seg.langs button + button{border-left-color:rgba(255,255,255,.45)}
+.masthead .seg.langs button[aria-pressed=true]{background:#FFF8F5;color:var(--hero-a);font-weight:600}
+.masthead button:focus-visible{outline-color:#FFF8F5}
+@media (max-width:520px){ .masthead{padding:20px 18px} }
+</style>
+<div class="app">
+
+  <header class="masthead">
+    <div class="titles">
+      <span class="eyebrow" id="eyebrow" data-i18n="eyebrow">Química Analítica I · Grado en Química</span>
+      <h1 id="mastH1" data-i18n="h1">Valoraciones de formación de complejos</h1>
+      <p id="mastSub" data-i18n="sub"></p>
+    </div>
+    <div class="masthead-actions">
+      <div class="seg langs" role="group" id="langSeg" data-i18n-aria="ariaLang" aria-label="Idioma">
+        <button type="button" data-lang="es" title="Español" aria-pressed="true">ES</button>
+        <button type="button" data-lang="va" title="Valencià" aria-pressed="false">VA</button>
+        <button type="button" data-lang="en" title="English" aria-pressed="false">EN</button>
+      </div>
+      <div class="cond mono" data-i18n-html="cond"></div>
+    </div>
+  </header>
+
+  <!-- ══ ESCALA DE pM′ ══ -->
+  <div class="phbar">
+    <span class="phbar-k" id="pmbar-k"></span>
+    <div class="phbar-track">
+      <div class="phbar-grad"></div>
+      <div id="ph-overlay"></div>
+      <div class="phbar-mark" id="phmark"><b id="phmark-v">pM′</b></div>
+      <div class="phbar-ticks" id="phticks"></div>
+    </div>
+  </div>
+
+  <div class="bench">
+
+    <!-- ══ CONTROLES ══ -->
+    <section class="panel" data-i18n-aria="ariaSetup" aria-label="Condiciones del ensayo">
+      <div class="panel-h"><span class="panel-t" data-i18n="setup">Montaje</span></div>
+      <div class="panel-b">
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpCasos">Casos de ejemplo</div>
+          <select id="sel-caso"></select>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpAnalito">Analito · en el matraz</div>
+          <div class="row2">
+            <label class="f"><span data-i18n="fMetal">Ion metálico</span>
+              <select id="sel-m"></select></label>
+            <label class="f"><span id="lbl-cm" data-i18n="fConc">Concentración</span>
+              <span class="unit"><input type="number" id="CM" step="any" value="0.01"><i class="u">M</i></span></label>
+          </div>
+          <label class="chk"><input type="checkbox" id="ck-mix"> <span data-i18n="ckMix">Mezcla con un segundo ion metálico</span></label>
+          <div class="row2" id="mix-box" hidden>
+            <label class="f"><span data-i18n="fMetal2">Segundo ion</span>
+              <select id="sel-n"></select></label>
+            <label class="f"><span data-i18n="fConc2">Conc. ion 2</span>
+              <span class="unit"><input type="number" id="CN" step="any" value="0.01"><i class="u">M</i></span></label>
+          </div>
+          <label class="chk" id="indiv-box" hidden><input type="checkbox" id="ck-indiv"> <span data-i18n="ckIndiv">Superponer la curva de cada metal valorado solo</span></label>
+          <label class="f"><span data-i18n="fAlic">Alícuota</span>
+            <span class="unit"><input type="number" id="V0" step="1" min="1" max="500" value="25"><i class="u">mL</i></span></label>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpMedio">Medio de reacción</div>
+          <div class="row2">
+            <label class="f"><span>pH</span>
+              <input type="number" id="pH" step="0.1" min="0" max="14" value="10"></label>
+            <label class="f"><span data-i18n="fTampon">Tampón</span>
+              <select id="sel-lig"></select></label>
+          </div>
+          <label class="f" id="ct-box"><span data-i18n="fCT">Concentración total del tampón</span>
+            <span class="unit"><input type="number" id="CT" step="any" value="0.2"><i class="u">M</i></span></label>
+          <div class="row2">
+            <label class="f"><span data-i18n="fAux">Otra especie con reacción lateral</span>
+              <select id="sel-x"></select></label>
+            <label class="f" id="cx-box"><span data-i18n="fCx">Conc. total</span>
+              <span class="unit"><input type="number" id="CX" step="any" value="0.1"><i class="u">M</i></span></label>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpValorante">Valorante · en la bureta</div>
+          <div class="row2">
+            <label class="f"><span data-i18n="fEDTA">EDTA</span>
+              <span class="unit"><input type="number" id="CY" step="any" value="0.01"><i class="u">M</i></span></label>
+            <label class="f"><span data-i18n="fEscala">Escala eje V</span>
+              <span class="unit"><input type="number" id="Vmax" step="any" value="50"><i class="u">mL</i></span></label>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpIndicador">Indicador metalocrómico</div>
+          <select id="sel-ind" data-i18n-aria="grpIndicador"></select>
+          <label class="chk"><input type="checkbox" id="ck-band" checked> <span data-i18n="ckBand">Mostrar intervalo de viraje</span></label>
+        </div>
+
+        <div class="grp">
+          <div class="grp-t" data-i18n="grpK">Constantes condicionales</div>
+          <div class="consts" id="consts"></div>
+          <a class="linkbtn" id="kp-link" target="_blank" rel="noopener" data-i18n="kLink">Cómo se calcula K′ paso a paso ↗</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ GRÁFICO + ANÁLISIS ══ -->
+    <div class="col-mid">
+    <section class="panel" data-i18n-aria="curvaTitulo" aria-label="Curva de valoración">
+      <div class="panel-h">
+        <div style="display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap">
+          <span class="panel-t" id="curve-title" data-i18n="curvaTitulo">Curva de valoración</span>
+          <span class="mono" id="curve-sub" style="font-size:11px;color:var(--ink-muted)"></span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+          <div class="seg mini" role="group" id="seg-y" data-i18n-aria="ariaEje" aria-label="Variable del eje vertical">
+            <button type="button" data-y="M" aria-pressed="true">pM′</button>
+            <button type="button" data-y="Y" aria-pressed="false">pY′</button>
+            <button type="button" data-y="B" aria-pressed="false" data-i18n="ambas">Ambas</button>
+          </div>
+          <button class="b" id="copiarCurva" style="font-size:11px;padding:4px 9px">Copiar gráfico</button>
+        </div>
+      </div>
+      <div class="chartwrap">
+        <canvas id="cMain" role="img" data-i18n-aria="ariaCurva" aria-label="Curva de valoración"></canvas>
+        <div class="tip mono" id="tip"></div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="drive">
+        <input type="range" id="rng" min="0" max="50" step="0.01" value="0" data-i18n-aria="ariaRng" aria-label="Volumen de valorante añadido">
+        <div class="drive-row">
+          <button class="b primary" id="play">▶ Valorar</button>
+          <button class="b" id="drop" data-i18n="btnGota" data-i18n-title="btnGotaT" title="Una gota ≈ 0,05 mL">+ gota</button>
+          <button class="b" id="m1">− 1 mL</button>
+          <button class="b" id="p1">+ 1 mL</button>
+          <span class="spacer"></span>
+          <button class="b" id="toEq" data-i18n="btnEq">Ir al P. E.</button>
+          <button class="b" id="toEnd" data-i18n="btnEnd">Ir al P. F.</button>
+          <button class="b" id="reset" data-i18n="btnReset">Reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h">
+        <div class="tabs" role="tablist">
+          <button class="tab" role="tab" id="tb-err" data-i18n="tabErr" aria-selected="true" aria-controls="pn-err">Error de valoración</button>
+          <button class="tab" role="tab" id="tb-k" data-i18n="tabK" aria-selected="false" aria-controls="pn-k">Constantes e indicador</button>
+          <button class="tab" role="tab" id="tb-tab" data-i18n="tabTab" aria-selected="false" aria-controls="pn-tab">Tabla</button>
+        </div>
+        <button class="b" id="copiar" style="font-size:11px;padding:4px 9px">Copiar tabla</button>
+      </div>
+      <div class="tabpane" id="pn-err" role="tabpanel" aria-labelledby="tb-err"></div>
+      <div class="tabpane" id="pn-k" role="tabpanel" aria-labelledby="tb-k" hidden></div>
+      <div class="tabpane" id="pn-tab" role="tabpanel" aria-labelledby="tb-tab" hidden>
+        <div class="scroll"><table class="dt" id="tabla"><thead></thead><tbody></tbody></table></div>
+      </div>
+    </section>
+    </div>
+
+    <!-- ══ MONTAJE + LECTURAS ══ -->
+    <div class="rig">
+      <div class="apparatus">
+        <svg viewBox="0 0 140 432" id="rigsvg" aria-hidden="true">
+          <defs>
+            <clipPath id="clipMatraz">
+              <path d="M60 352 L60 372 L31 415 Q28 422 35 422 L105 422 Q112 422 109 415 L80 372 L80 352 Z"/>
+            </clipPath>
+            <clipPath id="clipBureta"><rect x="54" y="16" width="32" height="278" rx="2"/></clipPath>
+          </defs>
+          <rect x="4" y="8" width="9" height="416" fill="var(--border-strong)" opacity=".55"/>
+          <rect x="10" y="150" width="42" height="9" rx="3" fill="var(--border-strong)" opacity=".8"/>
+          <rect x="52" y="14" width="36" height="282" rx="4" fill="var(--glass-2)" stroke="var(--glass)" stroke-width="1.5"/>
+          <rect id="bur-liq" x="54" y="16" width="32" height="0" fill="var(--glass)" opacity=".9" clip-path="url(#clipBureta)"/>
+          <ellipse id="menisco" cx="70" cy="16" rx="16" ry="2.6" fill="var(--border-strong)" opacity=".8" clip-path="url(#clipBureta)"/>
+          <rect x="57" y="20" width="5" height="268" rx="2.5" fill="#ffffff" opacity=".3"/>
+          <g id="bur-ticks" stroke="var(--ink-muted)" stroke-width="1" opacity=".65"></g>
+          <text x="90" y="12" font-family="IBM Plex Mono, monospace" font-size="8" fill="var(--ink-muted)" text-anchor="end">mL</text>
+          <path d="M64 296 L76 296 L74 306 L66 306 Z" fill="var(--glass)"/>
+          <circle cx="70" cy="311" r="8.5" fill="var(--glass-2)" stroke="var(--glass)" stroke-width="1.5"/>
+          <rect id="llave" x="60" y="309" width="20" height="4.5" rx="2" fill="var(--accent)"/>
+          <path d="M66 319 L74 319 L72 338 L68 338 Z" fill="var(--glass-2)" stroke="var(--glass)" stroke-width="1.2"/>
+          <ellipse id="gota" class="gota" cx="70" cy="344" rx="3.2" ry="4.4" fill="var(--border-strong)" opacity="0"/>
+          <g clip-path="url(#clipMatraz)">
+            <rect x="20" y="340" width="100" height="84" fill="var(--glass-2)"/>
+            <rect id="mat-liq" x="20" y="392" width="100" height="32" fill="rgba(255,255,255,.05)"/>
+          </g>
+          <path d="M60 352 L60 372 L31 415 Q28 422 35 422 L105 422 Q112 422 109 415 L80 372 L80 352 Z"
+                fill="none" stroke="var(--glass)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M65 358 L65 372 L47 399" fill="none" stroke="#ffffff" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round" opacity=".3"/>
+          <rect x="58" y="349" width="24" height="4" rx="2" fill="var(--glass)"/>
+        </svg>
+      </div>
+
+      <div class="readout">
+        <div class="ph">
+          <span class="k" id="rd-pmk">pM′</span>
+          <div class="v" id="rd-pm">—</div>
+        </div>
+        <div class="stage"><span class="dot" id="rd-dot"></span><span id="rd-stage"></span></div>
+        <dl class="rd">
+          <div><dt data-i18n="rdV">V añadido</dt><dd id="rd-v">—</dd></div>
+          <div><dt data-i18n="rdF">Fracción f</dt><dd id="rd-f">—</dd></div>
+          <div id="rd-pn-row"><dt id="rd-pnk">pN′</dt><dd id="rd-pn">—</dd></div>
+          <div><dt>pY′</dt><dd id="rd-py">—</dd></div>
+          <div><dt data-i18n="rdMIn">Indicador como MIn</dt><dd id="rd-min">—</dd></div>
+          <div><dt data-i18n="rdColor">Color</dt><dd style="display:flex;align-items:center;gap:7px;justify-content:flex-end">
+            <span id="rd-colname" style="font-size:11px;color:var(--ink-secondary)"></span>
+            <span id="rd-swatch" style="width:20px;height:20px;border-radius:4px;border:1px solid var(--border-strong);display:inline-block;flex:none"></span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="strip" id="strip"></div>
+
+  <p class="methodnote" data-i18n-html="foot"></p>
+
+  <footer class="footer" id="footer"><span data-i18n-html="footer1"></span></footer>
+</div>
+
+<script>
+"use strict";
+/* ════════ DATOS ════════
+   Constantes M–EDTA, hidrólisis y ligandos: mismas tablas y mismo motor que el
+   simulador «Constante condicional M–EDTA» (Ba²⁺ y Bi³⁺ añadidos desde la tabla de constantes). */
+const EDTA_PKA = [1.9, 2.5, 6.3, 11.0];
+const LIGS = {
+  nh3: { pKa: 9.245, name: "NH₄⁺/NH₃", free: "NH₃" },
+  ac:  { pKa: 4.757, name: "HAc/Ac⁻",  free: "Ac⁻" }
+};
+// hyd.kind "beta": log βn(OH) acumuladas (null = sin dato); "kh": log K de hidrólisis sucesivas
+const METALS = {
+  Mg:  { sym: "Mg", z: 2, logK: 8.7,  KH: 3.9, hyd: { kind: "kh", v: [-12.2] }, nh3: [0.23, 0.08, -0.36, -1.1], ac: [0.5] },
+  Ca:  { sym: "Ca", z: 2, logK: 10.7, KH: 3.1, hyd: { kind: "kh", v: [-12.7] }, nh3: [-0.2, -0.8, -1.6, -2.7], ac: [0.5] },
+  Ba:  { sym: "Ba", z: 2, logK: 7.8,  KH: 4.6, hyd: { kind: "kh", v: [-13.2] }, nh3: null, ac: [0.4] },
+  Mn:  { sym: "Mn", z: 2, logK: 14.0, KH: 3.1, hyd: { kind: "kh", v: [-10.6] }, nh3: [0.8, 1.3], ac: [0.5, 1.4] },
+  Co:  { sym: "Co", z: 2, logK: 16.3, KH: 3.1, hyd: { kind: "kh", v: [-11.2] }, nh3: [2.05, 3.62, 4.61, 5.31, 5.43, 4.75], ac: [1.1, 1.5] },
+  Zn:  { sym: "Zn", z: 2, logK: 16.5, KH: 3.0, hyd: { kind: "beta", v: [5.0, 8.3, 13.7, 18.0] }, nh3: [2.27, 4.61, 7.01, 9.06], ac: [1.3, 2.1] },
+  Cd:  { sym: "Cd", z: 2, logK: 16.5, KH: 2.9, hyd: { kind: "kh", v: [-7.6] }, nh3: [2.60, 4.65, 6.04, 6.92, 6.6, 4.9], ac: [1.0, 1.9, 1.8, 1.3] },
+  Pb:  { sym: "Pb", z: 2, logK: 18.0, KH: 2.8, hyd: { kind: "kh", v: [-7.8, -8.9, -11] }, nh3: null, ac: [1.9, 3.3] },
+  Ni:  { sym: "Ni", z: 2, logK: 18.6, KH: 3.2, hyd: { kind: "kh", v: [-9.3] }, nh3: [2.75, 4.95, 6.64, 7.79, 8.50, 8.49], ac: [0.7, 1.25] },
+  Cu:  { sym: "Cu", z: 2, logK: 18.8, KH: 3.0, KOH: 2.5, hyd: { kind: "kh", v: [-7.3] }, nh3: [4.13, 7.61, 10.48, 12.59], ac: [1.7, 2.7, 3.1, 2.9] },
+  Al:  { sym: "Al", z: 3, logK: 16.1, KH: 2.5, KOH: 8.1, hyd: { kind: "beta", v: [9.0, 18.7, 27.0, 33.0] }, nh3: null, ac: null },
+  Fe3: { sym: "Fe", z: 3, logK: 25.1, KH: 1.4, KOH: 6.5, hyd: { kind: "kh", v: [-2.3, -3.4] }, nh3: null, ac: [3.4, 6.1, 8.7] },
+  Bi:  { sym: "Bi", z: 3, logK: 22.8, hyd: { kind: "beta", v: [12.0, 22.6, null, 28.6] }, nh3: null, ac: null }
+};
+const METAL_ORDER = ["Mg", "Ca", "Ba", "Mn", "Co", "Zn", "Cd", "Pb", "Ni", "Cu", "Al", "Fe3", "Bi"];
+
+const XLIGS = {
+  f:    { free: "F⁻" }, cn: { free: "CN⁻" }, scn: { free: "SCN⁻" }, i: { free: "I⁻" },
+  cl:   { free: "Cl⁻" }, tart: { free: "Tar²⁻" }, phen: { free: "phen" },
+  br: { free: "Br⁻" },
+  so4: { free: "SO₄²⁻" },
+  s2o3: { free: "S₂O₃²⁻" },
+  hpo4: { free: "HPO₄²⁻" },
+  p2o7: { free: "P₂O₇⁴⁻" },
+  ox: { free: "Ox²⁻" },
+  cit: { free: "Cit⁴⁻" },
+  sal: { free: "Sal²⁻" },
+  ssal: { free: "SSal³⁻" },
+  acac: { free: "acac⁻" },
+  en: { free: "en" },
+  tea: { free: "TEA" },
+  bipy: { free: "bipy" },
+  tu: { free: "tu" },
+  nh3x: { free: "NH₃" },
+  acx: { free: "Ac⁻" }
+};
+const XDATA = {
+  Mg:  { f: [1.3], tart: [1.2], phen: [1.5] },
+  Ca:  { tart: [1.7] },
+  Ba:  { tart: [1.5] },
+  Mn:  { scn: [1.2], cl: [0.6, 0.8, 0.4], phen: [4.1, 7.2, 10.4] },
+  Co:  { scn: [1.0], tart: [2.1], phen: [7.0, 13.7, 20.1] },
+  Zn:  { f: [0.7], cn: [null, null, null, 16.7], scn: [0.5, 0.8, 0, 1.3], cl: [-0.2, -0.6, 0.15], phen: [6.4, 12.15, 17.0] },
+  Cd:  { cn: [5.5, 10.6, 15.3, 18.9], scn: [1.4, 2.0, 2.6], cl: [1.6, 2.1, 1.5, 0.9], i: [2.4, 3.4, 5.0, 6.15], tart: [2.8], phen: [6.4, 11.6, 15.8] },
+  Pb:  { cn: [null, null, null, 10], scn: [0.5, 0.9, -1, 0.9], i: [1.3, 2.8, 3.4, 3.9], cl: [1.2, 0.6, 1.2], tart: [3.8], phen: [5.1, 7.5, 9] },
+  Ni:  { cn: [null, null, null, 31.3], scn: [1.2, 1.6, 1.8], f: [0.7], phen: [8.8, 17.1, 24.8] },
+  Cu:  { scn: [1.7, 2.5, 2.7, 3.0], f: [0.7], cl: [0.1, -0.5], tart: [3.2, 5.1, 4.8, 6.5], phen: [9.1, 15.8, 21.0] },
+  Al:  { f: [6.1, 11.15, 15.0, 17.7, 19.4, 19.7] },
+  Fe3: { scn: [2.3, 4.2, 5.6, 6.4, 6.4], f: [5.2, 9.2, 11.9], cl: [0.6, 0.7, -0.7], phen: [null, null, 14.1] },
+  Bi:  { cl: [2.4, 3.5, 5.4, 6.1, 6.7, 6.6], scn: [0.8, 1.9, 2.7, 3.4], i: [null, null, null, 15.0, 16.8, 18.8] }
+};
+
+
+/* Ampliación (dic. 2026): más especies con reacción lateral con el metal, de la tabla de constantes completa
+   (solo complejos MLn sencillos; se desprecian especies mixtas protonadas o hidroxiladas). */
+(function(){ var A = {"Mg": {"so4": [2.4], "s2o3": [1.79], "hpo4": [1.9], "p2o7": [5.7], "ox": [2.4], "acac": [3.2, 5.5], "bipy": [0.5]}, "Ca": {"so4": [2.3], "s2o3": [1.91], "hpo4": [1.7], "p2o7": [5.0], "phen": [0.5]}, "Ba": {"s2o3": [2.33]}, "Mn": {"so4": [2.3], "s2o3": [1.95], "hpo4": [2.6], "ox": [2.7, 4.1], "sal": [5.9, 9.8], "ssal": [5.2, 8.2], "acac": [3.8, 6.6], "en": [2.73, 4.79, 5.67], "bipy": [2.5, 4.6, 6.3]}, "Co": {"so4": [2.5], "s2o3": [2.05], "ox": [3.5, 5.8], "cit": [12.5], "sal": [6.8, 11.5], "ssal": [6.0, 9.8], "acac": [5.0, 8.9], "en": [5.89, 10.72, 13.82], "tea": [1.7], "bipy": [5.7, 11.3, 16.1]}, "Zn": {"br": [-0.6], "so4": [2.3], "s2o3": [2.29], "p2o7": [8.7, 11.0], "ox": [3.7, 6.0], "cit": [11.4], "sal": [6.9], "ssal": [6.1, 10.6], "acac": [4.6, 8.2], "en": [5.71, 10.37, 12.08], "tea": [2.0], "bipy": [5.4, 9.8, 13.5]}, "Cd": {"br": [1.56, 2.1, 2.16, 2.53], "so4": [0.85], "s2o3": [3.94], "p2o7": [8.7], "ox": [2.9, 4.7], "cit": [11.3], "sal": [5.6], "ssal": [4.7], "acac": [3.4, 6.0], "en": [5.47, 10.02, 12.09], "bipy": [4.5, 8.0, 10.5], "tu": [0.6, 1.6, 2.6, 4.6]}, "Pb": {"br": [1.1, 1.4, 2.2], "s2o3": [5.1, null, 6.4], "p2o7": [null, 5.3], "cit": [12.3], "acac": [4.2, 6.6], "bipy": [3.0], "tu": [1.4, 3.1, 4.7, 8.3]}, "Ni": {"so4": [2.3], "s2o3": [2.06], "p2o7": [5.8, 7.2], "ox": [4.1, 7.2, 8.5], "cit": [14.3], "sal": [7.0, 11.8], "ssal": [6.4, 10.2], "acac": [5.5, 9.8, 11.9], "en": [7.66, 14.06, 18.59], "tea": [2.7], "bipy": [7.1, 13.9, 20.1]}, "Cu": {"so4": [1.0, 1.1, 2.3], "p2o7": [6.7, 9.0], "ox": [4.5, 8.9], "cit": [18], "sal": [10.6, 18.5], "ssal": [9.5, 16.5], "acac": [7.8, 14.3], "en": [10.55, 19.6], "tea": [4.4], "bipy": [8.1, 13.5, 17.0]}, "Al": {"ox": [null, 11.0, 14.6], "cit": [20.0], "sal": [14], "ssal": [12.9, 22.9, 29.0], "acac": [8.1, 15.7, 21.2]}, "Fe3": {"br": [-0.3], "so4": [4.0, 5.4], "s2o3": [2.1], "hpo4": [9.35], "ox": [8.0, 14.3, 18.5], "cit": [25.0], "sal": [15.8, 27.5, 35.3], "ssal": [14.4, 25.2, 32.2], "acac": [9.3, 17.9, 25.1]}, "Bi": {"br": [2.3, 4.45, 6.3, 7.7, 9.3, 9.4]}};
+  Object.keys(A).forEach(function(k){ if(!XDATA[k]) XDATA[k]={}; Object.keys(A[k]).forEach(function(x){ XDATA[k][x]=A[k][x]; }); });
+  Object.keys(METALS).forEach(function(k){ if(!XDATA[k]) XDATA[k]={}; if(METALS[k].nh3) XDATA[k].nh3x=METALS[k].nh3; if(METALS[k].ac) XDATA[k].acx=METALS[k].ac; }); })();
+
+
+/* Protonación de cada especie (para pasar de concentración total a libre):
+   lista de [n, log β] con término β·[H+]^n (n = −1: desprotonación, p. ej. HPO4²⁻ → PO4³⁻).
+   pKa de las tablas de la asignatura (S2O3²⁻, P2O7⁴⁻, citrato, salicilato, sulfosalicilato y bipy: tabla completa). */
+var XPROT = {
+  f: [[1, 3.20]], cn: [[1, 9.2]], scn: [], i: [], cl: [], br: [], tu: [],
+  tart: [[1, 4.366], [2, 7.402]], phen: [[1, 4.857]], so4: [[1, 1.921]], s2o3: [[1, 1.35]],
+  hpo4: [[1, 7.198], [2, 9.346], [-1, -12.38]], p2o7: [[1, 8.5], [2, 14.6], [3, 17.1], [4, 18.1]],
+  ox: [[1, 4.266], [2, 5.537]], cit: [[1, 16], [2, 21.9], [3, 26.3], [4, 29.3]],
+  sal: [[1, 13.1], [2, 16.0]], ssal: [[1, 11.6], [2, 14.2]], acac: [[1, 8.8]],
+  en: [[1, 9.93], [2, 16.78]], tea: [[1, 7.762]], bipy: [[1, 4.44]], nh3x: [[1, 9.245]], acx: [[1, 4.757]]
+};
+function xDelta(x, pH) { var p = XPROT[x] || [], s = 1; p.forEach(function (q) { s += Math.pow(10, q[1] - q[0] * pH); }); return 1 / s; }
+
+/* Indicadores metalocrómicos (tabla 7.2 aportada por la profesora).
+   K: log K (M + In ⇄ MIn); H: log K de protonación sucesivas [HIn, H₂In, H₃In…].
+   col: color de cada forma ácido-base, índice = n.º de H (0 = In); mc: color de MIn
+   (por metal si difiere). Colores: bibliografía habitual de indicadores metalocrómicos. */
+const C = {
+  rojo: [200, 38, 58], rojovino: [140, 24, 62], azul: [38, 84, 196], naranja: [236, 124, 38],
+  rosa: [226, 92, 150], violeta: [124, 52, 168], azulvioleta: [78, 64, 190], rojovioleta: [170, 36, 118],
+  amarillo: [236, 200, 44], amarilloverde: [196, 206, 60], verde: [96, 158, 70], incoloro: null,
+  pardo: [150, 72, 48], purpura: [128, 30, 120], rojopurpura: [168, 34, 98], naranjaamarillo: [238, 160, 40]
+};
+const IND = [
+  { id: "CAL", name: { es: "Calcón", va: "Calcó", en: "Calcon" },
+    K: { Ca: 5.6, Cu: 21, Mg: 7.6, Zn: 12.5 }, H: [13.5, 7.4],
+    col: ["rosa", "azul", "rojo"], mc: "rojo" },
+  { id: "CMG", name: { es: "Calmagita", va: "Calmagita", en: "Calmagite" },
+    K: { Ca: 6.1, Mg: 8.1 }, H: [12.4, 8.1],
+    col: ["naranja", "azul", "rojo"], mc: "rojovino" },
+  { id: "NET", name: { es: "Negro de eriocromo T", va: "Negre d'eriocrom T", en: "Eriochrome black T" },
+    K: { Ca: 5.4, Mg: 7.0, Zn: 13.5 }, H: [11.6, 6.3, 1.6],
+    col: ["naranja", "azul", "rojo", "rojo"], mc: "rojovino" },
+  { id: "MFT", name: { es: "Metalftaleína", va: "Metal·ftaleïna", en: "Metalphthalein" },
+    K: { Ba: 6.2, Ca: 7.8, Mg: 8.9, Zn: 15.1 }, H: [12.0, 11.4, 7.8, 7.0, 2.9, 2.2],
+    col: ["rosa", "rosa", "incoloro", "incoloro", "incoloro", "incoloro", "incoloro"], mc: "rojovioleta" },
+  { id: "MUR", name: { es: "Murexida", va: "Murexida", en: "Murexide" },
+    K: { Ca: 5.0, Cu: 17.9, Ni: 11.3 }, H: [10.5, 9.2, 0],
+    col: ["azulvioleta", "violeta", "rojovioleta", "amarillo"], mc: { Ca: "rojo", Ni: "amarillo", Cu: "naranjaamarillo", _: "rojo" } },
+  { id: "NIN", name: { es: "1-Nitroso-2-naftol", va: "1-Nitroso-2-naftol", en: "1-Nitroso-2-naphthol" },
+    K: { Mg: 6.2, Ni: 11.5, Zn: 9.5 }, H: [11.6], hNote: "dioxano",
+    col: ["verde", "amarillo"], mc: "pardo" },
+  { id: "PAN", name: { es: "PAN (piridilazonaftol)", va: "PAN (piridilazonaftol)", en: "PAN (pyridylazonaphthol)" },
+    K: { Co: 12, Cu: 16, Mg: 8.5, Ni: 12.7, Zn: 11.2 }, Kmin: { Co: true }, H: [12.3, 2], Hmax: [false, true],
+    col: ["rojo", "amarillo", "amarilloverde"], mc: "rojovioleta" },
+  { id: "VPC", name: { es: "Violeta de pirocatecol", va: "Violeta de pirocatecol", en: "Pyrocatechol violet" },
+    K: { Al: 19.1, Bi: 27.5, Co: 9.0, Cu: 16.5, Mg: 4.4, Ni: 9.4, Pb: 13.3, Zn: 10.4 }, H: [12.5, 9.8, 7.8, 0.3],
+    col: ["rojopurpura", "rojopurpura", "violeta", "amarillo", "rojo"], mc: "azul" },
+  { id: "AXI", name: { es: "Anaranjado de xilenol", va: "Taronja de xilenol", en: "Xylenol orange" },
+    K: { Bi: 5.5, Fe3: 5.7, Zn: 6.2 }, H: [12.3, 10.5, 6.4, 3.2, 2.6],
+    col: ["violeta", "violeta", "violeta", "amarillo", "amarillo", "amarillo"], mc: "rojo" }
+];
+
+const lg = x => Math.log(x) / Math.LN10;
+const p10 = x => Math.pow(10, x);
+
+function hydLogStar(d) {   // log *βn acumuladas de hidrólisis (M + nH₂O ⇄ M(OH)n + nH⁺)
+  const v = d.hyd.v, out = []; let acc = 0;
+  for (let i = 0; i < v.length; i++) {
+    if (d.hyd.kind === "beta") out.push(v[i] === null ? null : v[i] - 14 * (i + 1));
+    else { acc += v[i]; out.push(acc); }
+  }
+  return out;
+}
+
+/* Coeficientes de reacción lateral y log K′MY (mismo motor que el simulador de K′).
+   med = {pH, lig ("none"|"nh3"|"ac"), CT, x (ligando auxiliar), cx (conc. libre)} */
+function sideM(k, med) {
+  const d = METALS[k], pH = med.pH, h = p10(-pH);
+  let sOH = 0;
+  hydLogStar(d).forEach((b, n) => { if (b !== null) sOH += p10(b + (n + 1) * pH); });
+  let sL = 0, L = 0;
+  if (med.lig && med.lig !== "none" && d[med.lig]) {
+    const Ka = p10(-LIGS[med.lig].pKa);
+    L = med.CT * Ka / (Ka + h);
+    d[med.lig].forEach((b, n) => { sL += p10(b + (n + 1) * lg(L)); });
+  }
+  let sX = 0;
+  const xb = med.x && med.x !== "none" && XDATA[k] && XDATA[k][med.x];
+  const cxf = xb ? med.cx * xDelta(med.x, pH) : 0;
+  if (xb && cxf > 0) xb.forEach((b, n) => { if (b !== null && b !== undefined) sX += p10(b + (n + 1) * lg(cxf)); });
+  return { aM: 1 + sOH + sL + sX, aOH: 1 + sOH, aL: 1 + sL, aX: 1 + sX, L };
+}
+function alphaY(pH) {
+  let s = 1, cum = 0;
+  for (let i = 3; i >= 0; i--) { cum += EDTA_PKA[i]; s += p10(cum - (4 - i) * pH); }
+  return s;
+}
+function alphaMY(k, pH) {
+  const d = METALS[k];
+  let s = 1;
+  if (d.KH !== undefined) s += p10(d.KH - pH);
+  if (d.KOH !== undefined) s += p10(d.KOH + pH - 14);
+  return s;
+}
+function condMY(k, med) {
+  const m = sideM(k, med), aY = alphaY(med.pH), aMY = alphaMY(k, med.pH);
+  const logKp = METALS[k].logK + lg(aMY) - lg(m.aM) - lg(aY);
+  return { logK: METALS[k].logK, logAM: lg(m.aM), logAOH: lg(m.aOH), logAL: lg(m.aL), logAX: lg(m.aX),
+           logAY: lg(aY), logAMY: lg(aMY), logKp, L: m.L };
+}
+
+/* Indicador: fracciones de sus formas ácido-base, α(In) y K′MIn = K·1/(αM·αIn) (αMIn = 1) */
+function indBetas(I) { const o = [0]; let c = 0; I.H.forEach(v => { c += v; o.push(c); }); return o; }  // log βn (β0 = 1)
+function indFractions(I, pH) {
+  const lb = indBetas(I), t = lb.map((b, n) => p10(b - n * pH));
+  const s = t.reduce((a, b) => a + b, 0);
+  return { aIn: s, frac: t.map(x => x / s) };
+}
+function condMIn(I, k, med) {
+  if (!I || I.K[k] === undefined) return null;
+  const m = sideM(k, med), f = indFractions(I, med.pH);
+  const logKp = I.K[k] - lg(m.aM) - lg(f.aIn);
+  return { logK: I.K[k], logAM: lg(m.aM), logAIn: lg(f.aIn), logKp, frac: f.frac, min: !!(I.Kmin && I.Kmin[k]) };
+}
+
+/* ════════ CURVA (exacta, sin aproximaciones) ════════
+   Con y = [Y′], para cada metal i: d = V₀/(V₀+v), [MiY′] = Ci·d·K′i·y/(1+K′i·y)
+   Balance de Y:  C_Y·v/(V₀+v) = y + Σ[MiY′]  ⇒  v = V₀·(y + S)/(C_Y − y),  S = Σ Ci·K′i·y/(1+K′i·y)
+   Con un solo metal coincide con v = V₀·[Y′](1 + K′C_M/(1+K′[Y′]))/(C_Y − [Y′]).            */
+function stateY(sys, y) {
+  let S = 0;
+  sys.mets.forEach(m => { S += m.C * m.K * y / (1 + m.K * y); });
+  const v = sys.V0 * (y + S) / (sys.CY - y);
+  const d = (sys.CY - y) / (sys.CY + S);
+  const free = sys.mets.map(m => m.C * d / (1 + m.K * y));
+  return { y, v, d, free };
+}
+function yAtV(sys, V) {   // bisección en log y: v(y) es monótona creciente
+  let lo = sys.lyLo, hi = sys.lyHi;
+  for (let i = 0; i < 80; i++) {
+    const md = (lo + hi) / 2;
+    if (stateY(sys, p10(md)).v < V) lo = md; else hi = md;
+  }
+  return p10((lo + hi) / 2);
+}
+function stateV(sys, V) { return V <= 0 ? stateY(sys, p10(sys.lyLo)) : stateY(sys, yAtV(sys, V)); }
+function buildSys(mets, CY, V0, Vmax) {
+  const sys = { mets, CY, V0 };
+  const sumCK = mets.reduce((a, m) => a + m.C * m.K, 0);
+  sys.lyLo = lg(CY * 1e-9 / (V0 * (1 + sumCK)));
+  const vTop = Math.max(Vmax, 1e-6) * 3;
+  sys.lyHi = Math.min(lg(CY * vTop / (V0 + vTop)), lg(CY) - 1e-9);
+  return sys;
+}
+/* Relación [MIn]/[In′] total para el estado dado: R = Σ K′MiIn·[Mi′] */
+function Rind(sys, st) { return sys.mets.reduce((a, m, i) => a + (m.KIn ? m.KIn * st.free[i] : 0), 0); }
+function yAtR(sys, target) {   // R disminuye al aumentar y
+  let lo = sys.lyLo, hi = sys.lyHi;
+  const Rlo = Rind(sys, stateY(sys, p10(lo))), Rhi = Rind(sys, stateY(sys, p10(hi)));
+  if (Rlo < target) return { status: "start" };
+  if (Rhi > target) return { status: "never" };
+  for (let i = 0; i < 90; i++) {
+    const md = (lo + hi) / 2;
+    if (Rind(sys, stateY(sys, p10(md))) > target) lo = md; else hi = md;
+  }
+  return { status: "ok", y: p10((lo + hi) / 2) };
+}
+
+if (typeof module !== "undefined") module.exports = { METALS, IND, condMY, condMIn, buildSys, stateY, stateV, yAtV, Rind, yAtR, lg, p10, indFractions };
+
+/* ════════ IDIOMAS ════════ */
+const LOC = {es:"es-ES", en:"en-GB", va:"ca-ES"};
+let LANG = "es";
+const T = {
+es:{
+  ariaLang:"Idioma", ariaSetup:"Condiciones del ensayo", ariaEje:"Variable del eje vertical",
+  ariaCurva:"Curva de valoración: pM′ o pY′ frente al volumen de EDTA añadido",
+  ariaRng:"Volumen de valorante añadido",
+  eyebrow:"Química Analítica I · Grado en Química",
+  h1:"Valoraciones de formación de complejos",
+  sub:"Valora iones metálicos —solos o en mezclas— con EDTA en el medio que elijas. Sigue la curva en pM′ y en pY′, observa el viraje del indicador metalocrómico y calcula el error de valoración.",
+  cond:"<b>25 °C</b> · complejos 1:1<br>Constantes condicionales (K′)<br>Actividades ≈ concentraciones",
+  pmbarK:"Escala de {p}<em>viraje del indicador</em>",
+  setup:"Montaje", grpCasos:"Casos de ejemplo", casoLibre:"— Configuración libre —",
+  grpAnalito:"Analito · en el matraz", fMetal:"Ion metálico", fConc:"Concentración",
+  fConcA:"Conc. ion 1", ckMix:"Mezcla con un segundo ion metálico", fMetal2:"Segundo ion", fConc2:"Conc. ion 2",
+  fAlic:"Alícuota", grpMedio:"Medio de reacción", fTampon:"Tampón", fCT:"Concentración total del tampón",
+  sinTampon:"Sin tampón (pH fijado)", fAux:"Otra especie con reacción lateral", fCx:"Conc. total", ninguno:"Ninguno",
+  grpValorante:"Valorante · en la bureta", fEDTA:"EDTA", fEscala:"Escala eje V",
+  grpIndicador:"Indicador metalocrómico", sinInd:"Sin indicador", sinDatos:"sin datos para {m}",
+  ckBand:"Mostrar intervalo de viraje", grpK:"Constantes condicionales",
+  kLink:"Cómo se calcula K′ paso a paso ↗",
+  curvaTitulo:"Curva de valoración", ambas:"Ambas",
+  btnPlay:"▶ Valorar", btnPause:"⏸ Pausa", btnGota:"+ gota", btnGotaT:"Una gota ≈ 0,05 mL",
+  btnEq:"Ir al P. E.", btnEnd:"Ir al P. F.", btnReset:"Reiniciar",
+  tabErr:"Error de valoración", tabK:"Constantes e indicador", tabTab:"Tabla",
+  btnCopy:"Copiar tabla", copyOk:"Copiada ✓", copyErr:"No se pudo copiar", btnCopyCurve:"Copiar gráfico",
+  lgGhost:"tramo aún no añadido", lgPE:"punto de equivalencia", lgInt:"intervalo de viraje (log K′<sub>MIn</sub> ± 1)",
+  lgFin:"punto final", rdV:"V añadido", rdF:"Fracción f", rdMIn:"Indicador como MIn", rdColor:"Color",
+  stBefore:"Antes del punto de equivalencia", stAt:"En el punto de equivalencia",
+  stBetween:"Entre los puntos de equivalencia", stExcess:"Exceso de valorante",
+  axV:"V de EDTA añadido (mL)",
+  annPE:"P.E.", annPEt:"P.E. total", annEnd:"P.F. {v} mL",
+  virando:"viraje ({a} → {b})",
+  cellPE:"Punto de equivalencia", cellPE1:"1.er P. E. · {m}", cellPEt:"P. E. total · {m}",
+  cellQ:"Cuantitatividad · {m}", cellQn:"K′<sub>MY</sub>·C<sub>M</sub> {s} 10⁶",
+  cellJump:"Salto de {p}", cellJumpN:"entre el 99,9 % y el 100,1 % de V<sub>eq</sub>", uds:"u.",
+  cellDK:"log K′<sub>MY</sub> − log K′<sub>NY</sub>", cellDKsep:"> 4: se valoran por separado", cellDKsim:"< 4: se valoran juntos (solo el salto total)",
+  cellDKint:"< 4: el 2.º metal interfiere en el 1.er salto",
+  cellEnd:"Punto final · viraje", cellEndN:"{i} · {c} cuando {p} = {v}",
+  cellEndStart:"vira al empezar", cellEndStartN:"MIn apenas se forma: el color de In′ aparece desde el inicio",
+  cellEndNever:"no vira", cellEndNeverN:"el indicador permanece como MIn (bloqueo)",
+  cellErr:"Error de valoración", errGood:"|E<sub>r</sub>| < 1 %", errBad:"|E<sub>r</sub>| > 1 %: elige otro indicador o cambia el medio", errCol:"pero el contraste de color es escaso",
+  errRef:"respecto al {pe}",
+  cellDur:"Duración del viraje", gotas:"gotas", durN:"{v} mL de [MIn′]/[In′] = 10 a 1/10",
+  durNit:"viraje nítido", durMed:"algo gradual", durGrad:"viraje gradual",
+  cellNoInd:"Sin indicador", cellNoIndN:"elige un indicador para calcular el punto final",
+  colorless:"incoloro",
+  // pestaña de error
+  e1t:"Volumen en el punto de equivalencia", e1x:"Se igualan los moles de metal y de EDTA:",
+  e1xMix:"Los dos metales se complejan en orden de K′ decreciente; los volúmenes son acumulativos:",
+  e2t:"{p} en el punto de equivalencia", e2x:"En el punto de equivalencia se han añadido tantos moles de EDTA como de metal y [M′] = [Y′]. Valor obtenido de la curva de valoración:",
+  e3t:"{p} en el punto final", e3x:"El ojo aprecia el color de In′ cuando [MIn′]/[In′] ≤ 1/10, es decir, en el extremo superior del intervalo de viraje:",
+  e3xMix:"Con dos metales, el indicador forma MIn′ con ambos. El color de In′ se aprecia cuando la suma Σ K′<sub>MIn,i</sub>·[M<sub>i</sub>′] = [MIn′]/[In′] baja a 1/10.",
+  e3noData:"El indicador no tiene constante con {m} en la tabla: se supone que no se compleja con él.",
+  e4t:"Volumen en el punto final", e4before:"{a} < {b}: el punto final está <b>antes</b> del punto de equivalencia (zona de exceso de M′) → error por defecto.",
+  e4after:"{a} > {b}: el punto final está <b>después</b> del punto de equivalencia (zona de exceso de Y′) → error por exceso.",
+  e5t:"Error de valoración",
+  e4mix:"Se busca en la curva exacta el volumen en que [MIn′]/[In′] = 1/10:",
+  critT:"¿Es adecuado el indicador?",
+  cQok:"Reacción cuantitativa (salto apreciable): K′<sub>MY</sub>·C<sub>M</sub> = 10<sup>{v}</sup> ≥ 10⁶.",
+  cQbad:"Reacción no cuantitativa: K′<sub>MY</sub>·C<sub>M</sub> = 10<sup>{v}</sup> < 10⁶. El salto es pequeño; cambia el pH o el medio.",
+  cDok:"K′<sub>MY</sub> > K′<sub>MIn</sub> (log {a} > {b}): el EDTA desplaza al indicador en el punto final.",
+  cDbad:"K′<sub>MIn</sub> ≥ K′<sub>MY</sub> (log {b} ≥ {a}): el EDTA no puede desplazar al indicador; queda bloqueado.",
+  cKlow:"K′<sub>MIn</sub> muy pequeña (log K′<sub>MIn</sub> = {b}): MIn′ apenas se forma y el viraje aparece demasiado pronto.",
+  cCok:"Buen contraste: MIn ({a}) frente a In′ ({b}) a pH {p}.",
+  cCbad:"Poco contraste: MIn ({a}) y la forma libre In′ predominante a pH {p} ({b}) tienen colores parecidos.",
+  cEok:"|E<sub>r</sub>| = {v} % < 1 %.", cEbad:"|E<sub>r</sub>| = {v} % > 1 %.",
+  cMixSep:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} > 4: el primer metal se valora sin interferencia del segundo.",
+  cMixSim:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} < 4: los dos metales se valoran simultáneamente; solo se aprecia el salto total.",
+  cMixInt:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} < 4: el segundo metal empieza a reaccionar antes del primer punto de equivalencia; el primer salto se reduce.",
+  e3contrib:"Contribución de cada metal al complejo MIn′ en el punto final:",
+  e3who:"MIn′ en el punto final: {l}. El viraje lo controla el {m}.",
+  ckIndiv:"Superponer la curva de cada metal valorado solo", lgSolo:"{m} valorado solo",
+  cMixN:"Segundo metal: K′<sub>NY</sub>·C<sub>N</sub> = 10<sup>{v}</sup> {s} 10⁶.",
+  noIndErr:"Elige un indicador metalocrómico para calcular el punto final y el error de valoración.",
+  // pestaña de constantes
+  kM:"Reacción de valoración · {m}", kI:"Reacción indicadora · {i} con {m}",
+  rLogK:"log K", rAM:"− log α<sub>M</sub>", rAY:"− log α<sub>Y</sub>", rAMY:"+ log α<sub>MY</sub>",
+  rAIn:"− log α<sub>In</sub>", rKp:"log K′", rAMd:"OH⁻ {a} · tampón {b} · aux. {c}",
+  kNoData:"La tabla no da constante de {i} con {m}: se considera que no forma complejo.",
+  kMin:"La tabla da log K > {v} (valor mínimo): el cálculo usa {v}.",
+  kHmax:"La tabla da log K<sub>H₂In</sub> < 2: se usa 2, sin efecto a pH > 4.",
+  kDiox:"La constante de protonación de este indicador está medida en dioxano al 75 %.",
+  kDiag:"Formas ácido-base del indicador libre (In′)", kChipMIn:"MIn ({m})", kChipIn:"In′ a pH {p}",
+  kSrc:"Constantes: tabla de constantes de la asignatura (complejos con EDTA, hidrólisis y ligandos) y tabla de indicadores metalocrómicos. Colores: bibliografía habitual de indicadores; las cargas de las formas del indicador se omiten.",
+  kNoInd:"Sin indicador seleccionado.",
+  thV:"V (mL)", thMIn:"% MIn", thCol:"Color",
+  foot:"<b>Cómo se calcula.</b> Las constantes condicionales se obtienen con el mismo modelo que el simulador de K′: K′<sub>MY</sub> = K·α<sub>MY</sub>/(α<sub>M</sub>·α<sub>Y</sub>) y K′<sub>MIn</sub> = K/(α<sub>M</sub>·α<sub>In</sub>), con α<sub>MIn</sub> = 1. La curva se calcula a partir de los balances de masas de cada metal y del EDTA, tomando [Y′] como variable: <span class='mono'>v = V₀·([Y′] + Σ C<sub>i</sub>·K′<sub>i</sub>[Y′]/(1+K′<sub>i</sub>[Y′]))/(C<sub>Y</sub> − [Y′])</span>. La cantidad de indicador se considera despreciable.<br><br><b>Punto final.</b> El viraje se aprecia cuando [MIn′]/[In′] = 1/10, es decir, pM′<sub>pf</sub> = log K′<sub>MIn</sub> + 1. El error es E<sub>r</sub> = (v<sub>f</sub> − v<sub>eq</sub>)/v<sub>eq</sub> × 100. El volumen del punto final se obtiene de la expresión de la curva de valoración, v = f(pM′).<br><br><b>Mezclas.</b> Cada metal aporta su término al balance del EDTA. El primero se valora selectivamente si Δlog K′ ≥ 4, y el segundo si además K′<sub>NY</sub>·C<sub>N</sub> ≥ 10⁶. Si el indicador forma complejo con los dos metales, el color depende de la suma de ambos complejos.",
+  footer1:"Material desarrollado por la Prof. Yolanda Martín Biosca (Universitat de València) con el soporte de IA Claude. © 2026. Licencia CC BY-NC-SA 4.0. Este recurso se ha elaborado gracias al proyecto PIEE4422073, concedido por el Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València."
+},
+va:{
+  ariaLang:"Idioma", ariaSetup:"Condicions de l'assaig", ariaEje:"Variable de l'eix vertical",
+  ariaCurva:"Corba de valoració: pM′ o pY′ enfront del volum d'EDTA afegit",
+  ariaRng:"Volum de valorant afegit",
+  eyebrow:"Química Analítica I · Grau en Química",
+  h1:"Valoracions de formació de complexos",
+  sub:"Valora ions metàl·lics —sols o en mescles— amb EDTA en el medi que tries. Seguix la corba en pM′ i en pY′, observa el viratge de l'indicador metal·locròmic i calcula l'error de valoració.",
+  cond:"<b>25 °C</b> · complexos 1:1<br>Constants condicionals (K′)<br>Activitats ≈ concentracions",
+  pmbarK:"Escala de {p}<em>viratge de l'indicador</em>",
+  setup:"Muntatge", grpCasos:"Casos d'exemple", casoLibre:"— Configuració lliure —",
+  grpAnalito:"Analit · en el matràs", fMetal:"Ió metàl·lic", fConc:"Concentració",
+  fConcA:"Conc. ió 1", ckMix:"Mescla amb un segon ió metàl·lic", fMetal2:"Segon ió", fConc2:"Conc. ió 2",
+  fAlic:"Alíquota", grpMedio:"Medi de reacció", fTampon:"Tampó", fCT:"Concentració total del tampó",
+  sinTampon:"Sense tampó (pH fixat)", fAux:"Altra espècie amb reacció lateral", fCx:"Conc. total", ninguno:"Cap",
+  grpValorante:"Valorant · en la bureta", fEDTA:"EDTA", fEscala:"Escala eix V",
+  grpIndicador:"Indicador metal·locròmic", sinInd:"Sense indicador", sinDatos:"sense dades per a {m}",
+  ckBand:"Mostrar l'interval de viratge", grpK:"Constants condicionals",
+  kLink:"Com es calcula K′ pas a pas ↗",
+  curvaTitulo:"Corba de valoració", ambas:"Ambdues",
+  btnPlay:"▶ Valorar", btnPause:"⏸ Pausa", btnGota:"+ gota", btnGotaT:"Una gota ≈ 0,05 mL",
+  btnEq:"Anar al P. E.", btnEnd:"Anar al P. F.", btnReset:"Reiniciar",
+  tabErr:"Error de valoració", tabK:"Constants i indicador", tabTab:"Taula",
+  btnCopy:"Copiar taula", copyOk:"Copiada ✓", copyErr:"No s'ha pogut copiar", btnCopyCurve:"Copiar gràfic",
+  lgGhost:"tram encara no afegit", lgPE:"punt d'equivalència", lgInt:"interval de viratge (log K′<sub>MIn</sub> ± 1)",
+  lgFin:"punt final", rdV:"V afegit", rdF:"Fracció f", rdMIn:"Indicador com a MIn", rdColor:"Color",
+  stBefore:"Abans del punt d'equivalència", stAt:"En el punt d'equivalència",
+  stBetween:"Entre els punts d'equivalència", stExcess:"Excés de valorant",
+  axV:"V d'EDTA afegit (mL)",
+  annPE:"P.E.", annPEt:"P.E. total", annEnd:"P.F. {v} mL",
+  virando:"viratge ({a} → {b})",
+  cellPE:"Punt d'equivalència", cellPE1:"1r P. E. · {m}", cellPEt:"P. E. total · {m}",
+  cellQ:"Quantitativitat · {m}", cellQn:"K′<sub>MY</sub>·C<sub>M</sub> {s} 10⁶",
+  cellJump:"Salt de {p}", cellJumpN:"entre el 99,9 % i el 100,1 % de V<sub>eq</sub>", uds:"u.",
+  cellDK:"log K′<sub>MY</sub> − log K′<sub>NY</sub>", cellDKsep:"> 4: es valoren per separat", cellDKsim:"< 4: es valoren junts (només el salt total)",
+  cellDKint:"< 4: el 2n metall interferix en el 1r salt",
+  cellEnd:"Punt final · viratge", cellEndN:"{i} · {c} quan {p} = {v}",
+  cellEndStart:"vira en començar", cellEndStartN:"MIn quasi no es forma: el color d'In′ apareix des del principi",
+  cellEndNever:"no vira", cellEndNeverN:"l'indicador roman com a MIn (bloqueig)",
+  cellErr:"Error de valoració", errGood:"|E<sub>r</sub>| < 1 %", errBad:"|E<sub>r</sub>| > 1 %: tria un altre indicador o canvia el medi", errCol:"però el contrast de color és escàs",
+  errRef:"respecte al {pe}",
+  cellDur:"Duració del viratge", gotas:"gotes", durN:"{v} mL de [MIn′]/[In′] = 10 a 1/10",
+  durNit:"viratge nítid", durMed:"una mica gradual", durGrad:"viratge gradual",
+  cellNoInd:"Sense indicador", cellNoIndN:"tria un indicador per a calcular el punt final",
+  colorless:"incolor",
+  e1t:"Volum en el punt d'equivalència", e1x:"S'igualen els mols de metall i d'EDTA:",
+  e1xMix:"Els dos metalls es complexen en ordre de K′ decreixent; els volums són acumulatius:",
+  e2t:"{p} en el punt d'equivalència", e2x:"En el punt d'equivalència s'han afegit tants mols d'EDTA com de metall i [M′] = [Y′]. Valor obtingut de la corba de valoració:",
+  e3t:"{p} en el punt final", e3x:"L'ull aprecia el color d'In′ quan [MIn′]/[In′] ≤ 1/10, és a dir, en l'extrem superior de l'interval de viratge:",
+  e3xMix:"Amb dos metalls, l'indicador forma MIn′ amb tots dos. El color d'In′ s'aprecia quan la suma Σ K′<sub>MIn,i</sub>·[M<sub>i</sub>′] = [MIn′]/[In′] baixa a 1/10.",
+  e3noData:"L'indicador no té constant amb {m} en la taula: se suposa que no s'hi complexa.",
+  e4t:"Volum en el punt final", e4before:"{a} < {b}: el punt final està <b>abans</b> de l'equivalència (zona d'excés de M′) → error per defecte.",
+  e4after:"{a} > {b}: el punt final està <b>després</b> de l'equivalència (zona d'excés d'Y′) → error per excés.",
+  e5t:"Error de valoració",
+  e4mix:"Es busca en la corba exacta el volum en què [MIn′]/[In′] = 1/10:",
+  critT:"És adequat l'indicador?",
+  cQok:"Reacció quantitativa (salt apreciable): K′<sub>MY</sub>·C<sub>M</sub> = 10<sup>{v}</sup> ≥ 10⁶.",
+  cQbad:"Reacció no quantitativa: K′<sub>MY</sub>·C<sub>M</sub> = 10<sup>{v}</sup> < 10⁶. El salt és xicotet; canvia el pH o el medi.",
+  cDok:"K′<sub>MY</sub> > K′<sub>MIn</sub> (log {a} > {b}): l'EDTA desplaça l'indicador en el punt final.",
+  cDbad:"K′<sub>MIn</sub> ≥ K′<sub>MY</sub> (log {b} ≥ {a}): l'EDTA no pot desplaçar l'indicador; queda bloquejat.",
+  cKlow:"K′<sub>MIn</sub> molt xicoteta (log K′<sub>MIn</sub> = {b}): MIn′ quasi no es forma i el viratge apareix massa prompte.",
+  cCok:"Bon contrast: MIn ({a}) enfront d'In′ ({b}) a pH {p}.",
+  cCbad:"Poc contrast: MIn ({a}) i la forma lliure In′ predominant a pH {p} ({b}) tenen colors semblants.",
+  cEok:"|E<sub>r</sub>| = {v} % < 1 %.", cEbad:"|E<sub>r</sub>| = {v} % > 1 %.",
+  cMixSep:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} > 4: el primer metall es valora sense interferència del segon.",
+  cMixSim:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} < 4: els dos metalls es valoren simultàniament; només s'aprecia el salt total.",
+  cMixInt:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} < 4: el segon metall comença a reaccionar abans del primer punt d'equivalència; el primer salt es reduïx.",
+  e3contrib:"Contribució de cada metall al complex MIn′ en el punt final:",
+  e3who:"MIn′ en el punt final: {l}. El viratge el controla el {m}.",
+  ckIndiv:"Superposar la corba de cada metall valorat sol", lgSolo:"{m} valorat sol",
+  cMixN:"Segon metall: K′<sub>NY</sub>·C<sub>N</sub> = 10<sup>{v}</sup> {s} 10⁶.",
+  noIndErr:"Tria un indicador metal·locròmic per a calcular el punt final i l'error de valoració.",
+  kM:"Reacció de valoració · {m}", kI:"Reacció indicadora · {i} amb {m}",
+  rLogK:"log K", rAM:"− log α<sub>M</sub>", rAY:"− log α<sub>Y</sub>", rAMY:"+ log α<sub>MY</sub>",
+  rAIn:"− log α<sub>In</sub>", rKp:"log K′", rAMd:"OH⁻ {a} · tampó {b} · aux. {c}",
+  kNoData:"La taula no dona constant de {i} amb {m}: es considera que no forma complex.",
+  kMin:"La taula dona log K > {v} (valor mínim): el càlcul usa {v}.",
+  kHmax:"La taula dona log K<sub>H₂In</sub> < 2: s'usa 2, sense efecte a pH > 4.",
+  kDiox:"La constant de protonació d'este indicador està mesurada en dioxà al 75 %.",
+  kDiag:"Formes àcid-base de l'indicador lliure (In′)", kChipMIn:"MIn ({m})", kChipIn:"In′ a pH {p}",
+  kSrc:"Constants: taula de constants de l'assignatura (complexos amb EDTA, hidròlisi i lligands) i taula d'indicadors metal·locròmics. Colors: bibliografia habitual d'indicadors; s'ometen les càrregues de les formes de l'indicador.",
+  kNoInd:"Cap indicador seleccionat.",
+  thV:"V (mL)", thMIn:"% MIn", thCol:"Color",
+  foot:"<b>Com es calcula.</b> Les constants condicionals s'obtenen amb el mateix model que el simulador de K′: K′<sub>MY</sub> = K·α<sub>MY</sub>/(α<sub>M</sub>·α<sub>Y</sub>) i K′<sub>MIn</sub> = K/(α<sub>M</sub>·α<sub>In</sub>), amb α<sub>MIn</sub> = 1. La corba es calcula a partir dels balanços de masses de cada metall i de l'EDTA, prenent [Y′] com a variable: <span class='mono'>v = V₀·([Y′] + Σ C<sub>i</sub>·K′<sub>i</sub>[Y′]/(1+K′<sub>i</sub>[Y′]))/(C<sub>Y</sub> − [Y′])</span>. La quantitat d'indicador es considera menyspreable.<br><br><b>Punt final.</b> El viratge s'aprecia quan [MIn′]/[In′] = 1/10, és a dir, pM′<sub>pf</sub> = log K′<sub>MIn</sub> + 1. L'error és E<sub>r</sub> = (v<sub>f</sub> − v<sub>eq</sub>)/v<sub>eq</sub> × 100. El volum del punt final s'obté de l'expressió de la corba de valoració, v = f(pM′).<br><br><b>Mescles.</b> Cada metall aporta el seu terme al balanç de l'EDTA. El primer es valora selectivament si Δlog K′ ≥ 4, i el segon si a més K′<sub>NY</sub>·C<sub>N</sub> ≥ 10⁶. Si l'indicador forma complex amb tots dos metalls, el color depén de la suma dels dos complexos.",
+  footer1:"Material desenvolupat per la Prof. Yolanda Martín Biosca (Universitat de València) amb el suport de la IA Claude. © 2026. Llicència CC BY-NC-SA 4.0. Este recurs s'ha elaborat gràcies al projecte PIEE4422073, concedit pel Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent de la Universitat de València."
+},
+en:{
+  ariaLang:"Language", ariaSetup:"Experimental conditions", ariaEje:"Vertical-axis variable",
+  ariaCurva:"Titration curve: pM′ or pY′ against volume of EDTA added",
+  ariaRng:"Volume of titrant added",
+  eyebrow:"Analytical Chemistry I · Chemistry Degree",
+  h1:"Complex-formation titrations",
+  sub:"Titrate metal ions — on their own or in mixtures — with EDTA in the medium of your choice. Follow the curve in pM′ and pY′, watch the metallochromic indicator change colour and work out the titration error.",
+  cond:"<b>25 °C</b> · 1:1 complexes<br>Conditional constants (K′)<br>Activities ≈ concentrations",
+  pmbarK:"{p} scale<em>indicator colour change</em>",
+  setup:"Set-up", grpCasos:"Worked cases", casoLibre:"— Free set-up —",
+  grpAnalito:"Analyte · in the flask", fMetal:"Metal ion", fConc:"Concentration",
+  fConcA:"Conc. ion 1", ckMix:"Mixture with a second metal ion", fMetal2:"Second ion", fConc2:"Conc. ion 2",
+  fAlic:"Aliquot", grpMedio:"Reaction medium", fTampon:"Buffer", fCT:"Total buffer concentration",
+  sinTampon:"No buffer (fixed pH)", fAux:"Other species with a side reaction", fCx:"Total conc.", ninguno:"None",
+  grpValorante:"Titrant · in the burette", fEDTA:"EDTA", fEscala:"V-axis range",
+  grpIndicador:"Metallochromic indicator", sinInd:"No indicator", sinDatos:"no data for {m}",
+  ckBand:"Show colour-change range", grpK:"Conditional constants",
+  kLink:"How K′ is worked out step by step ↗",
+  curvaTitulo:"Titration curve", ambas:"Both",
+  btnPlay:"▶ Titrate", btnPause:"⏸ Pause", btnGota:"+ drop", btnGotaT:"One drop ≈ 0.05 mL",
+  btnEq:"Go to E.P.", btnEnd:"Go to end point", btnReset:"Reset",
+  tabErr:"Titration error", tabK:"Constants and indicator", tabTab:"Table",
+  btnCopy:"Copy table", copyOk:"Copied ✓", copyErr:"Couldn't copy", btnCopyCurve:"Copy chart",
+  lgGhost:"not yet added", lgPE:"equivalence point", lgInt:"colour-change range (log K′<sub>MIn</sub> ± 1)",
+  lgFin:"end point", rdV:"V added", rdF:"Fraction f", rdMIn:"Indicator as MIn", rdColor:"Colour",
+  stBefore:"Before the equivalence point", stAt:"At the equivalence point",
+  stBetween:"Between the equivalence points", stExcess:"Excess titrant",
+  axV:"EDTA added, V (mL)",
+  annPE:"E.P.", annPEt:"total E.P.", annEnd:"end point {v} mL",
+  virando:"changing ({a} → {b})",
+  cellPE:"Equivalence point", cellPE1:"1st E.P. · {m}", cellPEt:"Total E.P. · {m}",
+  cellQ:"Quantitative? · {m}", cellQn:"K′<sub>MY</sub>·C<sub>M</sub> {s} 10⁶",
+  cellJump:"{p} jump", cellJumpN:"between 99.9 % and 100.1 % of V<sub>eq</sub>", uds:"units",
+  cellDK:"log K′<sub>MY</sub> − log K′<sub>NY</sub>", cellDKsep:"> 4: titrated separately", cellDKsim:"< 4: titrated together (total jump only)",
+  cellDKint:"< 4: the 2nd metal interferes with the 1st jump",
+  cellEnd:"End point · colour change", cellEndN:"{i} · {c} when {p} = {v}",
+  cellEndStart:"changes at once", cellEndStartN:"MIn hardly forms: the In′ colour is there from the start",
+  cellEndNever:"no change", cellEndNeverN:"the indicator stays as MIn (blocked)",
+  cellErr:"Titration error", errGood:"|E<sub>r</sub>| < 1 %", errBad:"|E<sub>r</sub>| > 1 %: choose another indicator or change the medium", errCol:"but the colour contrast is poor",
+  errRef:"relative to the {pe}",
+  cellDur:"Colour-change span", gotas:"drops", durN:"{v} mL from [MIn′]/[In′] = 10 to 1/10",
+  durNit:"sharp change", durMed:"somewhat gradual", durGrad:"gradual change",
+  cellNoInd:"No indicator", cellNoIndN:"choose an indicator to find the end point",
+  colorless:"colourless",
+  e1t:"Volume at the equivalence point", e1x:"Moles of metal and of EDTA are equal:",
+  e1xMix:"The two metals are complexed in order of decreasing K′; volumes are cumulative:",
+  e2t:"{p} at the equivalence point", e2x:"At the equivalence point as many moles of EDTA as of metal have been added and [M′] = [Y′]. Value from the titration curve:",
+  e3t:"{p} at the end point", e3x:"The eye sees the colour of In′ once [MIn′]/[In′] ≤ 1/10, i.e. at the upper end of the colour-change range:",
+  e3xMix:"With two metals the indicator forms MIn′ with both. The In′ colour is seen when the sum Σ K′<sub>MIn,i</sub>·[M<sub>i</sub>′] = [MIn′]/[In′] falls to 1/10.",
+  e3noData:"The table gives no constant for the indicator with {m}: it is assumed not to complex it.",
+  e4t:"Volume at the end point", e4before:"{a} < {b}: the end point comes <b>before</b> equivalence (excess-M′ region) → negative error.",
+  e4after:"{a} > {b}: the end point comes <b>after</b> equivalence (excess-Y′ region) → positive error.",
+  e5t:"Titration error",
+  e4mix:"The exact curve is searched for the volume at which [MIn′]/[In′] = 1/10:",
+  critT:"Is the indicator suitable?",
+  cQok:"Quantitative reaction (clear jump): K′<sub>MY</sub>·C<sub>M</sub> = 10<sup>{v}</sup> ≥ 10⁶.",
+  cQbad:"Not quantitative: K′<sub>MY</sub>·C<sub>M</sub> = 10<sup>{v}</sup> < 10⁶. The jump is small; change the pH or the medium.",
+  cDok:"K′<sub>MY</sub> > K′<sub>MIn</sub> (log {a} > {b}): EDTA displaces the indicator at the end point.",
+  cDbad:"K′<sub>MIn</sub> ≥ K′<sub>MY</sub> (log {b} ≥ {a}): EDTA cannot displace the indicator; it is blocked.",
+  cKlow:"K′<sub>MIn</sub> very small (log K′<sub>MIn</sub> = {b}): MIn′ hardly forms and the colour changes too early.",
+  cCok:"Good contrast: MIn ({a}) against In′ ({b}) at pH {p}.",
+  cCbad:"Poor contrast: MIn ({a}) and the predominant free form In′ at pH {p} ({b}) have similar colours.",
+  cEok:"|E<sub>r</sub>| = {v} % < 1 %.", cEbad:"|E<sub>r</sub>| = {v} % > 1 %.",
+  cMixSep:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} > 4: the first metal is titrated without interference from the second.",
+  cMixSim:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} < 4: both metals are titrated together; only the total jump is seen.",
+  cMixInt:"log K′<sub>MY</sub> − log K′<sub>NY</sub> = {v} < 4: the second metal starts to react before the first equivalence point; the first jump shrinks.",
+  e3contrib:"Contribution of each metal to the MIn′ complex at the end point:",
+  e3who:"MIn′ at the end point: {l}. The colour change is controlled by {m}.",
+  ckIndiv:"Overlay the curve of each metal titrated alone", lgSolo:"{m} titrated alone",
+  cMixN:"Second metal: K′<sub>NY</sub>·C<sub>N</sub> = 10<sup>{v}</sup> {s} 10⁶.",
+  noIndErr:"Choose a metallochromic indicator to find the end point and the titration error.",
+  kM:"Titration reaction · {m}", kI:"Indicator reaction · {i} with {m}",
+  rLogK:"log K", rAM:"− log α<sub>M</sub>", rAY:"− log α<sub>Y</sub>", rAMY:"+ log α<sub>MY</sub>",
+  rAIn:"− log α<sub>In</sub>", rKp:"log K′", rAMd:"OH⁻ {a} · buffer {b} · aux. {c}",
+  kNoData:"The table gives no constant for {i} with {m}: it is taken not to form a complex.",
+  kMin:"The table gives log K > {v} (lower bound): {v} is used.",
+  kHmax:"The table gives log K<sub>H₂In</sub> < 2: 2 is used, with no effect above pH 4.",
+  kDiox:"This indicator's protonation constant was measured in 75 % dioxane.",
+  kDiag:"Acid–base forms of the free indicator (In′)", kChipMIn:"MIn ({m})", kChipIn:"In′ at pH {p}",
+  kSrc:"Constants: the course table of constants (EDTA complexes, hydrolysis and ligands) and the table of metallochromic indicators. Colours: standard indicator literature; charges on the indicator forms are omitted.",
+  kNoInd:"No indicator selected.",
+  thV:"V (mL)", thMIn:"% MIn", thCol:"Colour",
+  foot:"<b>How it is calculated.</b> Conditional constants come from the same model as the K′ simulator: K′<sub>MY</sub> = K·α<sub>MY</sub>/(α<sub>M</sub>·α<sub>Y</sub>) and K′<sub>MIn</sub> = K/(α<sub>M</sub>·α<sub>In</sub>), with α<sub>MIn</sub> = 1. The curve is computed from the mass balances of each metal and of EDTA, using [Y′] as the variable: <span class='mono'>v = V₀·([Y′] + Σ C<sub>i</sub>·K′<sub>i</sub>[Y′]/(1+K′<sub>i</sub>[Y′]))/(C<sub>Y</sub> − [Y′])</span>. The amount of indicator is taken as negligible.<br><br><b>End point.</b> The colour change is seen when [MIn′]/[In′] = 1/10, i.e. pM′<sub>ep</sub> = log K′<sub>MIn</sub> + 1. The error is E<sub>r</sub> = (v<sub>f</sub> − v<sub>eq</sub>)/v<sub>eq</sub> × 100. The end-point volume comes from the titration-curve expression, v = f(pM′).<br><br><b>Mixtures.</b> Each metal adds its own term to the EDTA balance. The first is titrated selectively if Δlog K′ ≥ 4, and the second if, in addition, K′<sub>NY</sub>·C<sub>N</sub> ≥ 10⁶. If the indicator complexes both metals, the colour depends on the sum of both complexes.",
+  footer1:"Material developed by Prof. Yolanda Martín Biosca (Universitat de València) with the support of the AI Claude. © 2026. Licensed under CC BY-NC-SA 4.0. This resource was produced thanks to project PIEE4422073, awarded by the Vicerectorat d'Estudiantat, Transformació Educativa i Formació Permanent (Vice-Rectorate for Student Affairs, Educational Transformation and Continuing Education) of the Universitat de València."
+}
+};
+const t = (k, vars) => {
+  let s = (T[LANG] && T[LANG][k] !== undefined) ? T[LANG][k] : (T.es[k] !== undefined ? T.es[k] : k);
+  if (vars) for (const v in vars) s = s.split("{" + v + "}").join(vars[v]);
+  return s;
+};
+const COLN = {
+  rojo:{es:"rojo",en:"red",va:"roig"}, rojovino:{es:"rojo vino",en:"wine red",va:"roig vinós"},
+  azul:{es:"azul",en:"blue",va:"blau"}, naranja:{es:"naranja",en:"orange",va:"taronja"},
+  rosa:{es:"rosa",en:"pink",va:"rosa"}, violeta:{es:"violeta",en:"violet",va:"violeta"},
+  azulvioleta:{es:"azul violáceo",en:"blue-violet",va:"blau violaci"}, rojovioleta:{es:"rojo violáceo",en:"red-violet",va:"roig violaci"},
+  amarillo:{es:"amarillo",en:"yellow",va:"groc"}, amarilloverde:{es:"amarillo verdoso",en:"greenish yellow",va:"groc verdós"},
+  verde:{es:"verde",en:"green",va:"verd"}, incoloro:{es:"incoloro",en:"colourless",va:"incolor"},
+  pardo:{es:"pardo rojizo",en:"reddish brown",va:"bru rogenc"}, purpura:{es:"púrpura",en:"purple",va:"porpra"},
+  rojopurpura:{es:"rojo púrpura",en:"red-purple",va:"roig porpra"}, naranjaamarillo:{es:"amarillo anaranjado",en:"orange-yellow",va:"groc ataronjat"}
+};
+const MNAME = {
+  Mg:{es:"Magnesio",va:"Magnesi",en:"Magnesium"}, Ca:{es:"Calcio",va:"Calci",en:"Calcium"},
+  Ba:{es:"Bario",va:"Bari",en:"Barium"}, Mn:{es:"Manganeso(II)",va:"Manganés(II)",en:"Manganese(II)"},
+  Co:{es:"Cobalto(II)",va:"Cobalt(II)",en:"Cobalt(II)"}, Zn:{es:"Cinc",va:"Zinc",en:"Zinc"},
+  Cd:{es:"Cadmio",va:"Cadmi",en:"Cadmium"}, Pb:{es:"Plomo(II)",va:"Plom(II)",en:"Lead(II)"},
+  Ni:{es:"Níquel(II)",va:"Níquel(II)",en:"Nickel(II)"}, Cu:{es:"Cobre(II)",va:"Coure(II)",en:"Copper(II)"},
+  Al:{es:"Aluminio",va:"Alumini",en:"Aluminium"}, Fe3:{es:"Hierro(III)",va:"Ferro(III)",en:"Iron(III)"},
+  Bi:{es:"Bismuto(III)",va:"Bismut(III)",en:"Bismuth(III)"}
+};
+const XNAME = { f:"F⁻", cn:"CN⁻", scn:"SCN⁻", i:"I⁻", cl:"Cl⁻",
+  tart:{es:"tartrato",va:"tartrat",en:"tartrate"}, phen:{es:"o-fenantrolina",va:"o-fenantrolina",en:"o-phenanthroline"},
+  br:{es:"Br⁻",va:"Br⁻",en:"Br⁻"},
+  so4:{es:"SO₄²⁻ (sulfato)",va:"SO₄²⁻ (sulfat)",en:"SO₄²⁻ (sulfate)"},
+  s2o3:{es:"S₂O₃²⁻ (tiosulfato)",va:"S₂O₃²⁻ (tiosulfat)",en:"S₂O₃²⁻ (thiosulfate)"},
+  hpo4:{es:"HPO₄²⁻ (fosfato)",va:"HPO₄²⁻ (fosfat)",en:"HPO₄²⁻ (phosphate)"},
+  p2o7:{es:"P₂O₇⁴⁻ (pirofosfato)",va:"P₂O₇⁴⁻ (pirofosfat)",en:"P₂O₇⁴⁻ (pyrophosphate)"},
+  ox:{es:"oxalato (Ox²⁻)",va:"oxalat (Ox²⁻)",en:"oxalate (Ox²⁻)"},
+  cit:{es:"citrato (Cit⁴⁻)",va:"citrat (Cit⁴⁻)",en:"citrate (Cit⁴⁻)"},
+  sal:{es:"salicilato (Sal²⁻)",va:"salicilat (Sal²⁻)",en:"salicylate (Sal²⁻)"},
+  ssal:{es:"sulfosalicilato (SSal³⁻)",va:"sulfosalicilat (SSal³⁻)",en:"sulfosalicylate (SSal³⁻)"},
+  acac:{es:"acetilacetonato (acac⁻)",va:"acetilacetonat (acac⁻)",en:"acetylacetonate (acac⁻)"},
+  en:{es:"etilendiamina (en)",va:"etilendiamina (en)",en:"ethylenediamine (en)"},
+  tea:{es:"trietanolamina (TEA)",va:"trietanolamina (TEA)",en:"triethanolamine (TEA)"},
+  bipy:{es:"2,2′-dipiridilo (bipy)",va:"2,2′-dipiridil (bipy)",en:"2,2′-bipyridine (bipy)"},
+  tu:{es:"tiourea (tu)",va:"tiourea (tu)",en:"thiourea (tu)"},
+  nh3x:{es:"NH₃ (especie presente, no tampón)",va:"NH₃ (espècie present, no tampó)",en:"NH₃ (species present, not buffer)"},
+  acx:{es:"acetato (especie presente, no tampón)",va:"acetat (espècie present, no tampó)",en:"acetate (species present, not buffer)"} };
+
+/* ════════ UTILIDADES ════════ */
+const LG = Math.log10;
+const $ = id => document.getElementById(id);
+const nf = (x, d) => (isFinite(x) ? x : NaN).toLocaleString(LOC[LANG], {minimumFractionDigits:d, maximumFractionDigits:d});
+const SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const subN = n => String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[+d]);
+const expo = v => {
+  if (!(v > 0)) return "—";
+  const e = Math.floor(LG(v)), man = v / Math.pow(10, e);
+  return nf(man, 2) + "×10" + String(e).replace("-", "⁻").replace(/[0-9]/g, d => SUP[+d]);
+};
+const fc = c => c >= 0.001 ? nf(c, 4).replace(/0+$/, "").replace(/[.,]$/, "") : expo(c);
+const KPRIME_URL = "../constante-condicional-m-edta/";
+
+const msym = k => METALS[k].sym;
+const mion = k => METALS[k].sym + (METALS[k].z === 3 ? "³⁺" : "²⁺");
+const mname = k => MNAME[k][LANG];
+const pX = k => "p" + msym(k) + "′";
+const indName = I => I ? I.name[LANG] : t("sinInd");
+const coln = k => (COLN[k] || COLN.incoloro)[LANG];
+const xname = x => typeof XNAME[x] === "string" ? XNAME[x] : XNAME[x][LANG];
+
+/* ════════ ESTADO ════════ */
+const S = {
+  m:"Zn", CM:0.01, mix:false, n:"Mg", CN:0.01, V0:25,
+  pH:10, lig:"nh3", CT:0.2, x:"none", CX:0.1,
+  CY:0.01, Vmax:50, V:0, ind:"NET", indiv:false, band:true, ymode:"M", tab:"err", caso:"zn"
+};
+let M = null, playing = false, lastT = 0, hoverV = null, gotaT = null;
+
+/* Casos propios (no son enunciados de la colección de problemas) */
+const CASOS = [
+  {id:"zn", n:{es:"Zn²⁺ con NET · pH 10, tampón amoniacal", va:"Zn²⁺ amb NET · pH 10, tampó amoniacal", en:"Zn²⁺ with EBT · pH 10, ammonia buffer"},
+   s:{m:"Zn", CM:0.01, mix:false, V0:25, pH:10, lig:"nh3", CT:0.2, x:"none", CY:0.01, ind:"NET"}},
+  {id:"cacal", n:{es:"Ca²⁺ con calcón · pH 12,5 (NaOH)", va:"Ca²⁺ amb calcó · pH 12,5 (NaOH)", en:"Ca²⁺ with calcon · pH 12.5 (NaOH)"},
+   s:{m:"Ca", CM:0.01, mix:false, V0:25, pH:12.5, lig:"none", CT:0, x:"none", CY:0.01, ind:"CAL"}},
+  {id:"canet", n:{es:"Ca²⁺ con NET a pH 12,5: ¿por qué no sirve?", va:"Ca²⁺ amb NET a pH 12,5: per què no servix?", en:"Ca²⁺ with EBT at pH 12.5: why not?"},
+   s:{m:"Ca", CM:0.01, mix:false, V0:25, pH:12.5, lig:"none", CT:0, x:"none", CY:0.01, ind:"NET"}},
+  {id:"nimur", n:{es:"Ni²⁺ con murexida · tampón amoniacal", va:"Ni²⁺ amb murexida · tampó amoniacal", en:"Ni²⁺ with murexide · ammonia buffer"},
+   s:{m:"Ni", CM:0.01, mix:false, V0:25, pH:10, lig:"nh3", CT:0.1, x:"none", CY:0.01, ind:"MUR"}},
+  {id:"znpan", n:{es:"Zn²⁺ con PAN · pH 5 (HAc/Ac⁻): ¿y a pH 6?", va:"Zn²⁺ amb PAN · pH 5 (HAc/Ac⁻): i a pH 6?", en:"Zn²⁺ with PAN · pH 5 (HAc/Ac⁻): and at pH 6?"},
+   s:{m:"Zn", CM:0.01, mix:false, V0:25, pH:5, lig:"ac", CT:0.2, x:"none", CY:0.01, ind:"PAN"}},
+  {id:"dur", n:{es:"Mezcla Ca²⁺ + Mg²⁺ (dureza) con NET · pH 10", va:"Mescla Ca²⁺ + Mg²⁺ (duresa) amb NET · pH 10", en:"Ca²⁺ + Mg²⁺ mixture (hardness) with EBT · pH 10"},
+   s:{m:"Ca", CM:0.004, mix:true, n:"Mg", CN:0.002, V0:50, pH:10, lig:"nh3", CT:0.2, x:"none", CY:0.01, ind:"NET"}},
+  {id:"nica", n:{es:"Mezcla Ni²⁺ + Ca²⁺ con murexida · tampón amoniacal", va:"Mescla Ni²⁺ + Ca²⁺ amb murexida · tampó amoniacal", en:"Ni²⁺ + Ca²⁺ mixture with murexide · ammonia buffer"},
+   s:{m:"Ni", CM:0.01, mix:true, n:"Ca", CN:0.01, V0:25, pH:10, lig:"nh3", CT:0.1, x:"none", CY:0.01, ind:"MUR"}},
+  {id:"bipb", n:{es:"Mezcla Bi³⁺ + Pb²⁺ a pH 2 con violeta de pirocatecol", va:"Mescla Bi³⁺ + Pb²⁺ a pH 2 amb violeta de pirocatecol", en:"Bi³⁺ + Pb²⁺ mixture at pH 2 with pyrocatechol violet"},
+   s:{m:"Bi", CM:0.01, mix:true, n:"Pb", CN:0.01, V0:25, pH:2, lig:"none", CT:0, x:"none", CY:0.01, ind:"VPC"}}
+];
+
+/* ════════ COLORES DEL INDICADOR ════════ */
+const rgbaOf = name => { const c = C[name]; return c ? [c[0], c[1], c[2], 0.82] : [255, 255, 255, 0.05]; };
+const css = c => `rgba(${c[0].toFixed(0)},${c[1].toFixed(0)},${c[2].toFixed(0)},${c[3].toFixed(3)})`;
+const mixC = (list) => {   // [[peso, rgba], …]
+  const o = [0, 0, 0, 0]; let w = 0;
+  list.forEach(([p, c]) => { if (p > 0) { for (let i = 0; i < 4; i++) o[i] += p * c[i]; w += p; } });
+  return w ? o.map(v => v / w) : [255, 255, 255, 0.05];
+};
+const eff = c => [0, 1, 2].map(i => c[3] * c[i] + (1 - c[3]) * 250);   // color percibido sobre fondo claro
+const dist = (a, b) => { const x = eff(a), y = eff(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+function minColorName(I, k) { return typeof I.mc === "string" ? I.mc : (I.mc[k] || I.mc._); }
+function freeColor(I, pH) {
+  const f = indFractions(I, pH).frac;
+  let kmax = 0; f.forEach((v, i) => { if (v > f[kmax]) kmax = i; });
+  return { rgba: mixC(f.map((p, i) => [p, rgbaOf(I.col[i] || "incoloro")])), name: I.col[kmax] || "incoloro", frac: f };
+}
+/* Color de la disolución en un estado de la valoración */
+function colorState(st) {
+  if (!M.I) return { rgba: [255, 255, 255, 0.05], name: t("sinInd"), fMIn: 0 };
+  let R = 0; const parts = [];
+  M.mets.forEach((m, i) => { if (m.KIn) { const r = m.KIn * st.free[i]; R += r; parts.push([r, rgbaOf(m.minCol)]); } });
+  const ff = 1 / (1 + R);
+  const list = [[ff, M.free.rgba]].concat(parts.map(([r, c]) => [r / (1 + R), c]));
+  const rgba = mixC(list);
+  let name;
+  let mainMIn = null, best = -1;
+  M.mets.forEach((m, i) => { if (m.KIn && m.KIn * st.free[i] > best) { best = m.KIn * st.free[i]; mainMIn = m.minCol; } });
+  if (ff > 0.9 || !mainMIn) name = coln(M.free.name);
+  else if (ff < 0.1) name = coln(mainMIn);
+  else name = t("virando", { a: coln(mainMIn), b: coln(M.free.name) });
+  return { rgba, name, fMIn: 1 - ff, R };
+}
+
+/* ════════ MODELO ════════ */
+function medio() { return { pH: S.pH, lig: S.lig, CT: S.CT, x: S.x, cx: S.CX }; }
+function construir() {
+  const med = medio();
+  const I = IND.find(x => x.id === S.ind) || null;
+  const keys = S.mix ? [S.m, S.n] : [S.m];
+  const Cs = S.mix ? [S.CM, S.CN] : [S.CM];
+  const mets = keys.map((k, i) => {
+    const my = condMY(k, med), mi = I ? condMIn(I, k, med) : null;
+    return { k, C: Cs[i], my, mi, K: p10(my.logKp), KIn: mi ? p10(mi.logKp) : 0,
+             minCol: I && mi ? minColorName(I, k) : null };
+  });
+  const m = { med, I, mets, mix: S.mix };
+  m.free = I ? freeColor(I, S.pH) : null;
+  m.sys = buildSys(mets, S.CY, S.V0, S.Vmax);
+
+  // puntos de equivalencia
+  const VT = mets.reduce((a, x) => a + x.C, 0) * S.V0 / S.CY;
+  m.VT = VT;
+  if (S.mix) {
+    const ord = mets.map((x, i) => i).sort((a, b) => mets[b].my.logKp - mets[a].my.logKp);
+    m.order = ord;
+    const v1 = mets[ord[0]].C * S.V0 / S.CY;
+    m.eqs = [{ V: v1, idx: ord[0], lab: t("annPE") + subN(1) }, { V: VT, idx: ord[1], lab: t("annPEt") }];
+    m.dK = mets[ord[0]].my.logKp - mets[ord[1]].my.logKp;
+  } else {
+    m.eqs = [{ V: VT, idx: 0, lab: t("annPE") }];
+  }
+  m.eqs.forEach(e => { e.st = stateV(m.sys, e.V); });
+
+  // curva: malla uniforme en log [Y′]
+  const N = 5000, pts = [];
+  for (let i = 0; i <= N; i++) {
+    const ly = m.sys.lyLo + (m.sys.lyHi - m.sys.lyLo) * i / N;
+    const st = stateY(m.sys, p10(ly));
+    if (st.v > S.Vmax * 1.002) break;
+    pts.push({ v: st.v, pY: -ly, pM: st.free.map(f => -LG(f)) });
+  }
+  m.pts = pts;
+  const all = []; pts.forEach(p => { p.pM.forEach(v => all.push(v)); });
+  m.pMmax = Math.max(...all.filter(isFinite));
+  m.pYend = pts.length ? pts[pts.length - 1].pY : 10;
+  // curvas individuales: cada metal valorado solo, con la misma concentración y el mismo medio
+  m.indiv = null;
+  if (S.mix && S.indiv) m.indiv = mets.map(x => {
+    const s1 = buildSys([x], S.CY, S.V0, S.Vmax), out = [];
+    for (let i = 0; i <= 2500; i++) {
+      const ly = s1.lyLo + (s1.lyHi - s1.lyLo) * i / 2500, st = stateY(s1, p10(ly));
+      if (st.v > S.Vmax * 1.002) break;
+      out.push({ v: st.v, pY: -ly, pM: -LG(st.free[0]) });
+    }
+    return out;
+  });
+  // pY′ no está definido en v = 0 ([Y′] → 0): la curva de pY′ empieza con la primera gota
+  m.vY0 = Math.min(0.05, VT * 0.002);
+  m.pYstart = -LG(stateV(m.sys, m.vY0).y);
+
+  // punto final y duración del viraje
+  m.end = null;
+  if (I && mets.some(x => x.KIn)) {
+    const r = yAtR(m.sys, 0.1);
+    m.end = { status: r.status };
+    if (r.status === "ok") {
+      const st = stateY(m.sys, r.y);
+      m.end.st = st; m.end.V = st.v;
+      let ref = m.eqs[0];
+      m.eqs.forEach(e => { if (Math.abs(e.V - st.v) < Math.abs(ref.V - st.v)) ref = e; });
+      m.end.ref = ref;
+      m.end.Er = (st.v - ref.V) / ref.V * 100;
+      // metal que domina el viraje
+      let bi = 0, bv = -1;
+      mets.forEach((x, i) => { const r2 = x.KIn * st.free[i]; if (r2 > bv) { bv = r2; bi = i; } });
+      m.end.idx = bi;
+      const r10 = yAtR(m.sys, 10);
+      const V1 = r10.status === "ok" ? stateY(m.sys, r10.y).v : 0;
+      m.end.dur = st.v - V1;
+    }
+  }
+  // metal responsable del viraje: en mezclas, una sola banda de viraje (la de ese metal)
+  if (!S.mix) m.vi = 0;
+  else if (m.end && m.end.status === "ok") m.vi = m.end.idx;
+  else m.vi = mets[m.order[1]].mi ? m.order[1] : m.order[0];
+  // si los dos metales se valoran juntos (Δlog K′ < 4) solo hay un cambio de color: una sola banda
+  m.joint = S.mix && m.dK < 4;
+  m.showBand = i => !!mets[i].mi && i === m.vi;   // un solo indicador → un solo viraje
+  return m;
+}
+
+/* ════════ LIENZO ════════ */
+function tok(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function prep(cv) {
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2.5);
+  cv.width = Math.max(1, Math.round(r.width * dpr));
+  cv.height = Math.max(1, Math.round(r.height * dpr));
+  const x = cv.getContext("2d");
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.clearRect(0, 0, r.width, r.height);
+  return { x, w: r.width, h: r.height };
+}
+function pasoBonito(span, objetivo) {
+  const bruto = span / objetivo, mag = Math.pow(10, Math.floor(LG(bruto))), r = bruto / mag;
+  return (r < 1.5 ? 1 : r < 3.5 ? 2 : r < 7.5 ? 5 : 10) * mag;
+}
+function ejes(x, L, T, W, H, xmin, xmax, ymin, ymax, xlab, ylab, ystep) {
+  const ink3 = tok("--ink-muted"), rule = tok("--border");
+  const px = v => L + (v - xmin) / (xmax - xmin) * W;
+  const py = v => T + H - (v - ymin) / (ymax - ymin) * H;
+  x.font = '10px "IBM Plex Mono", monospace'; x.lineWidth = 1;
+  const xs = pasoBonito(xmax - xmin, 7);
+  for (let v = 0; v <= xmax + 1e-9; v += xs) {
+    if (v < xmin - 1e-9) continue;
+    const X = Math.round(px(v)) + .5;
+    x.strokeStyle = rule; x.beginPath(); x.moveTo(X, T); x.lineTo(X, T + H); x.stroke();
+    x.fillStyle = ink3; x.textAlign = "center"; x.textBaseline = "top";
+    x.fillText(nf(v, xs < 0.01 ? 3 : xs < 0.1 ? 2 : xs < 1 ? 1 : 0), X, T + H + 7);
+  }
+  const ys = ystep || pasoBonito(ymax - ymin, 6);
+  for (let v = Math.ceil(ymin / ys) * ys; v <= ymax + 1e-9; v += ys) {
+    const Y = Math.round(py(v)) + .5;
+    x.strokeStyle = rule; x.beginPath(); x.moveTo(L, Y); x.lineTo(L + W, Y); x.stroke();
+    x.fillStyle = ink3; x.textAlign = "right"; x.textBaseline = "middle";
+    x.fillText(nf(v, ys < 1 ? 1 : 0), L - 8, Y);
+  }
+  x.strokeStyle = tok("--border-strong"); x.lineWidth = 1.2;
+  x.beginPath(); x.moveTo(L + .5, T); x.lineTo(L + .5, T + H + .5); x.lineTo(L + W, T + H + .5); x.stroke();
+  x.fillStyle = ink3; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.fillText(xlab, L + W / 2, T + H + 30);
+  x.save(); x.translate(13, T + H / 2); x.rotate(-Math.PI / 2); x.textAlign = "center"; x.fillText(ylab, 0, 0); x.restore();
+  return { px, py };
+}
+function seriesColor(i) { return i === 0 ? tok("--accent") : tok("--s3"); }
+function yRange() {
+  let top = 0;
+  if (S.ymode !== "Y") top = Math.max(top, M.pMmax);
+  if (S.ymode !== "M") top = Math.max(top, M.pYstart);
+  if (M.I && S.band && S.ymode !== "Y") M.mets.forEach((m, i) => { if (M.showBand(i)) top = Math.max(top, m.mi.logKp + 1); });
+  top = Math.max(8, Math.ceil(top + 1));
+  return Math.min(top, 60);
+}
+function yLabel() {
+  const pm = M.mix ? "pM′" : pX(S.m);
+  return S.ymode === "M" ? pm : S.ymode === "Y" ? "pY′" : pm + " · pY′";
+}
+let GEOM = null;
+const getPY = p => p.pY;
+function dibujarPrincipal() {
+  const cv = $("cMain"), { x, w, h } = prep(cv);
+  const L = 52, T = 14, R = 16, B = 40, W = w - L - R, H = h - T - B;
+  if (W < 40 || H < 40) return;
+  const ymax = yRange(), clampY = v => Math.max(0, Math.min(ymax, v));
+  GEOM = { L, W, ymax };
+
+  // banda(s) de viraje del indicador
+  if (M.I && S.band && S.ymode !== "Y") {
+    M.mets.forEach((m, i) => {
+      if (!M.showBand(i)) return;
+      const lo = m.mi.logKp - 1, hi = m.mi.logKp + 1;
+      const yA = T + H - (clampY(hi) / ymax) * H, yB = T + H - (clampY(lo) / ymax) * H;
+      if (yB - yA < 0.5) return;
+      const g = x.createLinearGradient(0, yB, 0, yA);
+      const a = rgbaOf(m.minCol), b = M.free.rgba;
+      g.addColorStop(0, `rgba(${a[0]},${a[1]},${a[2]},.28)`);
+      g.addColorStop(1, `rgba(${b[0].toFixed(0)},${b[1].toFixed(0)},${b[2].toFixed(0)},.28)`);
+      x.fillStyle = g; x.fillRect(L, yA, W, yB - yA);
+      if (M.mix) {
+        x.fillStyle = seriesColor(i); x.font = '600 9.5px "IBM Plex Mono", monospace';
+        x.textAlign = "right"; x.textBaseline = "top"; x.globalAlpha = .9;
+        x.fillText(msym(m.k) + "In", L + W - 4, yA + 2); x.globalAlpha = 1;
+      }
+    });
+  }
+  const { px, py } = ejes(x, L, T, W, H, 0, S.Vmax, 0, ymax, t("axV"), yLabel(), ymax > 40 ? 10 : ymax > 20 ? 4 : 2);
+
+  const trazo = (get, desde, hasta, color, ancho, dash) => {
+    x.beginPath(); let e = false;
+    for (const p of M.pts) {
+      if (get === getPY && p.v < M.vY0) continue;
+      if (p.v < desde - 1e-9 || p.v > hasta + 1e-9) continue;
+      const val = get(p); if (!isFinite(val)) continue;
+      const X = px(Math.max(0, p.v)), Y = py(clampY(val));
+      e ? x.lineTo(X, Y) : (x.moveTo(X, Y), e = true);
+    }
+    x.strokeStyle = color; x.lineWidth = ancho; x.lineJoin = "round"; x.lineCap = "round";
+    x.setLineDash(dash || []); x.stroke(); x.setLineDash([]);
+  };
+  const series = [];
+  if (S.ymode !== "Y") M.mets.forEach((m, i) => series.push({ get: p => p.pM[i], col: seriesColor(i), dash: null, i }));
+  if (S.ymode !== "M") series.push({ get: getPY, col: tok("--series-b"), dash: S.ymode === "B" ? [7, 4] : null, i: -1 });
+  series.forEach(s => trazo(s.get, 0, S.Vmax, tok("--border-strong"), 1.5, s.dash));
+
+  // curvas individuales (metal valorado solo), en discontinuo fino
+  if (M.indiv) M.indiv.forEach((arr, i) => {
+    const draw = get => {
+      x.beginPath(); let e = false;
+      for (const p of arr) {
+        const val = get(p); if (!isFinite(val)) continue;
+        if (get === getPY && p.v < M.vY0) continue;
+        const X = px(Math.max(0, p.v)), Y = py(clampY(val));
+        e ? x.lineTo(X, Y) : (x.moveTo(X, Y), e = true);
+      }
+      x.strokeStyle = seriesColor(i); x.lineWidth = 1.5; x.globalAlpha = .75;
+      x.setLineDash([2, 4]); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+    };
+    if (S.ymode !== "Y") draw(p => p.pM);
+    if (S.ymode !== "M") draw(getPY);
+  });
+
+  // equivalencias
+  M.eqs.forEach((e, j) => {
+    if (e.V > S.Vmax) return;
+    const X = px(e.V);
+    x.setLineDash([4, 4]); x.strokeStyle = tok("--accent-2"); x.lineWidth = 1.3; x.globalAlpha = .85;
+    x.beginPath(); x.moveTo(X, T); x.lineTo(X, T + H); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+    const vals = [];
+    if (S.ymode !== "Y") vals.push(-LG(e.st.free[e.idx]));
+    if (S.ymode !== "M") vals.push(-LG(e.st.y));
+    vals.forEach(v => {
+      const Y = py(clampY(v));
+      x.fillStyle = tok("--surface"); x.beginPath(); x.arc(X, Y, 5, 0, 7); x.fill();
+      x.strokeStyle = tok("--accent-2"); x.lineWidth = 2.2; x.beginPath(); x.arc(X, Y, 4.4, 0, 7); x.stroke();
+    });
+    x.fillStyle = tok("--accent-2"); x.font = '600 10px "IBM Plex Mono", monospace';
+    const der = X > L + W - 90;
+    x.textAlign = der ? "right" : "left"; x.textBaseline = "top";
+    x.fillText(e.lab + " " + nf(e.V, dV()) + " mL", X + (der ? -6 : 6), T + 3 + j * 13);
+  });
+
+  // tramo ya añadido
+  series.forEach(s => trazo(s.get, 0, Math.min(S.V, S.Vmax), s.col, 2.6, s.dash));
+
+  // punto final
+  if (M.end && M.end.status === "ok" && M.end.V <= S.Vmax) {
+    const st = M.end.st, VX = px(st.v);
+    const val = S.ymode === "Y" ? -LG(st.y) : -LG(st.free[M.end.idx]);
+    const VY = py(clampY(val));
+    x.strokeStyle = tok("--accent-2"); x.lineWidth = 1.2; x.globalAlpha = .75;
+    x.beginPath(); x.moveTo(L, VY); x.lineTo(VX, VY); x.stroke(); x.globalAlpha = 1;
+    x.save(); x.translate(VX, VY); x.rotate(Math.PI / 4);
+    x.fillStyle = tok("--accent-2"); x.fillRect(-4.2, -4.2, 8.4, 8.4);
+    x.strokeStyle = tok("--surface"); x.lineWidth = 2; x.strokeRect(-4.2, -4.2, 8.4, 8.4); x.restore();
+    x.fillStyle = tok("--accent-2"); x.font = '600 10px "IBM Plex Mono", monospace';
+    const der = VX > L + W - 110;
+    x.textAlign = der ? "right" : "left"; x.textBaseline = "bottom";
+    x.fillText(t("annEnd", { v: nf(st.v, 2) }), VX + (der ? -8 : 8), VY - 7);
+  }
+
+  // punto actual
+  const cur = stateV(M.sys, S.V), X = px(Math.min(S.V, S.Vmax));
+  const curVals = [];
+  if (S.ymode !== "Y") M.mets.forEach((m, i) => curVals.push([-LG(cur.free[i]), seriesColor(i)]));
+  if (S.ymode !== "M" && S.V >= M.vY0) curVals.push([-LG(cur.y), tok("--series-b")]);
+  curVals.forEach(([v, c]) => {
+    const Y = py(clampY(v));
+    x.fillStyle = c; x.beginPath(); x.arc(X, Y, 5.4, 0, 7); x.fill();
+    x.strokeStyle = tok("--surface"); x.lineWidth = 2; x.beginPath(); x.arc(X, Y, 5.4, 0, 7); x.stroke();
+  });
+
+  if (hoverV !== null) {
+    const hs = stateV(M.sys, hoverV), HX = px(hoverV);
+    x.setLineDash([2, 3]); x.strokeStyle = tok("--ink-muted"); x.lineWidth = 1;
+    x.beginPath(); x.moveTo(HX, T); x.lineTo(HX, T + H); x.stroke(); x.setLineDash([]);
+  }
+}
+
+/* ════════ LEYENDA ════════ */
+function pintarLeyenda() {
+  const it = [];
+  const line = (col, txt, dash) => `<span class="lg"><i style="border-top-color:${col};border-top-style:${dash ? "dashed" : "solid"}"></i> <span>${txt}</span></span>`;
+  if (S.ymode !== "Y") M.mets.forEach((m, i) => it.push(line(i ? "var(--s3)" : "var(--accent)", pX(m.k))));
+  if (S.ymode !== "M") it.push(line("var(--series-b)", "pY′", S.ymode === "B"));
+  if (M.indiv) M.mets.forEach((m, i) => it.push(`<span class="lg"><i style="border-top-color:${i ? "var(--s3)" : "var(--accent)"};border-top-style:dotted;border-top-width:2.5px"></i> <span>${t("lgSolo", { m: mion(m.k) })}</span></span>`));
+  it.push(`<span class="lg"><i style="border-top-color:var(--border-strong)"></i> <span>${t("lgGhost")}</span></span>`);
+  it.push(line("var(--accent-2)", t("lgPE"), true));
+  if (M.I && S.band && S.ymode !== "Y" && M.mets.some((m, i) => M.showBand(i)))
+    it.push(`<span class="lg"><i style="border-top-color:var(--accent-2);border-top-width:9px;border-radius:2px;opacity:.35"></i> <span>${t("lgInt")}${M.mix ? " · " + msym(M.mets[M.vi].k) + "In" : ""}</span></span>`);
+  if (M.end && M.end.status === "ok") it.push(`<span class="lg"><i class="rombo"></i> <span>${t("lgFin")}</span></span>`);
+  $("legend").innerHTML = it.join("");
+}
+
+/* ════════ MONTAJE (SVG) ════════ */
+function pintarRig() {
+  const cap = [1, 2, 5, 10, 25, 50, 100, 150, 200, 250, 300, 400, 500].find(c => c >= S.Vmax - 1e-9) || 500;
+  const g = $("bur-ticks");
+  if (g.dataset.cap !== String(cap)) {
+    g.dataset.cap = String(cap);
+    let s = "";
+    for (let i = 0; i <= 10; i++) {
+      const v = cap * i / 10, y = 16 + (i / 10) * 278;
+      s += `<line x1="54" y1="${y.toFixed(1)}" x2="${i % 2 === 0 ? 68 : 62}" y2="${y.toFixed(1)}"/>`;
+      if (i % 2 === 0) s += `<text x="84" y="${(y + 3).toFixed(1)}" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="var(--ink-muted)" text-anchor="end" stroke="none">${+v.toFixed(2)}</text>`;
+    }
+    g.innerHTML = s;
+  }
+  const frac = Math.max(0, Math.min(1, S.V / cap));
+  const liq = $("bur-liq"), n0 = 16 + frac * 278;
+  liq.setAttribute("y", n0.toFixed(1)); liq.setAttribute("height", Math.max(0, 278 - frac * 278).toFixed(1));
+  const men = $("menisco"); men.setAttribute("cy", n0.toFixed(1)); men.style.opacity = frac >= 1 ? 0 : .8;
+  const c = colorState(stateV(M.sys, S.V));
+  const nivel = 32 + Math.min(20, (S.V / Math.max(S.Vmax, 1)) * 20);
+  const ml = $("mat-liq");
+  ml.setAttribute("y", (424 - nivel).toFixed(1)); ml.setAttribute("height", nivel.toFixed(1));
+  ml.setAttribute("fill", css(c.rgba));
+  $("gota").classList.toggle("on", playing);
+  $("llave").setAttribute("transform", playing ? "rotate(90 70 311)" : "");
+}
+
+/* ════════ LECTURAS ════════ */
+function pintarLecturas() {
+  const st = stateV(M.sys, S.V);
+  $("rd-pmk").textContent = pX(S.m);
+  $("rd-pm").textContent = nf(-LG(st.free[0]), 2);
+  $("rd-v").textContent = nf(S.V, dV()) + " mL";
+  $("rd-f").textContent = nf(S.V / M.VT, 3);
+  $("rd-pn-row").style.display = M.mix ? "" : "none";
+  if (M.mix) { $("rd-pnk").textContent = pX(S.n); $("rd-pn").textContent = nf(-LG(st.free[1]), 2); }
+  $("rd-py").textContent = S.V < M.vY0 ? "—" : nf(-LG(st.y), 2);
+  const c = colorState(st);
+  $("rd-min").textContent = M.I && M.mets.some(m => m.KIn) ? nf(c.fMIn * 100, 0) + " %" : "—";
+  $("rd-swatch").style.background = css(c.rgba);
+  $("rd-colname").textContent = c.name;
+  const cerca = M.eqs.some(e => Math.abs(S.V - e.V) < Math.max(0.02, e.V * 0.002));
+  let etapa, cls;
+  if (cerca) { etapa = t("stAt"); cls = "dot eq"; }
+  else if (S.V < M.eqs[0].V) { etapa = t("stBefore"); cls = "dot"; }
+  else if (S.V > M.VT) { etapa = t("stExcess"); cls = "dot after"; }
+  else { etapa = t("stBetween"); cls = "dot"; }
+  $("rd-stage").textContent = etapa; $("rd-dot").className = cls;
+  // escala superior
+  const pm = -LG(st.free[M.vi]);
+  $("phmark").style.left = (Math.max(0, Math.min(BAR.max, pm)) / BAR.max * 100).toFixed(2) + "%";
+  $("phmark-v").textContent = pX(M.mets[M.vi].k) + " " + nf(pm, 2);
+}
+
+/* Escala superior: pM′ del analito 1 con el intervalo de viraje del indicador */
+const BAR = { max: 14 };
+function pintarEscala() {
+  BAR.max = Math.max(10, Math.ceil(Math.max(M.pMmax, M.mets[M.vi].mi ? M.mets[M.vi].mi.logKp + 1.5 : 0) / 2) * 2);
+  $("pmbar-k").innerHTML = t("pmbarK", { p: pX(M.mets[M.vi].k) });
+  const step = BAR.max > 16 ? 4 : 2, tk = [];
+  for (let v = 0; v <= BAR.max; v += step) tk.push(`<span style="left:${(v / BAR.max * 100).toFixed(2)}%">${v}</span>`);
+  $("phticks").innerHTML = tk.join("");
+  const pc = p => (Math.max(0, Math.min(BAR.max, p)) / BAR.max * 100).toFixed(2);
+  let h = "";
+  M.mets.forEach((m, i) => {
+    if (!m.mi || i !== M.vi) return;
+    const a = +pc(m.mi.logKp - 1), b = +pc(m.mi.logKp + 1);
+    if (b - a <= 0) return;
+    h += `<div class="phbar-band ${i ? "n2" : ""}" style="left:${a}%;width:${(b - a).toFixed(2)}%;background:linear-gradient(90deg,${css(rgbaOf(m.minCol))},${css(M.free.rgba)})" title="${pX(m.k)}: ${nf(m.mi.logKp - 1, 2)} – ${nf(m.mi.logKp + 1, 2)}"></div>`;
+  });
+  M.eqs.forEach(e => {
+    if (e.idx !== M.vi) return;
+    h += `<div class="phbar-notch" style="left:${pc(-LG(e.st.free[M.vi]))}%" title="${t("lgPE")}"></div>`;
+  });
+  $("ph-overlay").innerHTML = h;
+}
+
+/* ════════ CONSTANTES (panel izquierdo) ════════ */
+function pintarConstantes() {
+  let h = "";
+  M.mets.forEach((m, i) => {
+    h += `<div class="c ${i ? "k2" : ""}"><span class="lbl">log K′<sub>${msym(m.k)}Y</sub></span><b>${nf(m.my.logKp, 2)}</b><span class="ka">log K ${nf(m.my.logK, 1)}</span></div>`;
+    if (M.I) h += m.mi
+      ? `<div class="c ${i ? "k2" : ""}"><span class="lbl">log K′<sub>${msym(m.k)}In</sub></span><b>${nf(m.mi.logKp, 2)}</b><span class="ka">${M.I.id} · log K ${m.mi.min ? "≥ " : ""}${nf(m.mi.logK, 1)}</span></div>`
+      : `<div class="c ${i ? "k2" : ""}"><span class="lbl">log K′<sub>${msym(m.k)}In</sub></span><b class="warnb" style="font-size:12px">—</b><span class="ka">${t("sinDatos", { m: msym(m.k) })}</span></div>`;
+  });
+  $("consts").innerHTML = h;
+}
+
+/* Sustituye M/N genéricos de los subíndices por los símbolos reales de los metales */
+const spM = (s, m1, m2) => s.split("<sub>MY</sub>").join(`<sub>${m1}Y</sub>`).split("<sub>M</sub>").join(`<sub>${m1}</sub>`)
+  .split("<sub>NY</sub>").join(`<sub>${m2 || "N"}Y</sub>`).split("<sub>N</sub>").join(`<sub>${m2 || "N"}</sub>`);
+/* ════════ TIRA DE RESULTADOS ════════ */
+function pintarTira() {
+  let html = "";
+  const cell = (k, v, n, cls, vcls) => `<div class="cell ${cls || ""}"><span class="k">${k}</span><span class="v ${vcls || ""}">${v}</span><span class="n">${n}</span></div>`;
+  M.eqs.forEach((e, j) => {
+    const act = Math.abs(S.V - e.V) < Math.max(0.05, e.V * 0.004);
+    const lab = M.mix ? (j === 0 ? t("cellPE1", { m: mion(M.mets[e.idx].k) }) : t("cellPEt", { m: M.mets.map(m => mion(m.k)).join(" + ") })) : t("cellPE");
+    html += cell(lab, nf(e.V, dV()) + " mL", `${pX(M.mets[e.idx].k)} = ${nf(-LG(e.st.free[e.idx]), 2)} · pY′ = ${nf(-LG(e.st.y), 2)}`, act ? "mark" : "");
+  });
+  M.mets.forEach(m => {
+    const v = m.my.logKp + LG(m.C), ok = v >= 6;
+    html += cell(t("cellQ", { m: mion(m.k) }), "K′·C = 10<sup>" + nf(v, 2) + "</sup>", spM(t("cellQn", { s: ok ? "≥" : "<" }), msym(m.k)), "", ok ? "okv" : "badv");
+  });
+  if (M.mix) {
+    const q2 = M.mets[M.order[1]].my.logKp + LG(M.mets[M.order[1]].C);
+    html += cell(`<span style="text-transform:none;letter-spacing:0">${spM(t("cellDK"), msym(M.mets[M.order[0]].k), msym(M.mets[M.order[1]].k))}</span>`, nf(M.dK, 2), M.dK >= 4 ? t("cellDKsep") : (q2 >= 6 ? t("cellDKsim") : t("cellDKint")), "", M.dK >= 4 ? "okv" : "warnv");
+  } else {
+    const e = M.eqs[0];
+    const s0 = Math.abs(-LG(stateV(M.sys, e.V * 1.001).free[0]) + LG(stateV(M.sys, e.V * 0.999).free[0]));
+    html += cell(t("cellJump", { p: pX(S.m) }), nf(s0, 2) + " " + t("uds"), t("cellJumpN"));
+  }
+  if (!M.I) {
+    html += cell(t("cellNoInd"), "—", t("cellNoIndN"));
+  } else if (M.end) {
+    if (M.end.status === "ok") {
+      const st = M.end.st, k = M.mets[M.end.idx].k;
+      html += cell(t("cellEnd"), nf(st.v, 2) + " mL", t("cellEndN", { i: M.I.id, c: coln(M.free.name), p: pX(k), v: nf(-LG(st.free[M.end.idx]), 2) }));
+      const ok = Math.abs(M.end.Er) <= 1;
+      html += cell(t("cellErr"), (M.end.Er > 0 ? "+" : "") + nf(M.end.Er, 2) + " %",
+        (ok ? t("errGood") : t("errBad")) + (M.mix ? " · " + t("errRef", { pe: M.end.ref.lab }) : "") +
+        (dist(rgbaOf(M.mets[M.end.idx].minCol), M.free.rgba) < 130 ? " · " + t("errCol") : ""), "", ok ? "okv" : "badv");
+      const g = M.end.dur / 0.05;
+      html += cell(t("cellDur"), "≈ " + nf(g, g < 10 ? 1 : 0) + " " + t("gotas"),
+        t("durN", { v: nf(M.end.dur, 2) }) + " · " + (g <= 2 ? t("durNit") : g <= 5 ? t("durMed") : t("durGrad")), "", g > 5 ? "warnv" : "");
+    } else if (M.end.status === "start") {
+      html += cell(t("cellEnd"), t("cellEndStart"), t("cellEndStartN"), "", "badv");
+    } else {
+      html += cell(t("cellEnd"), t("cellEndNever"), t("cellEndNeverN"), "", "badv");
+    }
+  }
+  $("strip").innerHTML = html;
+}
+
+/* ════════ PESTAÑA · ERROR DE VALORACIÓN ════════ */
+function frac(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+function pintarError() {
+  const box = $("pn-err");
+  if (!M.I) { box.innerHTML = `<p class="note" style="padding:14px">${t("noIndErr")}</p>`; return; }
+  const CY = S.CY, V0 = S.V0;
+  let h = `<div class="steps">`;
+  const step = (n, tt, xx) => `<div class="stp"><span class="nn">${n}</span><div><div class="tt">${tt}</div><div class="xx">${xx}</div></div></div>`;
+  if (!M.mix) {
+    const m = M.mets[0], e = M.eqs[0], p = pX(m.k);
+    h += step(1, t("e1t"), t("e1x") + `<div class="fx">v<sub>eq</sub> = C<sub>M</sub>·V₀ / C<sub>Y</sub> = ${fc(m.C)} × ${nf(V0, 1)} / ${fc(CY)} = <b>${nf(e.V, 3)} mL</b></div>`);
+    if (m.mi) {
+      const pmeq = -LG(e.st.free[0]), pmpf = m.mi.logKp + 1, Mpf = p10(-pmpf);
+      h += step(2, t("e2t", { p }), t("e2x") + `<div class="fx">${p}<sub>eq</sub> = <b>${nf(pmeq, 2)}</b></div>`);
+      h += step(3, t("e3t", { p }), t("e3x") + `<div class="fx">${p}<sub>pf</sub> = log K′<sub>MIn</sub> + 1 = ${nf(m.mi.logKp, 2)} + 1 = <b>${nf(pmpf, 2)}</b></div>`);
+      if (M.end.status === "ok") {
+        const cmp = t(pmpf < pmeq ? "e4before" : "e4after", { a: p + "<sub>pf</sub> " + nf(pmpf, 2), b: p + "<sub>eq</sub> " + nf(pmeq, 2) });
+        const K = m.K;
+        h += step(4, t("e4t"), cmp + `<div class="fx">[M′]<sub>pf</sub> = 10<sup>−${nf(pmpf, 2)}</sup> = ${expo(Mpf)} M</div>` +
+          `<div class="fx">v<sub>f</sub> = V₀·(C<sub>M</sub> − [M′]<sub>pf</sub>) / ([M′]<sub>pf</sub>·(1 + K′C<sub>Y</sub>/(1 + K′[M′]<sub>pf</sub>)))</div>` +
+          `<div class="fx">v<sub>f</sub> = ${nf(V0, 1)}·(${expo(m.C)} − ${expo(Mpf)}) / (${expo(Mpf)}·(1 + 10<sup>${nf(m.my.logKp, 2)}</sup>·${expo(CY)}/(1 + 10<sup>${nf(m.my.logKp, 2)}</sup>·${expo(Mpf)}))) = <b>${nf(M.end.V, 3)} mL</b></div>`);
+        h += step(5, t("e5t"), `<div class="fx">E<sub>r</sub>(%) = (v<sub>f</sub> − v<sub>eq</sub>)/v<sub>eq</sub> × 100 = (${nf(M.end.V, 3)} − ${nf(e.V, 3)})/${nf(e.V, 3)} × 100 = <b>${M.end.Er > 0 ? "+" : ""}${nf(M.end.Er, 2)} %</b></div>`);
+      }
+    } else {
+      h += step(2, t("e3t", { p }), t("e3noData", { m: mion(m.k) }));
+    }
+  } else {
+    const o = M.order, a = M.mets[o[0]], b = M.mets[o[1]];
+    h += step(1, t("e1t"), t("e1xMix") + `<div class="fx">v<sub>eq,1</sub> = C<sub>${msym(a.k)}</sub>·V₀/C<sub>Y</sub> = <b>${nf(M.eqs[0].V, 3)} mL</b> · v<sub>eq,total</sub> = (C<sub>${msym(a.k)}</sub> + C<sub>${msym(b.k)}</sub>)·V₀/C<sub>Y</sub> = <b>${nf(M.VT, 3)} mL</b></div>`);
+    const lines = M.mets.map(m => m.mi ? `log K′<sub>${msym(m.k)}In</sub> = ${nf(m.mi.logKp, 2)}` : t("e3noData", { m: mion(m.k) })).join(" · ");
+    h += step(2, t("e3t", { p: "pM′" }), t("e3xMix") + `<div class="fx">${lines}</div>`);
+    if (M.end.status === "ok") {
+      const st = M.end.st;
+      const rr = M.mets.map((m, i) => m.KIn ? m.KIn * st.free[i] : 0), RR = rr.reduce((p, q) => p + q, 0);
+      const pct = v => { const x = v / RR * 100; return x >= 99.95 ? "> 99,9" .replace(",", LANG === "en" ? "." : ",") : x < 0.05 ? "< 0" + (LANG === "en" ? "." : ",") + "1" : nf(x, 1); };
+      const contrib = M.mets.map((m, i) => `${msym(m.k)}In′ ${pct(rr[i])} %`).join(" · ");
+      h += step(3, t("e4t"), t("e4mix") + `<div class="fx">v<sub>f</sub> = <b>${nf(st.v, 3)} mL</b> · ${M.mets.map((m, i) => `${pX(m.k)} = ${nf(-LG(st.free[i]), 2)}`).join(" · ")}</div>` +
+        t("e3contrib") + `<div class="fx">${M.mets.map((m, i) => m.KIn ? `K′<sub>${msym(m.k)}In</sub>·[${msym(m.k)}′] = 10<sup>${nf(LG(rr[i]), 2)}</sup>` : `${msym(m.k)}: —`).join(" · ")}</div>` +
+        `<div class="mk ok" style="margin-top:6px"><span class="ic">→</span><span>${t("e3who", { l: contrib, m: mion(M.mets[M.end.idx].k) })}</span></div>`);
+      h += step(4, t("e5t"), `<div class="fx">E<sub>r</sub>(%) = (${nf(st.v, 3)} − ${nf(M.end.ref.V, 3)})/${nf(M.end.ref.V, 3)} × 100 = <b>${M.end.Er > 0 ? "+" : ""}${nf(M.end.Er, 2)} %</b> (${t("errRef", { pe: M.end.ref.lab })})</div>`);
+    }
+  }
+  h += `</div><div class="crit"><div class="tt" style="font-size:13px;font-weight:600">${t("critT")}</div>`;
+  const mk = (cls, txt) => `<div class="mk ${cls}"><span class="ic">${cls === "ok" ? "✓" : cls === "bad" ? "✕" : "!"}</span><span>${txt}</span></div>`;
+  M.mets.forEach((m, i) => {
+    const q = m.my.logKp + LG(m.C);
+    if (!M.mix || i === M.order[0]) h += mk(q >= 6 ? "ok" : "bad", (M.mix ? mion(m.k) + ": " : "") + spM(t(q >= 6 ? "cQok" : "cQbad", { v: nf(q, 2) }), msym(m.k)));
+    if (M.mix && i === M.order[1]) h += mk(q >= 6 ? "ok" : "warn", mion(m.k) + ": " + spM(t("cMixN", { v: nf(q, 2), s: q >= 6 ? "≥" : "<" }), "", msym(m.k)));
+  });
+  if (M.mix) {
+    const q2 = M.mets[M.order[1]].my.logKp + LG(M.mets[M.order[1]].C);
+    h += mk(M.dK >= 4 ? "ok" : "warn", spM(t(M.dK >= 4 ? "cMixSep" : (q2 >= 6 ? "cMixSim" : "cMixInt"), { v: nf(M.dK, 2) }), msym(M.mets[M.order[0]].k), msym(M.mets[M.order[1]].k)));
+  }
+  M.mets.forEach((m, i) => {
+    // en mezclas, desplazamiento y contraste solo para el metal unido al indicador en el punto final
+    if (!m.mi || (M.mix && i !== M.vi)) return;
+    const pre = M.mix ? mion(m.k) + ": " : "";
+    h += m.my.logKp > m.mi.logKp ? mk("ok", pre + t("cDok", { a: "K′<sub>" + msym(m.k) + "Y</sub> = " + nf(m.my.logKp, 2), b: "log K′<sub>" + msym(m.k) + "In</sub> = " + nf(m.mi.logKp, 2) }))
+                                 : mk("bad", pre + t("cDbad", { a: "log K′<sub>" + msym(m.k) + "Y</sub> = " + nf(m.my.logKp, 2), b: "K′<sub>" + msym(m.k) + "In</sub> = " + nf(m.mi.logKp, 2) }));
+    if (m.mi.logKp < 2) h += mk("bad", pre + t("cKlow", { b: nf(m.mi.logKp, 2) }));
+    const d = dist(rgbaOf(m.minCol), M.free.rgba);
+    h += mk(d >= 130 ? "ok" : "warn", pre + t(d >= 130 ? "cCok" : "cCbad", { a: coln(m.minCol), b: coln(M.free.name), p: nf(S.pH, 1) }));
+  });
+  if (M.end && M.end.status === "ok") {
+    const a = Math.abs(M.end.Er);
+    h += mk(a <= 1 ? "ok" : "bad", t(a <= 1 ? "cEok" : "cEbad", { v: nf(a, 2) }));
+  } else if (M.end) {
+    h += mk("bad", M.end.status === "start" ? t("cellEndStartN") : t("cellEndNeverN"));
+  }
+  h += `</div>`;
+  box.innerHTML = h;
+}
+
+/* ════════ PESTAÑA · CONSTANTES E INDICADOR ════════ */
+function diagramaIndicador(I) {
+  // diagrama lineal de predominio de las formas ácido-base del indicador libre
+  const W = 520, Hh = 74, L = 14, R = 14, y0 = 26, hb = 20;
+  const X = p => L + (W - L - R) * Math.max(0, Math.min(14, p)) / 14;
+  const nH = I.H.length; const pk = I.H.slice().reverse();   // pKa crecientes: H_nIn/H_(n-1)In … HIn/In
+  // límites ordenados de menor a mayor pH
+  const bounds = [0].concat(pk.map(v => Math.max(0, Math.min(14, v)))).concat([14]);
+  let s = `<svg viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg" role="img">`;
+  for (let j = 0; j <= nH; j++) {
+    const form = nH - j;   // n.º de H de la forma en ese tramo
+    const c = rgbaOf(I.col[form] || "incoloro");
+    const x1 = X(bounds[j]), x2 = X(bounds[j + 1]);
+    if (x2 - x1 < 0.5) continue;
+    s += `<rect x="${x1}" y="${y0}" width="${x2 - x1}" height="${hb}" fill="${css(c)}" stroke="var(--border-strong)" stroke-width=".6"/>`;
+    const lab = (form === 0 ? "" : "H" + (form > 1 ? subN(form) : "")) + "In";
+    if (x2 - x1 > 22) s += `<text x="${(x1 + x2) / 2}" y="${y0 + 14}" font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--ink)">${lab}</text>`;
+  }
+  pk.forEach(v => { if (v > 0 && v < 14) s += `<text x="${X(v)}" y="${y0 + hb + 13}" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle" fill="var(--ink-muted)">${nf(v, 1)}</text>`; });
+  const xp = X(S.pH);
+  s += `<path d="M${xp} ${y0 - 3} l-5 -9 h10 z" fill="var(--accent)"/><text x="${xp}" y="${y0 - 14}" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" text-anchor="middle" fill="var(--accent)">pH ${nf(S.pH, 1)}</text>`;
+  s += `<text x="${W - R}" y="${y0 + hb + 13}" font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="end" fill="var(--ink-muted)">pH</text></svg>`;
+  return s;
+}
+function pintarK() {
+  let h = `<div class="kgrid">`;
+  const row = (a, b, cls) => `<tr class="${cls || ""}"><td>${a}</td><td>${b}</td></tr>`;
+  M.mets.forEach((m, i) => {
+    const y = m.my;
+    h += `<div class="kcard ${i ? "n2" : ""}"><h4>${t("kM", { m: mion(m.k) + " + Y′ ⇄ " + msym(m.k) + "Y′" })}</h4><table class="kt">`;
+    h += row(t("rLogK"), nf(y.logK, 2));
+    h += row(t("rAM") + `<br><span class="sm">${t("rAMd", { a: nf(y.logAOH, 2), b: nf(y.logAL, 2), c: nf(y.logAX, 2) })}</span>`, "− " + nf(y.logAM, 2));
+    h += row(t("rAY"), "− " + nf(y.logAY, 2));
+    h += row(t("rAMY"), "+ " + nf(y.logAMY, 2));
+    h += row(t("rKp"), nf(y.logKp, 2), "tot");
+    h += `</table></div>`;
+    if (M.I) {
+      h += `<div class="kcard ind"><h4>${t("kI", { i: M.I.id, m: mion(m.k) })}</h4>`;
+      if (m.mi) {
+        h += `<table class="kt">${row(t("rLogK"), (m.mi.min ? "≥ " : "") + nf(m.mi.logK, 2))}${row(t("rAM"), "− " + nf(m.mi.logAM, 2))}${row(t("rAIn"), "− " + nf(m.mi.logAIn, 2))}${row(t("rKp"), nf(m.mi.logKp, 2), "tot")}</table>`;
+        if (m.mi.min) h += `<p class="srcnote" style="padding-top:8px">${t("kMin", { v: nf(m.mi.logK, 0) })}</p>`;
+      } else h += `<p class="srcnote" style="padding-top:10px">${t("kNoData", { i: indName(M.I), m: mion(m.k) })}</p>`;
+      h += `</div>`;
+    }
+  });
+  h += `</div>`;
+  if (M.I) {
+    h += `<div class="kcard ind" style="margin:0 14px 14px"><h4>${t("kDiag")} · ${indName(M.I)}</h4><div class="diag">${diagramaIndicador(M.I)}</div>`;
+    h += `<div class="chips">`;
+    M.mets.forEach(m => { if (m.mi) h += `<span class="chip"><i style="background:${css(rgbaOf(m.minCol))}"></i>${t("kChipMIn", { m: msym(m.k) })}: ${coln(m.minCol)}</span>`; });
+    h += `<span class="chip"><i style="background:${css(M.free.rgba)}"></i>${t("kChipIn", { p: nf(S.pH, 1) })}: ${coln(M.free.name)}</span></div>`;
+    if (M.I.Hmax) h += `<p class="srcnote">${t("kHmax")}</p>`;
+    if (M.I.hNote) h += `<p class="srcnote">${t("kDiox")}</p>`;
+    h += `</div>`;
+  }
+  h += `<p class="srcnote">${t("kSrc")}</p>`;
+  $("pn-k").innerHTML = h;
+}
+
+/* ════════ PESTAÑA · TABLA ════════ */
+function pintarTabla() {
+  const head = [t("thV")].concat(M.mets.map(m => pX(m.k))).concat(["pY′", t("thMIn"), t("thCol")]);
+  $("tabla").querySelector("thead").innerHTML = "<tr>" + head.map(x => `<th>${x}</th>`).join("") + "</tr>";
+  const filas = 61, out = [];
+  for (let i = 0; i < filas; i++) {
+    const V = S.Vmax * i / (filas - 1), st = stateV(M.sys, V), c = colorState(st);
+    const hl = Math.abs(V - S.V) <= S.Vmax / (filas - 1) / 2;
+    out.push(`<tr class="${hl ? "hl" : ""}"><td>${nf(V, dV())}</td>${st.free.map(f => `<td>${nf(-LG(f), 2)}</td>`).join("")}<td>${nf(-LG(st.y), 2)}</td><td>${M.I ? nf(c.fMIn * 100, 0) : "—"}</td><td style="text-align:right"><span style="display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px;border:1px solid var(--border-strong);background:${css(c.rgba)}"></span>${c.name}</td></tr>`);
+  }
+  $("tabla").querySelector("tbody").innerHTML = out.join("");
+}
+
+/* ════════ PINTADO GLOBAL ════════ */
+function pintar() {
+  dibujarPrincipal(); pintarRig(); pintarLecturas();
+  if (S.tab === "tab") pintarTabla();
+}
+function recalcular() {
+  M = construir();
+  const ind = M.I ? " · " + M.I.id : "";
+  const med = `pH ${nf(S.pH, 1)}` + (S.lig !== "none" ? ` · ${LIGS[S.lig].name} ${fc(S.CT)} M` : "") + (S.x !== "none" ? ` · ${xname(S.x)} ${fc(S.CX)} M` : "");
+  $("curve-sub").textContent = M.mets.map(m => `${mion(m.k)} ${fc(m.C)} M`).join(" + ") + ` · ${nf(S.V0, 1)} mL · ${med}${ind}  ⟵  EDTA ${fc(S.CY)} M`;
+  $("rng").max = S.Vmax; $("rng").step = Math.min(0.01, S.Vmax / 1000); $("rng").value = Math.min(S.V, S.Vmax);
+  $("mix-box").hidden = !S.mix; $("ck-mix").checked = S.mix;
+  $("indiv-box").hidden = !S.mix; $("ck-indiv").checked = S.indiv;
+  $("lbl-cm").textContent = t(S.mix ? "fConcA" : "fConc");
+  $("ct-box").style.display = S.lig === "none" ? "none" : "";
+  $("cx-box").style.visibility = S.x === "none" ? "hidden" : "visible";
+  document.querySelectorAll("#seg-y button").forEach(b => b.setAttribute("aria-pressed", b.dataset.y === S.ymode));
+  pintarConstantes(); pintarEscala(); pintarLeyenda(); pintarTira(); pintarError(); pintarK(); pintar();
+}
+
+/* ════════ INTERFAZ ════════ */
+function opt(sel, v, txt, dis) { const o = document.createElement("option"); o.value = v; o.textContent = txt; if (dis) o.disabled = true; sel.appendChild(o); }
+function poblar() {
+  const sc = $("sel-caso"); sc.innerHTML = "";
+  opt(sc, "", t("casoLibre")); CASOS.forEach(c => opt(sc, c.id, c.n[LANG])); sc.value = S.caso;
+  const sm = $("sel-m"); sm.innerHTML = ""; METAL_ORDER.forEach(k => opt(sm, k, mion(k) + " · " + mname(k))); sm.value = S.m;
+  poblarN(); poblarLig(); poblarX(); poblarInd();
+}
+function poblarN() {
+  const sn = $("sel-n"); sn.innerHTML = "";
+  METAL_ORDER.filter(k => k !== S.m).forEach(k => opt(sn, k, mion(k) + " · " + mname(k)));
+  if (S.n === S.m) S.n = METAL_ORDER.find(k => k !== S.m);
+  sn.value = S.n;
+}
+function poblarLig() {
+  const sl = $("sel-lig"); sl.innerHTML = "";
+  opt(sl, "none", t("sinTampon")); opt(sl, "nh3", "NH₄⁺/NH₃ (pKa 9,245)"); opt(sl, "ac", "HAc/Ac⁻ (pKa 4,757)");
+  sl.value = S.lig;
+}
+function poblarX() {
+  const sx = $("sel-x"); sx.innerHTML = "";
+  opt(sx, "none", t("ninguno"));
+  const ks = S.mix ? [S.m, S.n] : [S.m];
+  Object.keys(XLIGS).forEach(x => { if (x !== S.lig + "x" && ks.some(k => XDATA[k] && XDATA[k][x])) opt(sx, x, xname(x)); });
+  if (![...sx.options].some(o => o.value === S.x)) S.x = "none";
+  sx.value = S.x;
+}
+function poblarInd() {
+  const si = $("sel-ind"); si.innerHTML = "";
+  opt(si, "none", t("sinInd"));
+  const ks = S.mix ? [S.m, S.n] : [S.m];
+  IND.forEach(I => {
+    const tiene = ks.some(k => I.K[k] !== undefined);
+    opt(si, I.id, I.id + " · " + I.name[LANG] + (tiene ? "" : " — " + t("sinDatos", { m: ks.map(msym).join(", ") })), !tiene);
+  });
+  const cur = IND.find(I => I.id === S.ind);
+  if (cur && !ks.some(k => cur.K[k] !== undefined)) S.ind = "none";
+  si.value = S.ind;
+}
+function escalaBonita(v) {
+  v = Math.max(0.02, v);
+  const mag = Math.pow(10, Math.floor(LG(v)));
+  for (const f of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (f * mag >= v * (1 - 1e-9)) return Math.min(500, +(f * mag).toPrecision(3));
+  return 500;
+}
+const dV = () => S.Vmax < 2 ? 3 : 2;
+function autoEscala() {
+  const C = S.CM + (S.mix ? S.CN : 0);
+  S.Vmax = escalaBonita(C * S.V0 / S.CY * 1.8);
+  $("Vmax").value = S.Vmax;
+  if (S.V > S.Vmax) S.V = S.Vmax;
+}
+function cargarControles() {
+  $("CM").value = S.CM; $("CN").value = S.CN; $("V0").value = S.V0; $("pH").value = S.pH;
+  $("CT").value = S.CT; $("CX").value = S.CX; $("CY").value = S.CY; $("Vmax").value = S.Vmax;
+  $("sel-m").value = S.m; $("ck-mix").checked = S.mix; poblarN(); poblarLig(); poblarX(); poblarInd();
+}
+function aplicarCaso(id) {
+  S.caso = id;
+  const c = CASOS.find(x => x.id === id); if (!c) return;
+  Object.assign(S, c.s);
+  if (!c.s.mix) S.mix = false;
+  if (S.n === S.m) S.n = METAL_ORDER.find(k => k !== S.m);
+  autoEscala(); cargarControles(); S.V = 0; recalcular(); setV(0);
+}
+function libre() { S.caso = ""; $("sel-caso").value = ""; }
+function setV(v) {
+  S.V = Math.max(0, Math.min(S.Vmax, v));
+  $("rng").value = S.V;
+  pintar(); pintarTira();
+}
+
+/* ════════ IDIOMA ════════ */
+function idiomaInicial() {
+  try { const g = localStorage.getItem("complejos-lang"); if (g && LOC[g]) return g; } catch (e) {}
+  const n = (navigator.language || "es").toLowerCase();
+  if (n.startsWith("ca")) return "va"; if (n.startsWith("en")) return "en"; return "es";
+}
+function aplicarIdioma(lang) {
+  LANG = LOC[lang] ? lang : "es";
+  try { localStorage.setItem("complejos-lang", LANG); } catch (e) {}
+  document.documentElement.lang = LANG === "va" ? "ca" : LANG;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === LANG));
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
+  document.querySelectorAll("[data-i18n-title]").forEach(el => el.title = t(el.dataset.i18nTitle));
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
+  $("play").textContent = t(playing ? "btnPause" : "btnPlay");
+  $("copiar").textContent = t("btnCopy"); $("copiarCurva").textContent = t("btnCopyCurve");
+  document.title = t("h1");
+  poblar(); recalcular();
+}
+
+/* Imagen del gráfico con encabezado y leyenda */
+function componerImagen() {
+  const cv = $("cMain"), r = cv.getBoundingClientRect(), cssW = r.width, cssH = r.height;
+  const k = cv.width / cssW, P = 14;
+  const mono = '"IBM Plex Mono", monospace', sans = '"IBM Plex Sans", system-ui, sans-serif', disp = '"Archivo", "Helvetica Neue", Arial, sans-serif';
+  const medir = document.createElement("canvas").getContext("2d");
+  medir.font = `11px ${mono}`;
+  const lineas = []; let ln = "";
+  $("curve-sub").textContent.split(" ").forEach(w => { const pr = ln ? ln + " " + w : w; if (medir.measureText(pr).width > cssW - 2 * P && ln) { lineas.push(ln); ln = w; } else ln = pr; });
+  if (ln) lineas.push(ln);
+  const hCab = P + 16 + lineas.length * 15 + 10;
+  const items = [...document.querySelectorAll("#legend .lg")].map(e => {
+    const i = e.querySelector("i"), cs = getComputedStyle(i);
+    return { txt: e.querySelector("span").textContent, rombo: i.classList.contains("rombo"), col: cs.borderTopColor,
+             est: cs.borderTopStyle, gr: parseFloat(cs.borderTopWidth) || 2.5, bg: cs.backgroundColor, op: parseFloat(cs.opacity) };
+  });
+  medir.font = `11.5px ${sans}`;
+  let cx = P, cy = 0; const pos = [];
+  items.forEach(it => { const w = 24 + medir.measureText(it.txt).width; if (cx + w > cssW - P && cx > P) { cx = P; cy += 20; } pos.push([cx, cy]); cx += w + 14; });
+  const H = hCab + cssH + 11 + (items.length ? cy + 20 : 0) + 8;
+  const c = document.createElement("canvas"); c.width = Math.round(cssW * k); c.height = Math.round(H * k);
+  const x = c.getContext("2d"); x.scale(k, k);
+  x.fillStyle = tok("--surface"); x.fillRect(0, 0, cssW, H);
+  x.fillStyle = tok("--ink"); x.font = `600 13px ${disp}`; x.fillText($("curve-title").textContent, P, P + 11);
+  x.fillStyle = tok("--ink-secondary"); x.font = `11px ${mono}`; lineas.forEach((l, j) => x.fillText(l, P, P + 27 + j * 15));
+  x.drawImage(cv, 0, hCab, cssW, cssH);
+  const y0 = hCab + cssH;
+  items.forEach((it, j) => {
+    const [ix, iy] = pos[j], yy = y0 + 18 + iy;
+    x.save(); x.globalAlpha = isFinite(it.op) ? it.op : 1;
+    if (it.rombo) { x.fillStyle = it.bg; x.translate(ix + 9, yy); x.rotate(Math.PI / 4); x.fillRect(-4.5, -4.5, 9, 9); }
+    else { x.strokeStyle = it.col; x.lineWidth = it.gr; x.setLineDash(it.est === "dashed" ? [4, 3] : []); x.beginPath(); x.moveTo(ix, yy); x.lineTo(ix + 18, yy); x.stroke(); }
+    x.restore();
+    x.fillStyle = tok("--ink-secondary"); x.font = `11.5px ${sans}`; x.textBaseline = "middle"; x.fillText(it.txt, ix + 24, yy + .5);
+  });
+  x.strokeStyle = tok("--border"); x.lineWidth = 1; x.strokeRect(.5, .5, cssW - 1, H - 1);
+  return c;
+}
+
+/* ════════ EVENTOS ════════ */
+function conectar() {
+  $("kp-link").href = KPRIME_URL;
+  $("sel-caso").addEventListener("change", e => { if (e.target.value) aplicarCaso(e.target.value); else libre(); });
+  $("sel-m").addEventListener("change", e => { libre(); S.m = e.target.value; poblarN(); poblarX(); poblarInd(); autoEscala(); S.V = 0; recalcular(); setV(0); });
+  $("sel-n").addEventListener("change", e => { libre(); S.n = e.target.value; poblarX(); poblarInd(); autoEscala(); S.V = 0; recalcular(); setV(0); });
+  $("ck-mix").addEventListener("change", e => { libre(); S.mix = e.target.checked; poblarN(); poblarX(); poblarInd(); autoEscala(); S.V = 0; recalcular(); setV(0); });
+  $("sel-lig").addEventListener("change", e => { libre(); S.lig = e.target.value; poblarX(); recalcular(); });
+  $("sel-x").addEventListener("change", e => { libre(); S.x = e.target.value; recalcular(); });
+  $("sel-ind").addEventListener("change", e => { libre(); S.ind = e.target.value; recalcular(); });
+  $("ck-band").addEventListener("change", e => { S.band = e.target.checked; recalcular(); });
+  $("ck-indiv").addEventListener("change", e => { S.indiv = e.target.checked; recalcular(); });
+  const num = (id, key, min, max) => $(id).addEventListener("input", e => {
+    const v = parseFloat(String(e.target.value).replace(",", "."));
+    if (!isFinite(v) || v < min || v > max) return;
+    libre(); S[key] = v;
+    if (key !== "Vmax" && key !== "pH" && key !== "CT" && key !== "CX") autoEscala();
+    if (S.V > S.Vmax) S.V = S.Vmax;
+    recalcular();
+  });
+  num("CM", "CM", 1e-6, 1); num("CN", "CN", 1e-6, 1); num("V0", "V0", 1, 500); num("pH", "pH", 0, 14);
+  num("CT", "CT", 1e-4, 5); num("CX", "CX", 1e-6, 5); num("CY", "CY", 1e-6, 1); num("Vmax", "Vmax", 0.02, 500);
+  document.querySelectorAll("#seg-y button").forEach(b => b.addEventListener("click", () => { S.ymode = b.dataset.y; recalcular(); }));
+  document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { if (b.dataset.lang !== LANG) aplicarIdioma(b.dataset.lang); }));
+  $("rng").addEventListener("input", e => setV(parseFloat(e.target.value)));
+  $("drop").addEventListener("click", () => { setV(S.V + 0.05); gotaUnaVez(); });
+  $("p1").addEventListener("click", () => setV(S.V + 1));
+  $("m1").addEventListener("click", () => setV(S.V - 1));
+  $("reset").addEventListener("click", () => { parar(); setV(0); });
+  $("toEq").addEventListener("click", () => { const sig = M.eqs.find(e => e.V > S.V + 1e-6); parar(); setV(sig ? sig.V : M.eqs[0].V); });
+  $("toEnd").addEventListener("click", () => { if (M.end && M.end.status === "ok") { parar(); setV(M.end.V); } });
+  $("play").addEventListener("click", () => playing ? parar() : arrancar());
+  ["err", "k", "tab"].forEach(id => $("tb-" + id).addEventListener("click", () => {
+    S.tab = id;
+    ["err", "k", "tab"].forEach(q => { $("tb-" + q).setAttribute("aria-selected", q === S.tab); $("pn-" + q).hidden = q !== S.tab; });
+    $("copiar").style.visibility = S.tab === "tab" ? "visible" : "hidden";
+    if (S.tab === "tab") pintarTabla();
+  }));
+  $("copiar").addEventListener("click", async () => {
+    const filas = [["V(mL)"].concat(M.mets.map(m => pX(m.k))).concat(["pY'"]).join("\t")];
+    for (let i = 0; i <= 200; i++) { const V = S.Vmax * i / 200, st = stateV(M.sys, V); filas.push([nf(V, 3)].concat(st.free.map(f => nf(-LG(f), 3))).concat([nf(-LG(st.y), 3)]).join("\t")); }
+    try { await navigator.clipboard.writeText(filas.join("\n")); $("copiar").textContent = t("copyOk"); } catch (err) { $("copiar").textContent = t("copyErr"); }
+    setTimeout(() => $("copiar").textContent = t("btnCopy"), 1800);
+  });
+  $("copiarCurva").addEventListener("click", async () => {
+    const btn = $("copiarCurva");
+    try {
+      const blob = await new Promise((res, rej) => componerImagen().toBlob(b => b ? res(b) : rej(new Error("toBlob")), "image/png"));
+      if (navigator.clipboard && window.ClipboardItem) await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      else throw new Error("no");
+      btn.textContent = t("copyOk");
+    } catch (err) { btn.textContent = t("copyErr"); }
+    setTimeout(() => btn.textContent = t("btnCopyCurve"), 1800);
+  });
+  const cv = $("cMain"), tip = $("tip");
+  const vAt = ev => { const r = cv.getBoundingClientRect(); return (ev.clientX - r.left - 52) / (r.width - 68) * S.Vmax; };
+  cv.addEventListener("pointermove", ev => {
+    const V = vAt(ev), r = cv.getBoundingClientRect();
+    if (V < 0 || V > S.Vmax) { hoverV = null; tip.classList.remove("on"); pintar(); return; }
+    hoverV = V;
+    const st = stateV(M.sys, V), c = colorState(st);
+    tip.innerHTML = `V = ${nf(V, dV())} mL<br>` + M.mets.map((m, i) => `<b>${pX(m.k)} ${nf(-LG(st.free[i]), 2)}</b>`).join("<br>") + `<br>pY′ ${nf(-LG(st.y), 2)}<br>${c.name}`;
+    tip.classList.add("on");
+    const tw = tip.offsetWidth || 120;
+    tip.style.left = Math.min(r.width - tw - 12, Math.max(8, ev.clientX - r.left + 14)) + "px";
+    tip.style.top = Math.max(8, ev.clientY - r.top - 70) + "px";
+    pintar();
+  });
+  cv.addEventListener("pointerleave", () => { hoverV = null; tip.classList.remove("on"); pintar(); });
+  cv.addEventListener("pointerdown", ev => { const V = vAt(ev); if (V >= 0 && V <= S.Vmax) { parar(); setV(V); } });
+  addEventListener("resize", () => requestAnimationFrame(pintar));
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => requestAnimationFrame(pintar));
+  new MutationObserver(() => requestAnimationFrame(pintar)).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+
+/* ════════ VALORACIÓN AUTOMÁTICA ════════ */
+function arrancar() {
+  if (S.V >= S.Vmax) S.V = 0;
+  clearTimeout(gotaT); $("gota").classList.remove("once");
+  playing = true; lastT = performance.now(); $("play").textContent = t("btnPause");
+  requestAnimationFrame(tic);
+}
+function parar() {
+  playing = false; $("play").textContent = t("btnPlay"); clearTimeout(gotaT);
+  $("gota").classList.remove("on", "once"); $("llave").setAttribute("transform", "");
+}
+function gotaUnaVez() {
+  if (playing) return;
+  const g = $("gota"); g.classList.remove("once"); void g.offsetWidth; g.classList.add("once");
+  $("llave").setAttribute("transform", "rotate(90 70 311)");
+  clearTimeout(gotaT);
+  gotaT = setTimeout(() => { g.classList.remove("once"); if (!playing) $("llave").setAttribute("transform", ""); }, 520);
+}
+function tic(tt) {
+  if (!playing) return;
+  const dt = Math.min(0.06, (tt - lastT) / 1000); lastT = tt;
+  const d = Math.min(...M.eqs.map(e => Math.abs(S.V - e.V)), M.end && M.end.V ? Math.abs(S.V - M.end.V) : 99);
+  const freno = d < M.VT * 0.06 ? 0.14 : 1;
+  setV(S.V + S.Vmax * 0.16 * freno * dt);
+  if (S.V >= S.Vmax) { parar(); return; }
+  requestAnimationFrame(tic);
+}
+
+/* ════════ ARRANQUE ════════ */
+conectar();
+LANG = idiomaInicial();
+aplicarCaso("zn");
+aplicarIdioma(LANG);
+$("copiar").style.visibility = "hidden";
+
+</script>
+
+<!-- NOTA-SUGERENCIAS:START -->
+<script>window.FB_SUBJECT = "Simulador Valoraciones de formación de complejos";
+window.FB_URL = location.href.split("#")[0];</script>
+<style>
+.fb-note{margin:28px 0 0;padding:14px 18px;
+  border-radius:var(--radius-md,8px);background:var(--accent-soft,#D6E9EA);
+  border:1px solid var(--border,#D8E0E3);border-left:4px solid var(--accent,#0E6B73);
+  font-family:var(--font-body,"IBM Plex Sans",system-ui,sans-serif);font-size:13.5px;line-height:1.55;
+  color:var(--ink-secondary,#47565F);text-align:left}
+.fb-note .fb-row{display:flex;gap:14px;align-items:center}
+.fb-note .fb-ic{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent,#0E6B73);
+  color:var(--ink-on-accent,#FFFFFF);display:flex;align-items:center;justify-content:center}
+.fb-note .fb-ic svg{width:17px;height:17px}
+.fb-note .fb-txt{flex:1;min-width:0}
+.fb-note p{margin:0}
+.fb-note b{color:var(--ink,#0F181E);font-weight:600}
+.fb-note a{color:var(--accent-strong,#094F55);font-weight:600;font-family:var(--font-mono,"IBM Plex Mono",monospace);
+  font-size:13px;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.fb-note a:hover{color:var(--accent,#0E6B73)}
+.fb-note .fb-btn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 11px;
+  font:600 12.5px/1.2 var(--font-body,"IBM Plex Sans",system-ui,sans-serif);color:var(--accent-strong,#094F55);
+  background:var(--surface,#FFFFFF);border:1px solid var(--accent,#0E6B73);border-radius:var(--radius-sm,6px);cursor:pointer}
+.fb-note .fb-btn:hover{background:var(--accent,#0E6B73);color:var(--ink-on-accent,#FFFFFF)}
+.fb-note .fb-btn svg{width:14px;height:14px}
+.fb-note .fb-btn .chev{transition:transform .15s ease}
+.fb-note .fb-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fb-note .fb-cite{margin:12px 0 0 46px;padding:12px 14px;background:var(--surface,#FFFFFF);
+  border:1px solid var(--border,#D8E0E3);border-radius:var(--radius-sm,6px)}
+.fb-note .fb-cite[hidden]{display:none}
+.fb-note .fb-lab{font-family:var(--font-mono,"IBM Plex Mono",monospace);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--ink-muted,#78888F);margin-bottom:6px}
+.fb-note .fb-ref{color:var(--ink,#0F181E);font-size:13.5px;line-height:1.6;padding-left:2em;text-indent:-2em;overflow-wrap:anywhere}
+.fb-note .fb-ref .u{font-family:var(--font-mono,"IBM Plex Mono",monospace);font-size:12.5px}
+.fb-note .fb-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.fb-note .fb-actions .fb-btn{margin-top:0}
+.fb-note .fb-ok{font-size:12.5px;color:var(--good,#22804B);font-weight:600}
+.fb-note .fb-hint{font-size:12px;color:var(--ink-muted,#78888F);margin-top:8px}
+@media (max-width:560px){.fb-note .fb-cite{margin-left:0}}
+</style>
+<script>
+(function(){
+  var U = ["yolanda.martin", "uv.es"];
+  var TXT = {
+    es: { msg: "<b>¿Has encontrado un error o tienes una sugerencia?</b> Tus comentarios ayudan a mejorar estos simuladores. Escríbeme a {m}",
+          cite: "Cómo citar", lab: "Cita recomendada (APA 7)", copy: "Copiar cita", ok: "¡Copiada!",
+          kind: "Simulador web", proj: "Proyecto de Innovación Docente PIEE4422073",
+          hint: "Al copiar se conserva la cursiva del título si pegas en un procesador de textos.", aria: "Sugerencias y cita" },
+    va: { msg: "<b>Has trobat un error o tens un suggeriment?</b> Els teus comentaris ajuden a millorar estos simuladors. Escriu-me a {m}",
+          cite: "Com citar", lab: "Cita recomanada (APA 7)", copy: "Copiar la cita", ok: "Copiada!",
+          kind: "Simulador web", proj: "Projecte d'Innovació Docent PIEE4422073",
+          hint: "En copiar es conserva la cursiva del títol si apegues en un processador de textos.", aria: "Suggeriments i cita" },
+    en: { msg: "<b>Found an error or have a suggestion?</b> Your feedback helps improve these simulators. Write to me at {m}",
+          cite: "How to cite", lab: "Recommended citation (APA 7)", copy: "Copy citation", ok: "Copied!",
+          kind: "Web simulator", proj: "Teaching Innovation Project PIEE4422073",
+          hint: "The italic title is kept when you paste into a word processor.", aria: "Feedback and citation" }
+  };
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+  var Q = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6M14 7h4v4c0 3-1.5 5-4 6"/></svg>';
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var CP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function lang(){
+    var b = document.querySelector('.langs button[aria-pressed="true"], #langSeg button[aria-pressed="true"]');
+    var l = b && b.getAttribute("data-lang");
+    if (l && TXT[l]) return l;
+    var h = (document.documentElement.getAttribute("lang") || "es").toLowerCase();
+    if (h.indexOf("ca") === 0 || h.indexOf("va") === 0) return "va";
+    if (h.indexOf("en") === 0) return "en";
+    return "es";
+  }
+  function workTitle(){
+    var h = document.getElementById("mastH1") || document.querySelector(".masthead h1, header h1, h1");
+    var s = h ? h.textContent.replace(/\s+/g, " ").trim() : "";
+    return s || window.FB_TITLE || document.title;
+  }
+  function citation(L){
+    var T = TXT[L], title = workTitle(), url = window.FB_URL || "";
+    var head = "Martín Biosca, Y. (2026). ";
+    var kind = (window.FB_KIND && window.FB_KIND[L]) || T.kind;
+    var tail = " [" + kind + "]. Universitat de València, " + T.proj + "." + (url ? " " + url : "");
+    return {
+      text: head + title + tail,
+      html: esc(head) + "<i>" + esc(title) + "</i>" + esc(tail).replace(esc(url), url ? '<span class="u">' + esc(url) + '</span>' : "")
+    };
+  }
+  function copyCite(c, done){
+    function fallback(){
+      var ta = document.createElement("textarea"); ta.value = c.text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      ta.remove(); done(ok);
+    }
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        var item = new ClipboardItem({
+          "text/plain": new Blob([c.text], { type: "text/plain" }),
+          "text/html": new Blob(["<span>" + c.html.replace(/<span class="u">|<\/span>/g, "") + "</span>"], { type: "text/html" })
+        });
+        navigator.clipboard.write([item]).then(function(){ done(true); }, function(){
+          navigator.clipboard.writeText(c.text).then(function(){ done(true); }, fallback);
+        });
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(c.text).then(function(){ done(true); }, fallback); return; }
+    } catch (e) {}
+    fallback();
+  }
+  var last = "", open = false, okTimer = null;
+  function render(){
+    var foot = document.getElementById("footer") || document.querySelector(".footer");
+    if (!foot || !foot.parentNode) return;
+    var el = document.getElementById("fbNote");
+    if (!el || el.nextElementSibling !== foot) {
+      if (el) el.remove();
+      el = document.createElement("aside");
+      el.id = "fbNote"; el.className = "fb-note"; last = "";
+      foot.parentNode.insertBefore(el, foot);
+      el.addEventListener("click", onClick);
+    }
+    var L = lang(), key = L + "|" + workTitle();
+    if (key === last) return;
+    last = key;
+    var T = TXT[L], mail = U.join("@");
+    var subj = "[" + (window.FB_SUBJECT || ("Simulador " + document.title)) + "] Sugerencias/dudas";
+    var a = '<a href="mailto:' + mail + '?subject=' + encodeURIComponent(subj) + '">' + mail + '</a>';
+    var c = citation(L);
+    el.setAttribute("aria-label", T.aria);
+    el.innerHTML =
+      '<div class="fb-row"><span class="fb-ic">' + ICON + '</span><div class="fb-txt"><p>' + T.msg.replace("{m}", a) + '</p>' +
+      '<button type="button" class="fb-btn" data-fb="toggle" aria-expanded="' + open + '" aria-controls="fbCite">' + Q + T.cite + CHEV + '</button></div></div>' +
+      '<div class="fb-cite" id="fbCite"' + (open ? "" : " hidden") + '><div class="fb-lab">' + T.lab + '</div>' +
+      '<p class="fb-ref">' + c.html + '</p>' +
+      '<div class="fb-actions"><button type="button" class="fb-btn" data-fb="copy">' + CP + T.copy + '</button><span class="fb-ok" aria-live="polite"></span></div>' +
+      '<p class="fb-hint">' + T.hint + '</p></div>';
+  }
+  function onClick(ev){
+    var b = ev.target.closest && ev.target.closest("[data-fb]"); if (!b) return;
+    var el = document.getElementById("fbNote");
+    if (b.getAttribute("data-fb") === "toggle") {
+      open = !open;
+      b.setAttribute("aria-expanded", String(open));
+      document.getElementById("fbCite").hidden = !open;
+    } else {
+      var L = lang(), ok = el.querySelector(".fb-ok");
+      copyCite(citation(L), function(success){
+        ok.textContent = success ? TXT[L].ok : "";
+        if (!success) { var r = document.createRange(); r.selectNodeContents(el.querySelector(".fb-ref")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+        clearTimeout(okTimer); okTimer = setTimeout(function(){ ok.textContent = ""; }, 2200);
+      });
+    }
+  }
+  var queued = false;
+  function schedule(){ if (queued) return; queued = true; setTimeout(function(){ queued = false; render(); }, 30); }
+  function start(){
+    render();
+    try { new MutationObserver(function(muts){
+            for (var i = 0; i < muts.length; i++) { var n = muts[i].target; if (!(n.closest && n.closest("#fbNote"))) { schedule(); return; } }
+          }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["aria-pressed", "lang"] });
+          new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+<!-- NOTA-SUGERENCIAS:END -->
+
+</body></html>
