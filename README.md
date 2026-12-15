@@ -1,5 +1,7 @@
 # Simuladores de Química Analítica I
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25252307.svg)](https://doi.org/10.5281/zenodo.25252307)
+
 Simuladores web interactivos para la asignatura **Química Analítica I** (Grado en Química, Universitat de València).
 Disponibles en castellano, valenciano e inglés.
 
@@ -35,4 +37,6 @@ Los vídeos tutoriales de la portada van en `portada/videos/` (`tutorial_calculo
 
 ## Cómo citar
 
-Martín Biosca, Y. (2026). *Simuladores de Química Analítica I* [Software educativo]. Universitat de València. Licencia CC BY-NC-SA 4.0.
+Martín Biosca, Y. (2026). *Simuladores de Química Analítica I: herramientas interactivas para equilibrios en disolución, volumetrías y tratamiento de datos* (v1.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.25252307
+
+El DOI 10.5281/zenodo.25252307 apunta siempre a la última versión. La versión v1.0 concreta tiene el DOI 10.5281/zenodo.25252308.
