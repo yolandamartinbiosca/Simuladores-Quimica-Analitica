@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Si utilizas estos simuladores, cítalos así."
+title: "Simuladores de Química Analítica I: herramientas interactivas para equilibrios en disolución, volumetrías y tratamiento de datos"
+type: software
+authors:
+  - family-names: "Martín Biosca"
+    given-names: "Yolanda"
+    affiliation: "Universitat de València"
+    orcid: "https://orcid.org/0000-0002-9836-0770"
+license: CC-BY-NC-SA-4.0
+url: "https://yolandamartinbiosca.github.io/Simuladores-Quimica-Analitica/"
+repository-code: "https://github.com/yolandamartinbiosca/Simuladores-Quimica-Analitica"
+version: "1.0"
+date-released: "2026-12-15"

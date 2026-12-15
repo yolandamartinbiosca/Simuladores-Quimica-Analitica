@@ -1,0 +1,27 @@
+{
+  "title": "Simuladores de Química Analítica I: herramientas interactivas para equilibrios en disolución, volumetrías y tratamiento de datos",
+  "upload_type": "software",
+  "description": "<p>Colección de simuladores web interactivos para la asignatura Química Analítica I (Grado en Química, Universitat de València), disponibles en castellano, valenciano e inglés. Incluye cálculo de pH, diagramas de zonas de predominio ácido-base y de complejos, constante condicional M–EDTA, solubilidad condicional, potencial normal condicional, curvas de valoración ácido-base, de formación de complejos, de precipitación y redox, diseño de gravimetrías, nucleación y crecimiento cristalino y ensayos de significación estadística.</p><p>Versión en línea: <a href=\"https://yolandamartinbiosca.github.io/Simuladores-Quimica-Analitica/\">https://yolandamartinbiosca.github.io/Simuladores-Quimica-Analitica/</a></p><p>Recurso elaborado gracias al proyecto de innovación docente PIEE4422073 (Universitat de València).</p>",
+  "creators": [
+    {
+      "name": "Martín Biosca, Yolanda",
+      "affiliation": "Universitat de València",
+      "orcid": "0000-0002-9836-0770"
+    }
+  ],
+  "license": "cc-by-nc-sa-4.0",
+  "access_right": "open",
+  "language": "spa",
+  "keywords": [
+    "Química Analítica",
+    "simuladores",
+    "equilibrio químico",
+    "volumetrías",
+    "gravimetrías",
+    "innovación docente",
+    "analytical chemistry",
+    "chemistry education",
+    "interactive simulations"
+  ],
+  "notes": "Proyecto de innovación docente PIEE4422073, Universitat de València."
+}

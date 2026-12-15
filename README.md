@@ -3,7 +3,7 @@
 Simuladores web interactivos para la asignatura **Química Analítica I** (Grado en Química, Universitat de València).
 Disponibles en castellano, valenciano e inglés.
 
-**Autora:** Yolanda Martín Biosca (Universitat de València)
+**Autora:** Yolanda Martín Biosca (Universitat de València) · ORCID [0000-0002-9836-0770](https://orcid.org/0000-0002-9836-0770)
 **Financiación:** Proyecto de innovación docente PIEE4422073
 **Licencia:** [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)
 
