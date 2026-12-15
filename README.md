@@ -9,7 +9,7 @@ Disponibles en castellano, valenciano e inglés.
 
 ## Cómo abrirlos
 
-- **En línea:** https://martiny1969.github.io/Simuladores-Quimica-Analitica/
+- **En línea:** https://yolandamartinbiosca.github.io/Simuladores-Quimica-Analitica/
 - **Sin conexión:** descarga el repositorio y abre `index.html` (o la carpeta de cada simulador) en el navegador. Solo las tipografías se cargan desde Google Fonts.
 
 ## Contenido
